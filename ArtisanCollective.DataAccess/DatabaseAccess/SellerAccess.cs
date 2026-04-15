@@ -1,14 +1,37 @@
 ﻿using ArtisanCollective.DataAccess.DatabaseAccess;
+using Microsoft.Data.SqlClient;
+
 
 namespace ArtisanCollective.Tests
 {
     internal class SellerAccess : ISellerAccess
     {
-        public int InsertSellerToDatabase(Seller sellerToAdd)
+       
+
+        public bool InsertSellerToDatabase(Seller sellerToInsert)
         {
-            throw new NotImplementedException();
+            int numRowsInserted = 0;
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+                using (SqlCommand cmdInsertSeller = connection.CreateCommand())
+                {
+                    cmdInsertSeller.CommandText = "INSERT INTO Sellers(firstName, lastName, phoneNO, email, address, zipcode, city) VALUES(@firstName, @lastName, @phoneNO, @email, @address, @zipcode, @city); SELECT CAST(SCOPE_IDENTITY() AS INT)";
+                    cmdInsertSeller.Parameters.AddWithValue("firstName", sellerToInsert.FirstName);
+                    cmdInsertSeller.Parameters.AddWithValue("lastName", sellerToInsert.LastName);
+                    cmdInsertSeller.Parameters.AddWithValue("phoneNO", sellerToInsert.PhoneNO);
+                    cmdInsertSeller.Parameters.AddWithValue("email", sellerToInsert.Email);
+                    cmdInsertSeller.Parameters.AddWithValue("address", sellerToInsert.Address);
+                    cmdInsertSeller.Parameters.AddWithValue("zipcode", sellerToInsert.Zipcode);
+                    cmdInsertSeller.Parameters.AddWithValue("city", sellerToInsert.City);
+                    int newID = (int)cmdInsertSeller.ExecuteScalar();
+                    
+                    
+                }
+            }
+            return (numRowsInserted == 1);
         }
 
-     
+
     }
 }
