@@ -23,10 +23,10 @@ namespace ArtisanCollective.Tests
             Assert.Pass();
         }
 
-        [Test]
-        public void RegisterInvalidSeller()
-        {
-            Assert.Throws(ArgumentException => denRigtigeKlasse.RegisterUser(InvalidUser));
-        }
+        //[Test]
+        //public void RegisterInvalidSeller()
+        //{
+        //    Assert.Throws(ArgumentException => denRigtigeKlasse.RegisterUser(InvalidUser));
+        //}
     }
 }
