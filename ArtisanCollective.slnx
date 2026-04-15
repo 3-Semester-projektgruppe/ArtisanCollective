@@ -1,3 +1,6 @@
 <Solution>
   <Project Path="ArtisanCollectiveTests/ArtisanCollectiveTests.csproj" />
+  <Project Path="DataAccess/DataAccess.csproj" Id="f255bad8-f933-4516-bfcc-338bbdfdd260" />
+  <Project Path="WebApi/WebApi.csproj" Id="0b317ea6-efce-4a32-87b9-eedeef2e7cb4" />
+  <Project Path="WebClient/WebClient.csproj" Id="1dfd2b15-e368-4119-b54c-f9e581ecf8a2" />
 </Solution>
