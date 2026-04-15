@@ -1,17 +1,23 @@
 ﻿using ArtisanCollective.DataAccess.DatabaseAccess;
 using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 
 
 namespace ArtisanCollective.Tests
 {
     internal class SellerAccess : ISellerAccess
     {
-       
+        private readonly string? _connectionString;
 
-        public bool InsertSellerToDatabase(Seller sellerToInsert)
+        public SellerAccess(IConfiguration inConfig)
+        {
+            _connectionString = inConfig.GetConnectionString;
+
+        }
+        public int InsertSellerToDatabase(Seller sellerToInsert)
         {
             int numRowsInserted = 0;
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            using (SqlConnection connection = new SqlConnection(_connectionString))
             {
                 connection.Open();
                 using (SqlCommand cmdInsertSeller = connection.CreateCommand())
@@ -29,9 +35,34 @@ namespace ArtisanCollective.Tests
                     
                 }
             }
-            return (numRowsInserted == 1);
+            return 1;//(numRowsInserted == 1);
+        }
+        public bool DeleteSellerById(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public IEnumerable<Seller>? GetAllSellers()
+        {
+            throw new NotImplementedException();
+        }
+
+        public Seller? GetSellerByEmail(string targetUsername)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Seller? GetSellerById(int targetId)
+        {
+            throw new NotImplementedException();
         }
 
 
+        public bool UpdateSeller(Seller sellerToUpdate)
+        {
+            throw new NotImplementedException();
+        }
+
+        
     }
 }
