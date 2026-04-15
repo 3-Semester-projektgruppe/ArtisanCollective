@@ -12,15 +12,19 @@ namespace ArtisanCollective.Tests
         [Test]
         public void RegisterValidSeller()
         {
+            /*
+             unique ID
+            GUID UID = GUID.NEWGUID();
+             */
             //Arrange
             Seller ValidSeller = new("Felix", "Mathiassen", "42713051", "felle@fellemanden.com", "Herover 42", 9220, "Aalborg Ø"); 
             
             //Act
-            SellerAccess.RegisterUser(ValidSeller);
-
+            SellerAccess.RegisterUser(ValidSeller); // + UID
+            
 
             //Assert
-            Assert.Pass();
+            Assert.Pass(); //Assert UID
         }
 
         //[Test]
