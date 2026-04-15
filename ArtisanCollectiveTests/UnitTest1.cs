@@ -1,4 +1,4 @@
-﻿namespace ArtisanCollectiveTests
+﻿namespace ArtisanCollective.Tests
 {
     public class Tests
     {
