@@ -9,7 +9,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
     {
 
 
-        int AddSellerToDatabase(Seller sellerToAdd);
-        bool isSellerValid(Seller sellerToCheck);
+        int InsertSellerToDatabase(Seller sellerToAdd);
+   
     }
 }

@@ -4,14 +4,11 @@ namespace ArtisanCollective.Tests
 {
     internal class SellerAccess : ISellerAccess
     {
-        public int AddSellerToDatabase(Seller sellerToAdd)
+        public int InsertSellerToDatabase(Seller sellerToAdd)
         {
             throw new NotImplementedException();
         }
 
-        public bool isSellerValid(Seller sellerToCheck)
-        {
-            throw new NotImplementedException();
-        }
+     
     }
 }
