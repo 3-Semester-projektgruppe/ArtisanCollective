@@ -1,6 +1,6 @@
 ﻿using Microsoft.ApplicationInsights.Extensibility.Implementation;
 
-namespace ArtisanCollective.Tests
+namespace ArtisanCollective.Tests.DataAccessTests
 {
     public class DataAccessTests
     {
