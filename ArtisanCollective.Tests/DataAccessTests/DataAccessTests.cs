@@ -24,8 +24,13 @@ namespace ArtisanCollective.Tests.DataAccessTests
             
 
             //Assert
+            //readbyemail
             Assert.Pass(); //Assert UID
         }
+
+
+
+
 
         //[Test]
         //public void RegisterInvalidSeller()
