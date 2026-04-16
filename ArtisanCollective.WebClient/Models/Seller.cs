@@ -2,9 +2,9 @@
 
 namespace ArtisanCollective.WebClient.Models
 {
-    public class SellerModel
+    public class Seller
     {
-        public SellerModel(string firstName, string lastName, string phoneNo, string email, string address, int zipcode, string city, string password, string confirmPassword, bool acceptTermsOfUse, bool acceptPrivacyTerms)
+        public Seller(string firstName, string lastName, string phoneNo, string email, string address, int zipcode, string city, string password, string confirmPassword, bool acceptTermsOfUse, bool acceptPrivacyTerms)
         {
             FirstName = firstName;
             LastName = lastName;
