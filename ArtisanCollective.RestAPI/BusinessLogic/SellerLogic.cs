@@ -10,11 +10,31 @@
         public int Add(SellerDTO SellerToAdd)
         {
             throw new NotImplementedException();
+            /*
+             * SellerDTO -> Seller,
+             * if IsValidSeller(Seller)
+             *      _SellerAccess.InsertSellerIntoDatabase(seller)
+             * 
+             * return numOfRowsAdded (1)
+             * 
+             * SellerDTO 
+             * if IsValidSeller(SellerDTO)
+             *      _SellerAccess.InsertSellerIntoDatabase(seller eller SellerDTO?!?!)
+             * 
+             * return numOfRowsAdded (1)
+             */
+
         }
 
         public IEnumerable<SellerDTO?>? GetAllSellers()
         {
             throw new NotImplementedException();
+            /*
+             * collection?? = _SellerAccess.GetAllSellers()
+             * return collection????
+             */
+
+
         }
 
         public SellerDTO? GetSellerByID(int id)
