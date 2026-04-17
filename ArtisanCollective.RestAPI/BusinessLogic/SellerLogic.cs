@@ -1,12 +1,19 @@
-﻿namespace ArtisanCollective.RestAPI.BusinessLogic
+
+using ArtisanCollective.DataAccess.DatabaseAccess;
+using ArtisanCollective.RestAPI.DTO;
+using ArtisanCollective.Tests;
+
+namespace ArtisanCollective.RestAPI.BusinessLogic
 {
     public class SellerLogic : ISellerLogic
     {
         private readonly ISellerAccess _SellerAccess;
-        public SellerLogic(ISellerAccess inSellerAccess) 
-        { 
+
+        public SellerLogic(ISellerAccess inSellerAccess)
+        {
             _SellerAccess = inSellerAccess;
         }
+
         public int Add(SellerDTO SellerToAdd)
         {
             throw new NotImplementedException();
@@ -14,13 +21,13 @@
              * SellerDTO -> Seller,
              * if IsValidSeller(Seller)
              *      _SellerAccess.InsertSellerIntoDatabase(seller)
-             * 
+             *
              * return numOfRowsAdded (1)
-             * 
-             * SellerDTO 
+             *
+             * SellerDTO
              * if IsValidSeller(SellerDTO)
              *      _SellerAccess.InsertSellerIntoDatabase(seller eller SellerDTO?!?!)
-             * 
+             *
              * return numOfRowsAdded (1)
              */
 
@@ -46,5 +53,24 @@
         {
             throw new NotImplementedException();
         }
+
+        public bool InsertSellerToDataBase(Seller seller)
+        {
+            return _SellerAccess.InsertSellerToDatabase(seller);
+        }
     }
 }
+/*
+public class SellerLogic : ISellerLogic
+{
+    private readonly ISellerAccess SellerAccess;
+    public SellerLogic(ISellerAccess sellerAccess)
+    {
+        this.SellerAccess = sellerAccess;
+    }
+
+    public bool InsertSellerToDataBase(Seller seller)
+    {
+        return SellerAccess.InsertSellerToDatabase(seller);
+    }
+*/

@@ -5,7 +5,7 @@ using Microsoft.Extensions.Configuration;
 namespace ArtisanCollective.DataAccess.DatabaseAccess
 
 {
-    internal class SellerAccess : ISellerAccess
+    public class SellerAccess : ISellerAccess
     {
        
         private readonly string? connectionString;
