@@ -1,12 +1,19 @@
 ﻿using ArtisanCollective.DataAccess.DatabaseAccess;
+using ArtisanCollective.Tests;
 using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
+namespace ArtisanCollective.DataAccess.DatabaseAccess
 
-
-namespace ArtisanCollective.Tests
 {
     internal class SellerAccess : ISellerAccess
     {
        
+        private readonly string? connectionString;
+
+        public SellerAccess(IConfiguration inConfig)
+        {
+            connectionString = inConfig.GetConnectionString("ConnectMsSqlString"); 
+        }
 
         public bool InsertSellerToDatabase(Seller sellerToInsert)
         {
@@ -16,7 +23,8 @@ namespace ArtisanCollective.Tests
                 connection.Open();
                 using (SqlCommand cmdInsertSeller = connection.CreateCommand())
                 {
-                    cmdInsertSeller.CommandText = "INSERT INTO Sellers(firstName, lastName, phoneNO, email, address, zipcode, city) VALUES(@firstName, @lastName, @phoneNO, @email, @address, @zipcode, @city); SELECT CAST(SCOPE_IDENTITY() AS INT)";
+                    cmdInsertSeller.CommandText =
+                        "INSERT INTO Sellers(firstName, lastName, phoneNO, email, address, zipcode, city) VALUES(@firstName, @lastName, @phoneNO, @email, @address, @zipcode, @city); SELECT CAST(SCOPE_IDENTITY() AS INT)";
                     cmdInsertSeller.Parameters.AddWithValue("firstName", sellerToInsert.FirstName);
                     cmdInsertSeller.Parameters.AddWithValue("lastName", sellerToInsert.LastName);
                     cmdInsertSeller.Parameters.AddWithValue("phoneNO", sellerToInsert.PhoneNO);
@@ -25,13 +33,12 @@ namespace ArtisanCollective.Tests
                     cmdInsertSeller.Parameters.AddWithValue("zipcode", sellerToInsert.Zipcode);
                     cmdInsertSeller.Parameters.AddWithValue("city", sellerToInsert.City);
                     int newID = (int)cmdInsertSeller.ExecuteScalar();
-                    
-                    
+
+
                 }
             }
+
             return (numRowsInserted == 1);
         }
-
-
     }
 }

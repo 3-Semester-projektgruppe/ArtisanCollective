@@ -1,3 +1,4 @@
+/*
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -21,3 +22,30 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+*/
+using Microsoft.Extensions.Configuration;
+using System.Data.SqlClient;
+using System.Data;
+using Microsoft.Data.SqlClient;
+using static DatabaseAccess.ConfigurationHelper;
+
+// Get an IConfiguration object
+IConfiguration inConfig = GetIConfigurationRoot();
+
+Console.WriteLine("Connects to database");
+TryConnect try1 = new TryConnect();
+List<ConnectionState>? connStates = null;
+try {
+    connStates = try1.TryConnection(inConfig);
+}
+catch (Exception ex) when (ex is SqlException || ex is InvalidOperationException) {
+    Console.WriteLine(ex.Message);
+}
+
+if (connStates is not null) {
+    foreach (ConnectionState connStat in connStates) {
+        Console.WriteLine("Connection state was : " + connStat);
+    }
+} else {
+    Console.WriteLine("Error: No connection established");
+}
