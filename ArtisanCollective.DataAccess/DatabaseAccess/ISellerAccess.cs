@@ -1,11 +1,11 @@
-﻿using ArtisanCollective.Tests;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using ArtisanCollective.Tests;
 
 namespace ArtisanCollective.DataAccess.DatabaseAccess
 {
-    internal interface ISellerAccess
+    public interface ISellerAccess
     {
 
 
