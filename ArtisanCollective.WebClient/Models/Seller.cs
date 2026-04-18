@@ -66,7 +66,7 @@ namespace ArtisanCollective.WebClient.Models
         [DisplayName("By")]
         public string City { get; set; }
 
-        [Required]
+       
         [DisplayName("Har CVR")]
         public bool HasCVR { get; set; }
 
