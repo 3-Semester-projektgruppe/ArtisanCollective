@@ -48,6 +48,9 @@ namespace ArtisanCollective.WebClient.Models
         public string PhoneNo { get; set; }
 
         [Required]
+        [EmailAddress] // Reference: https://www.w3tutorials.net/blog/email-model-validation-with-dataannotations-and-datatype/
+        //TODO : Tjek om _Layout indeholder de nødvendige validation scripts
+        //TODO : HUSK ModelState.IsValid i Controller - se Jakob: BlogSharp
         public string Email { get; set; }
 
         [Required]
