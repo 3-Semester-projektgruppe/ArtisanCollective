@@ -1,4 +1,6 @@
-﻿namespace ArtisanCollective.WebClient.ServiceAccess
+﻿using ArtisanCollective.WebClient.Models;
+
+namespace ArtisanCollective.WebClient.ServiceAccess
 {
     public interface ISellerAccess
     {
