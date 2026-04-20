@@ -2,6 +2,7 @@
 using Newtonsoft.Json;
 using System.Diagnostics;
 using System.Net;
+using System.Text.Json;
 
 namespace ArtisanCollective.WebClient.ServiceAccess
 {
@@ -82,6 +83,9 @@ namespace ArtisanCollective.WebClient.ServiceAccess
              * 
              * 
              */
+            var json = JsonSerializer(seller);
+
+            CallServicePostAsync(json);
             return null;
         }
 
