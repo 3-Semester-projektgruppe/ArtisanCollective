@@ -16,6 +16,26 @@ namespace ArtisanCollective.WebClient.Controllers
             return View();
         }
 
+        public IActionResult TermsOfTrade()
+        {
+            return View();
+        }
+
+        public IActionResult TermsOfUse()
+        {
+            return View();
+        }
+
+        public IActionResult Contact()
+        {
+            return View();
+        }
+
+        public IActionResult Faq()
+        {
+            return View();
+        }
+
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {

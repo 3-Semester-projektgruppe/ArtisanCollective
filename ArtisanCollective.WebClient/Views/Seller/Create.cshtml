@@ -4,7 +4,7 @@
     ViewData["Title"] = "Create";
 }
 
-<h1>Tilmeld dig som smykkesælger</h1>
+<h1>Create</h1>
 
 <h4>Seller</h4>
 <hr />
@@ -12,6 +12,7 @@
     <div class="col-md-4">
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+           
             <div class="form-group">
                 <label asp-for="FirstName" class="control-label"></label>
                 <input asp-for="FirstName" class="form-control" />
@@ -33,9 +34,14 @@
                 <span asp-validation-for="Email" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Address" class="control-label"></label>
-                <input asp-for="Address" class="form-control" />
-                <span asp-validation-for="Address" class="text-danger"></span>
+                <label asp-for="StreetName" class="control-label"></label>
+                <input asp-for="StreetName" class="form-control" />
+                <span asp-validation-for="StreetName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="HouseNo" class="control-label"></label>
+                <input asp-for="HouseNo" class="form-control" />
+                <span asp-validation-for="HouseNo" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Zipcode" class="control-label"></label>
@@ -46,6 +52,16 @@
                 <label asp-for="City" class="control-label"></label>
                 <input asp-for="City" class="form-control" />
                 <span asp-validation-for="City" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="HasCVR" /> @Html.DisplayNameFor(model => model.HasCVR)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="CVR" class="control-label"></label>
+                <input asp-for="CVR" class="form-control" />
+                <span asp-validation-for="CVR" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Password" class="control-label"></label>
