@@ -2,6 +2,8 @@ using ArtisanCollective.DataAccess.DatabaseAccess;
 using ArtisanCollective.RestAPI.BusinessLogic;
 using ArtisanCollective.Tests;
 using Microsoft.AspNetCore.Mvc;
+using ArtisanCollective.RestAPI.DTO;
+using ArtisanCollective.RestAPI.ModelConvert;
 
 namespace ArtisanCollective.RestAPI.Controllers;
 
@@ -17,10 +19,11 @@ public class SellerController : ControllerBase
     }
 
     [HttpPost("InsertSeller")]
-    public IActionResult InsertSeller([FromBody] Seller seller)
+    public IActionResult InsertSeller([FromBody] SellerDTO sellerDTO)
     {
-        if (seller == null)
+        if (sellerDTO == null)
             return BadRequest("No data received");
+        Seller seller = SellerDTOConvert.GetSeller(sellerDTO);
         bool success = sellerLogic.InsertSellerToDataBase(seller);
 
         if (success)
