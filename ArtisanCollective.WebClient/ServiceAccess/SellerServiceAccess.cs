@@ -68,5 +68,22 @@ namespace ArtisanCollective.WebClient.ServiceAccess
         {
             throw new NotImplementedException();
         }
+
+        public Task<> CreateSellerAsync(Seller seller)
+        {
+            /*
+             * Json serialize Seller objektet
+             * 
+             * Send json til api og vent på response
+             * 
+             * ????
+             * 
+             * return success????
+             * 
+             * 
+             */
+            return null;
+        }
+
     }
 }
