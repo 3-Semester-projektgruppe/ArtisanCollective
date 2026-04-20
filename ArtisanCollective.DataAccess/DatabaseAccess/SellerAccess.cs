@@ -1,5 +1,5 @@
 ﻿using ArtisanCollective.DataAccess.DatabaseAccess;
-using ArtisanCollective.Tests;
+using ArtisanCollective.DataAccess.Model;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 namespace ArtisanCollective.DataAccess.DatabaseAccess

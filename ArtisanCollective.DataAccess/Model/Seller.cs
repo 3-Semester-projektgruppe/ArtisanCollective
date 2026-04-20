@@ -1,6 +1,6 @@
 ﻿using ArtisanCollective.DataAccess.Model;
 
-namespace ArtisanCollective.Tests
+namespace ArtisanCollective.DataAccess.Model
 {
     public class Seller : Person
     {
