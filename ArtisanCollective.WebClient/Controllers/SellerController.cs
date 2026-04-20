@@ -1,10 +1,17 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using ArtisanCollective.WebClient.BusinessLogic;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ArtisanCollective.WebClient.Controllers
 {
     public class SellerController : Controller
     {
+        private readonly SellerLogic _sellerLogic;
+
+        public SellerController(IConfiguration inConfiguration)
+        {
+            _sellerLogic = new SellerLogic(inConfiguration);
+        }
         // GET: SellerController
         public ActionResult Index()
         {

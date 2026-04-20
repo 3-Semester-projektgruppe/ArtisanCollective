@@ -14,7 +14,7 @@ namespace ArtisanCollective.WebClient.ServiceAccess
         }
 
         public string? BaseUrl { get; init; }
-        public string? UseUrl { get; init; }
+        public string? UseUrl { get; set; } // Rettet fra init
 
         //Performs HTTP Get request
         public async Task<HttpResponseMessage?>CallServiceGetAsync()
