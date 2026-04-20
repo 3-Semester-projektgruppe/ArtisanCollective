@@ -14,24 +14,7 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
             _SellerAccess = inSellerAccess;
         }
 
-        public int Add(SellerDTO SellerToAdd)
-        {
-            throw new NotImplementedException();
-            /*
-             * SellerDTO -> Seller,
-             * if IsValidSeller(Seller)
-             *      _SellerAccess.InsertSellerIntoDatabase(seller)
-             *
-             * return numOfRowsAdded (1)
-             *
-             * SellerDTO
-             * if IsValidSeller(SellerDTO)
-             *      _SellerAccess.InsertSellerIntoDatabase(seller eller SellerDTO?!?!)
-             *
-             * return numOfRowsAdded (1)
-             */
-
-        }
+       
 
         public IEnumerable<SellerDTO?>? GetAllSellers()
         {
@@ -46,12 +29,19 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
 
         public SellerDTO? GetSellerByID(int id)
         {
-            throw new NotImplementedException();
+            Seller sellerToConvert = _SellerAccess.GetSellerByID(id); 
+
+            SellerDTO? sellerToReturn = ModelConvert.SellerDTOConvert.GetSellerDTO(sellerToConvert);
+
+            return sellerToReturn;
         }
 
         private bool IsValidSeller(Seller sellerToCheck)
         {
             throw new NotImplementedException();
+            /*
+             * Måske ikke nødvendig, hvis isValid tjekket foregår i webclient
+             */
         }
 
         public bool InsertSellerToDataBase(Seller seller)

@@ -2,15 +2,17 @@
 {
     public class SellerDTO
     {
-        public SellerDTO(string firstName, string lastName, string phoneNo, string email, string address, int zipcode, string city )
+        public SellerDTO(string firstName, string lastName, string phoneNo, string email,
+                         string streetName, string propertyNo, int zipcodeCityID)
         {
             FirstName = firstName;
             LastName = lastName;
             PhoneNo = phoneNo;
             Email = email;
-            Address = address;
-            Zipcode = zipcode;
-            City = city;
+            StreetName = streetName;
+            PropertyNo = propertyNo;
+            ZipcodeCityID = zipcodeCityID;
+        
         }
 
 
@@ -19,9 +21,8 @@
         public string LastName { get; set; }
         public string PhoneNo { get; set; }
         public string Email { get; set; }
-        public string Address { get; set; }
-        public int Zipcode { get; set; }
-        public string City { get; set; }
-
+        public string StreetName { get; set; }
+        public string PropertyNo { get; set; }
+        public int ZipcodeCityID { get; set; }
     }
 }

@@ -1,0 +1,15 @@
+﻿using ArtisanCollective.DataAccess.DatabaseAccess;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace ArtisanCollective.Tests.DataAccessStubs
+{
+    internal class SellerAccessStub : ISellerAccess
+    {
+        public bool InsertSellerToDatabase(Seller sellerToAdd)
+        {
+            throw new NotImplementedException();
+        }
+    }
+}

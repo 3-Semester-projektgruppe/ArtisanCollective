@@ -1,5 +1,10 @@
 ﻿namespace ArtisanCollective.Tests;
+
+using ArtisanCollective.DataAccess.DatabaseAccess;
 using ArtisanCollective.DataAccess.Model;
+using ArtisanCollective.RestAPI.BusinessLogic;
+using ArtisanCollective.Tests.DataAccessStubs;
+
 
 public class SellerLogicTests
 {
@@ -9,25 +14,33 @@ public class SellerLogicTests
     }
 
     [Test]
-    public void CreateValidSellerTest()
+    public void InsertValidSellerTest()
     {
         //Arange
         /*
-         * ???
-         * Seller ValidSeller = new("Felix", "Mathiassen", "42713051", "felle@fellemanden.com", "Herover 42", 9220, "Aalborg Ø")
+         * New SellerLogic
+         * new Valid Seller
+         * 
          */
-        Seller validSeller = SellerLogic.CreateNewSeller("Felix", "Mathiassen", "42713051", "felle@fellemanden.com", "Herover 42", 9220, "Aalborg Ø");
+        SellerLogic sellerLogic = new(new SellerAccessStub()); //SellerAccessStub, for at kunne lave test uden at skulle bruge DB forbindelse
+        Seller validSeller = new("Felix", "Mathiassen", "42713051", "felle@fellemanden.com", "Herover 42", 9220, "Aalborg Ø");
         
         
         //Act
         /*
-         * create seller?
+         SellerLogic InsertSellerToDatabase
          */
+        bool success = sellerLogic.InsertSellerToDataBase(validSeller);
         
         //Assert
         /*
-         * Tjek om seller er valid?
+         * Tjek om seller er blevet tilføjet
          */
-        Assert.true();
+        Assert.Equals(success, true);
+
+        /*
+         * #TODO
+         * Ikke færdig test
+         */
     }
 }
