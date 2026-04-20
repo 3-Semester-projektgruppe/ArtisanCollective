@@ -1,5 +1,6 @@
 using ArtisanCollective.DataAccess.DatabaseAccess;
 using ArtisanCollective.RestAPI.BusinessLogic;
+using ArtisanCollective.RestAPI.DTO;
 using ArtisanCollective.Tests;
 using Microsoft.AspNetCore.Mvc;
 
@@ -27,5 +28,19 @@ public class SellerController : ControllerBase
             return Ok("Seller inserted");
 
         return StatusCode(500, "Something went wrong");
+    }
+
+    [HttpGet]
+    [Route("{id}")]
+    public ActionResult<SellerDTO?> GetSellerByID(int id)
+    {
+        SellerDTO? sellerDTOToReturn = sellerLogic.GetSellerByID(id);
+        if(sellerDTOToReturn == null)
+        {
+            return StatusCode(500, "Something went wrong");
+        }
+
+        return sellerDTOToReturn;
+        
     }
 }
