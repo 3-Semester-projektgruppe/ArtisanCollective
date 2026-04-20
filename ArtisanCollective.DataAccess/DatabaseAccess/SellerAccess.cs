@@ -1,5 +1,5 @@
-﻿using ArtisanCollective.DataAccess.DatabaseAccess;
-using ArtisanCollective.DataAccess.Model;
+﻿
+
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 namespace ArtisanCollective.DataAccess.DatabaseAccess
@@ -15,6 +15,11 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
             connectionString = inConfig.GetConnectionString("ConnectMsSqlString"); 
         }
 
+        public Seller GetSellerByID(int id)
+        {
+            throw new NotImplementedException();
+        }
+
         public bool InsertSellerToDatabase(Seller sellerToInsert)
         {
             int numRowsInserted = 0;
@@ -24,14 +29,14 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
                 using (SqlCommand cmdInsertSeller = connection.CreateCommand())
                 {
                     cmdInsertSeller.CommandText =
-                        "INSERT INTO Sellers(firstName, lastName, phoneNO, email, stretname, propertyNO, zipcodeCityID) VALUES(@firstName, @lastName, @phoneNO, @email, @streetName, @propertyNO, @zipcodeCityID); SELECT CAST(SCOPE_IDENTITY() AS INT)";
+                        "INSERT INTO Sellers(firstName, lastName, phoneNO, email, address, zipcode, city) VALUES(@firstName, @lastName, @phoneNO, @email, @address, @zipcode, @city); SELECT CAST(SCOPE_IDENTITY() AS INT)";
                     cmdInsertSeller.Parameters.AddWithValue("firstName", sellerToInsert.FirstName);
                     cmdInsertSeller.Parameters.AddWithValue("lastName", sellerToInsert.LastName);
                     cmdInsertSeller.Parameters.AddWithValue("phoneNO", sellerToInsert.PhoneNO);
                     cmdInsertSeller.Parameters.AddWithValue("email", sellerToInsert.Email);
-                    cmdInsertSeller.Parameters.AddWithValue("streetname", sellerToInsert.StreetName);
-                    cmdInsertSeller.Parameters.AddWithValue("propertyNO", sellerToInsert.PropertyNO);
-                    cmdInsertSeller.Parameters.AddWithValue("zipcodeCityID", sellerToInsert.ZipcodeCityID);
+                    cmdInsertSeller.Parameters.AddWithValue("address", sellerToInsert.Address);
+                    cmdInsertSeller.Parameters.AddWithValue("zipcode", sellerToInsert.Zipcode);
+                    cmdInsertSeller.Parameters.AddWithValue("city", sellerToInsert.City);
                     int newID = (int)cmdInsertSeller.ExecuteScalar();
 
 

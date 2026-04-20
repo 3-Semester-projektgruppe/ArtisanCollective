@@ -10,6 +10,8 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
 
 
         bool InsertSellerToDatabase(Seller sellerToAdd);
+
+        Seller GetSellerByID(int id);
    
     }
 }

@@ -1,9 +1,8 @@
-
-using ArtisanCollective.DataAccess.Model;
+using ArtisanCollective.DataAccess.DatabaseAccess;
 using ArtisanCollective.RestAPI.BusinessLogic;
-using Microsoft.AspNetCore.Mvc;
 using ArtisanCollective.RestAPI.DTO;
-using ArtisanCollective.RestAPI.ModelConvert;
+using ArtisanCollective.Tests;
+using Microsoft.AspNetCore.Mvc;
 
 namespace ArtisanCollective.RestAPI.Controllers;
 
@@ -19,20 +18,29 @@ public class SellerController : ControllerBase
     }
 
     [HttpPost("InsertSeller")]
-    public IActionResult InsertSeller([FromBody] SellerDTO sellerDTO)
+    public IActionResult InsertSeller([FromBody] Seller seller)
     {
-        if (sellerDTO == null)
-            return BadRequest("No data received");
-        Seller seller = SellerDTOConvert.GetSeller(sellerDTO);
         if (seller == null)
-        {
             return BadRequest("No data received");
-        }
         bool success = sellerLogic.InsertSellerToDataBase(seller);
 
         if (success)
             return Ok("Seller inserted");
 
         return StatusCode(500, "Something went wrong");
+    }
+
+    [HttpGet]
+    [Route("{id}")]
+    public ActionResult<SellerDTO?> GetSellerByID(int id)
+    {
+        SellerDTO? sellerDTOToReturn = sellerLogic.GetSellerByID(id);
+        if(sellerDTOToReturn == null)
+        {
+            return StatusCode(500, "Something went wrong");
+        }
+
+        return sellerDTOToReturn;
+        
     }
 }
