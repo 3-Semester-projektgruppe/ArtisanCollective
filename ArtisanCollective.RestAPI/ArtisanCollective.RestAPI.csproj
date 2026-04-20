@@ -10,6 +10,8 @@
         <Folder Include="Views\Seller\" />
 
         <ProjectReference Include="..\ArtisanCollective.DataAccess\ArtisanCollective.DataAccess.csproj" />
+
+        <ProjectReference Include="..\ArtisanCollective.Tests\ArtisanCollective.Tests.csproj" />
     </ItemGroup>
 
     <ItemGroup>

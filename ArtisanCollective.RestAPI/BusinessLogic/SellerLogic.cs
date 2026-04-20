@@ -1,7 +1,7 @@
 
 using ArtisanCollective.DataAccess.DatabaseAccess;
 using ArtisanCollective.RestAPI.DTO;
-using ArtisanCollective.Tests;
+using ArtisanCollective.DataAccess.Model;
 
 namespace ArtisanCollective.RestAPI.BusinessLogic
 {

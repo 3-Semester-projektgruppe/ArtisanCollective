@@ -1,6 +1,6 @@
-using ArtisanCollective.DataAccess.DatabaseAccess;
+
+using ArtisanCollective.DataAccess.Model;
 using ArtisanCollective.RestAPI.BusinessLogic;
-using ArtisanCollective.Tests;
 using Microsoft.AspNetCore.Mvc;
 using ArtisanCollective.RestAPI.DTO;
 using ArtisanCollective.RestAPI.ModelConvert;
@@ -24,6 +24,10 @@ public class SellerController : ControllerBase
         if (sellerDTO == null)
             return BadRequest("No data received");
         Seller seller = SellerDTOConvert.GetSeller(sellerDTO);
+        if (seller == null)
+        {
+            return BadRequest("No data received");
+        }
         bool success = sellerLogic.InsertSellerToDataBase(seller);
 
         if (success)

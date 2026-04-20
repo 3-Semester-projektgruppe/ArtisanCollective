@@ -1,4 +1,6 @@
 ﻿using ArtisanCollective.RestAPI.DTO;
+using ArtisanCollective.DataAccess;
+using ArtisanCollective.DataAccess.Model;
 
 namespace ArtisanCollective.RestAPI.ModelConvert
 {
@@ -22,6 +24,23 @@ namespace ArtisanCollective.RestAPI.ModelConvert
                 sellerDTO = new(inSeller.FirstName, inSeller.LastName, inSeller.PhoneNo, inSeller.Email, inSeller.Address, inSeller.Zipcode, inSeller.City);
             }
             return sellerDTO;
+        }
+        public static Seller? GetSeller(SellerDTO inSellerDTO) // Tager En seller fra frontend laver det om til et objekt så det kan sendes til database
+        {
+            Seller seller = null;
+            if (inSellerDTO != null)
+            {
+                seller = new Seller(
+                    inSellerDTO.FirstName,
+                    inSellerDTO.LastName,
+                    inSellerDTO.PhoneNo,
+                    inSellerDTO.Email,
+                    inSellerDTO.Address,
+                    inSellerDTO.Zipcode,
+                    inSellerDTO.City
+                );
+            }
+            return seller;
         }
     }
 }
