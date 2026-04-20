@@ -1,5 +1,5 @@
-﻿using ArtisanCollective.DataAccess.DatabaseAccess;
-using ArtisanCollective.Tests;
+﻿
+
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 namespace ArtisanCollective.DataAccess.DatabaseAccess
@@ -13,6 +13,11 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
         public SellerAccess(IConfiguration inConfig)
         {
             connectionString = inConfig.GetConnectionString("ConnectMsSqlString"); 
+        }
+
+        public Seller GetSellerByID(int id)
+        {
+            throw new NotImplementedException();
         }
 
         public bool InsertSellerToDatabase(Seller sellerToInsert)

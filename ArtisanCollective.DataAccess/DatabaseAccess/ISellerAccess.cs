@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using ArtisanCollective.Tests;
+using ArtisanCollective.DataAccess.Model;
 
 namespace ArtisanCollective.DataAccess.DatabaseAccess
 {
