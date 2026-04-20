@@ -63,5 +63,10 @@ namespace ArtisanCollective.WebClient.ServiceAccess
             return sellersFromService;
 
         }
+
+        public Task<IEnumerable<Seller>?>? GetSellersAsync(int id = -1)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

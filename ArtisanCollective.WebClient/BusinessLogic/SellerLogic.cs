@@ -34,5 +34,16 @@ namespace ArtisanCollective.WebClient.BusinessLogic
             }
             return foundSeller;
         }
+
+        public async Task<Seller?> CreateSellerAsync(Seller seller)
+        {
+            throw new NotImplementedException();
+            /*
+             * Magi
+             * Seller -> API
+             * API Siger JATAK
+             * Return Task med Seller eller status kode???
+             */
+        }
     }
 }
