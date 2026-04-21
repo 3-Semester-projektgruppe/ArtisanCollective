@@ -1,7 +1,7 @@
 ﻿using ArtisanCollective.WebClient.BusinessLogic;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-
+using ArtisanCollective.WebClient.Models;
 namespace ArtisanCollective.WebClient.Controllers
 {
     public class SellerController : Controller
@@ -33,10 +33,29 @@ namespace ArtisanCollective.WebClient.Controllers
         // POST: SellerController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(IFormCollection collection)
+        public ActionResult Create(Seller seller)
         {
+
+
+            /*
+             * get bruger info fra form-kasser
+             * 
+             * _sellerLogic opret Seller -> API
+             * 
+             * send seller objekt til RestAPI
+             * 
+             * vent på svar fra API
+             * 
+             * redirect til confirmation side
+             * 
+             * 
+             * 
+             */
+            _sellerLogic.CreateSellerAsync(seller);
+
             try
             {
+               
                 return RedirectToAction(nameof(Index));
             }
             catch
