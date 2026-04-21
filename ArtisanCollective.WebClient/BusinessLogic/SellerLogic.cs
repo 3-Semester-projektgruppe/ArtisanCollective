@@ -35,11 +35,12 @@ namespace ArtisanCollective.WebClient.BusinessLogic
             return foundSeller;
         }
 
-        public async Task<Seller?> CreateSellerAsync(Seller seller)
+        public async Task<Seller?> CreateSellerAsync(Seller? seller)
         {
 
-            bool succes = await _sellerAccess.CreateSellerAsync(seller);
-
+            if (seller != null) { 
+                bool succes = await _sellerAccess.CreateSellerAsync(seller);
+             }
 
             return null;
            
