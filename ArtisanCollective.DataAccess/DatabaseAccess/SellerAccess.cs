@@ -1,5 +1,6 @@
 ﻿
 
+using ArtisanCollective.DataAccess.Model;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 namespace ArtisanCollective.DataAccess.DatabaseAccess
@@ -44,6 +45,13 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
             }
 
             return (numRowsInserted == 1);
+        }
+
+       
+
+        Seller ISellerAccess.GetSellerByID(int id) //????
+        {
+            throw new NotImplementedException();
         }
     }
 }
