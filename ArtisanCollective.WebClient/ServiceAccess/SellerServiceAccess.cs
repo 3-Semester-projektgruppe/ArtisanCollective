@@ -2,6 +2,7 @@
 using Newtonsoft.Json;
 using System.Diagnostics;
 using System.Net;
+using System.Text;
 using System.Text.Json;
 
 namespace ArtisanCollective.WebClient.ServiceAccess
@@ -70,23 +71,28 @@ namespace ArtisanCollective.WebClient.ServiceAccess
             throw new NotImplementedException();
         }
 
-        public Task<> CreateSellerAsync(Seller seller)
+        public async Task<bool> CreateSellerAsync(Seller seller)
         {
-            /*
-             * Json serialize Seller objektet
-             * 
-             * Send json til api og vent på response
-             * 
-             * ????
-             * 
-             * return success????
-             * 
-             * 
-             */
-            var json = JsonSerializer(seller);
 
-            CallServicePostAsync(json);
-            return null;
+            UseUrl = BaseUrl + "sellers" + "/" + "insertSeller";
+
+            var sellerAsJson = JsonConvert.SerializeObject(seller);
+            StringContent content = new StringContent(sellerAsJson, Encoding.UTF8, "application/json");
+
+            try
+            {
+                var serviceResponse = await CallServicePostAsync(content);
+                return serviceResponse != null && serviceResponse.IsSuccessStatusCode;
+
+            }
+            catch (Exception ex) 
+            {
+                return false;
+            }
+
+
+            
+            //return null;
         }
 
     }
