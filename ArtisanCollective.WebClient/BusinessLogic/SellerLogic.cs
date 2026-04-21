@@ -37,8 +37,12 @@ namespace ArtisanCollective.WebClient.BusinessLogic
 
         public async Task<Seller?> CreateSellerAsync(Seller seller)
         {
-            throw new NotImplementedException();
-            _sellerAccess.CreateSellerAsync(seller);
+
+            bool succes = await _sellerAccess.CreateSellerAsync(seller);
+
+
+            return null;
+           
             /*
              * Magi
              * Seller -> API
