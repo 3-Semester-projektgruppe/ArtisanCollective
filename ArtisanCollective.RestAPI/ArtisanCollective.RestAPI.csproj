@@ -11,7 +11,7 @@
 
         <ProjectReference Include="..\ArtisanCollective.DataAccess\ArtisanCollective.DataAccess.csproj" />
 
-        <ProjectReference Include="..\ArtisanCollective.Tests\ArtisanCollective.Tests.csproj" />
+        <ProjectReference Include="..\ArtisanCollective.Tests\ArtisanCollective.RestAPI.csproj" />
     </ItemGroup>
 
     <ItemGroup>
