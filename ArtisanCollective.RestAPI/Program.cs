@@ -1,9 +1,14 @@
 
+using ArtisanCollective.RestAPI.BusinessLogic;
+using ArtisanCollective.DataAccess.DatabaseAccess;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
 builder.Services.AddControllers();
+builder.Services.AddScoped<ISellerLogic, SellerLogic>();
+builder.Services.AddScoped<ISellerAccess, SellerAccess>();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
