@@ -23,7 +23,7 @@ public class SellerLogicTests
          * 
          */
         SellerLogic sellerLogic = new(new SellerAccessStub()); //SellerAccessStub, for at kunne lave test uden at skulle bruge DB forbindelse
-        Seller validSeller = new("Felix", "Mathiassen", "42713051", "felle@fellemanden.com", "Herover 42", 9220, "Aalborg Ø");
+        Seller validSeller = new("Felix", "Mathiassen", "42713051", "felle@fellemanden.com","Adressen","42d", 1, true ,"12321321"); 
         
         
         //Act
