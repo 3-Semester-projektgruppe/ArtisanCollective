@@ -6,10 +6,10 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
 {
     internal interface IZipCodeCityAccess
     {
-        IEnumerable<ZipCodeCityAccess>? GetZipCodeCities();
-        ZipCodeCityAccess? GetZipCodeCityById(int targetId);
+        IEnumerable<ZipCodeCity>? GetZipCodeCities();
+        ZipCodeCity? GetZipCodeCityById(int targetId);
 
-        int CreateZipCodeCity(ZipCodeCityAccess zipCodeCityToAdd);
+        int CreateZipCodeCity(ZipCodeCity zipCodeCityToAdd);
         bool UpdateZipCodeCity(IZipCodeCityAccess zipCodeCityToUpdate);
         bool DeleteZipCodeCity(int targetId);
     }
