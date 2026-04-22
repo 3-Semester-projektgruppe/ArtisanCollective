@@ -30,7 +30,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
                 using (SqlCommand cmdInsertSeller = connection.CreateCommand())
                 {
                     cmdInsertSeller.CommandText =
-                        "INSERT INTO Sellers(firstName, lastName, phoneNO, email,hasCvr, cvr,streetname, propertyNO, zipcodeCityID) VALUES(@firstName, @lastName, @phoneNO, @email, @hasCvr, @cvr, @streetname, @propertyNO, @zipcodeCityID ); SELECT CAST(SCOPE_IDENTITY() AS INT)";
+                        "INSERT INTO Sellers(firstName, lastName, phoneNO, email,hasCvr, cvr,streetname, propertyNO, FKzipcodeCityID) VALUES(@firstName, @lastName, @phoneNO, @email, @hasCvr, @cvr, @streetname, @propertyNO, @FKzipcodeCityID ); SELECT CAST(SCOPE_IDENTITY() AS INT)";
                     cmdInsertSeller.Parameters.AddWithValue("firstName", sellerToInsert.FirstName);
                     cmdInsertSeller.Parameters.AddWithValue("lastName", sellerToInsert.LastName);
                     cmdInsertSeller.Parameters.AddWithValue("phoneNO", sellerToInsert.PhoneNO);
@@ -39,7 +39,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
                     cmdInsertSeller.Parameters.AddWithValue("cvr", sellerToInsert.CVR);
                     cmdInsertSeller.Parameters.AddWithValue("streetname", sellerToInsert.StreetName);
                     cmdInsertSeller.Parameters.AddWithValue("propertyNO", sellerToInsert.PropertyNO);
-                    cmdInsertSeller.Parameters.AddWithValue("zipcodeCityID", sellerToInsert.ZipcodeCityID);
+                    cmdInsertSeller.Parameters.AddWithValue("FKzipcodeCityID", sellerToInsert.ZipcodeCity);
                     int newID = (int)cmdInsertSeller.ExecuteScalar();
                     if (newID > 0)
                     {

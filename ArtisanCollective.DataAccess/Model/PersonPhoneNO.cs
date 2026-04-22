@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ArtisanCollective.DataAccess.Model
 {
-    internal class PersonPhoneNO
+    public class PersonPhoneNO
     {
         public PersonPhoneNO(int personId, string phoneNO)
         {

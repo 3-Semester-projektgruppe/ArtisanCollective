@@ -7,7 +7,7 @@ namespace ArtisanCollective.DataAccess.Model
 {
     public abstract class Person
     {
-        public Person(string firstName, string lastName, string personType, string streetname, string propertyNO, int zipcodeCityID)
+        public Person(string firstName, string lastName, string personType, string streetname, string propertyNO, ZipCodeCity zipcodeCity, PersonPhoneNO phoneNo, PersonEmail email)
         {
             
             FirstName = firstName;
@@ -15,7 +15,9 @@ namespace ArtisanCollective.DataAccess.Model
             PersonType = personType;
             StreetName = streetname;
             PropertyNO = propertyNO;
-            ZipcodeCityID = zipcodeCityID;
+            ZipcodeCity = zipcodeCity;
+            PhoneNO = phoneNo;
+            Email = email;
         }
 
         public string PersonType { get; set; }
@@ -23,11 +25,11 @@ namespace ArtisanCollective.DataAccess.Model
         public int? ID { get; set; }
         public string FirstName { get; set; }
         public string LastName { get; set; }
-        public string? PhoneNO { get; set; }
-        public string? Email { get; set; }
+        public PersonPhoneNO? PhoneNO { get; set; }
+        public PersonEmail? Email { get; set; }
         public string StreetName { get; set; }
         public string? PropertyNO { get; set; }
-        public int ZipcodeCityID { get; set; }
+        public ZipCodeCity ZipcodeCity { get; set; }
 
     }
 }

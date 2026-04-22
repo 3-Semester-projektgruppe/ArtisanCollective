@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ArtisanCollective.DataAccess.Model
 {
-    internal class PersonEmail
+    public class PersonEmail
     {
         public PersonEmail(int personId, string email)
         {

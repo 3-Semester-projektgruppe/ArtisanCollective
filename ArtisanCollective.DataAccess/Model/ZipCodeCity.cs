@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ArtisanCollective.DataAccess.Model
 {
-    internal class ZipCodeCity
+    public class ZipCodeCity
     {
         public ZipCodeCity(int zipCodeCityId, string zipCode, string city)
         {
