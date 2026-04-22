@@ -3,7 +3,7 @@
     public class SellerDTO
     {
         public SellerDTO(string firstName, string lastName, string phoneNo, string email,
-                         string streetName, string propertyNo, int zipcodeCityID)
+            string streetName, string propertyNo, int zipcodeCityID, string personType, bool hasCvr, string cvr)
         {
             FirstName = firstName;
             LastName = lastName;
@@ -12,11 +12,18 @@
             StreetName = streetName;
             PropertyNo = propertyNo;
             ZipcodeCityID = zipcodeCityID;
-        
+            PersonType = personType;
+            HasCvr = hasCvr;
+            CVR = cvr;
+
         }
 
+        public string CVR { get; set; }
+
+        public bool HasCvr { get; set; }
 
 
+        public string PersonType { get; set; } = "seller";
         public string FirstName {  get; set; }
         public string LastName { get; set; }
         public string PhoneNo { get; set; }
