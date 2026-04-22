@@ -37,7 +37,7 @@ namespace ArtisanCollective.RestAPI.ModelConvert
                     inSellerDTO.Email,
                     inSellerDTO.StreetName,
                     inSellerDTO.PropertyNo,
-                    inSellerDTO.ZipcodeCityID
+                    inSellerDTO.ZipcodeCityID,
 
                 );
             }
