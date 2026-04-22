@@ -18,7 +18,7 @@ public class SellersController : ControllerBase
         this._sellerLogic = sellerLogic; 
     }
 
-    [HttpPost("insertseller")]
+    [HttpPost("createSeller")]
     public IActionResult InsertSeller([FromBody] Seller sellerToInsert)
     {
        
