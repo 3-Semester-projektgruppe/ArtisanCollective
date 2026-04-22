@@ -11,11 +11,11 @@ namespace ArtisanCollective.RestAPI.Controllers;
 [Route("[controller]")]
 public class SellersController : ControllerBase
 {
-    private readonly ISellerLogic sellerLogic;
+    private readonly ISellerLogic _sellerLogic;
 
     public SellersController(ISellerLogic sellerLogic)
     {
-        this.sellerLogic = sellerLogic; 
+        this._sellerLogic = sellerLogic; 
     }
 
     [HttpPost("insertseller")]
@@ -25,7 +25,7 @@ public class SellersController : ControllerBase
         if (sellerToInsert == null)
             return BadRequest("No data received");
         //Seller seller = SellerDTOConvert.GetSeller(sellerDTO);
-        bool success = sellerLogic.InsertSellerToDataBase(sellerToInsert);
+        bool success = _sellerLogic.InsertSellerToDataBase(sellerToInsert);
         return StatusCode(500, "Something went wrong"); //return actual status code depending on success
     }
 
@@ -33,7 +33,7 @@ public class SellersController : ControllerBase
     [Route("{id}")]
     public ActionResult<SellerDTO?> GetSellerByID(int id)
     {
-        SellerDTO? sellerDTOToReturn = sellerLogic.GetSellerByID(id);
+        SellerDTO? sellerDTOToReturn = _sellerLogic.GetSellerByID(id);
         if(sellerDTOToReturn == null)
         {
             return StatusCode(500, "Something went wrong");
