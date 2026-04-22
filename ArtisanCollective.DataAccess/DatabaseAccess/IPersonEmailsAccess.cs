@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ArtisanCollective.DataAccess.Model;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -6,10 +7,10 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
 {
     internal interface IPersonEmailsAccess
     {
-        IEnumerable<PersonEmailAccess>? GetPersonEmailsAll();
-        PersonEmailAccess? GetPersonEmailById(int targetId);
-        bool CreatePersonEmail(PersonEmailAccess personEmailToAdd);
-        bool UpdatePersonEmail(PersonEmailAccess personEmailToUpdate);
+        IEnumerable<PersonEmail>? GetPersonEmailsAll();
+        PersonEmail? GetPersonEmailById(int targetId);
+        int CreatePersonEmail(PersonEmail personEmailToAdd);
+        bool UpdatePersonEmail(PersonEmail personEmailToUpdate);
         bool DeletePersonEmailById(int targetId);
     }
 }

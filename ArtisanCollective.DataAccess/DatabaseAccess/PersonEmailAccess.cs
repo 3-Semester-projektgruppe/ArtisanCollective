@@ -6,45 +6,46 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
 {
     public class PersonEmailAccess : IPersonEmailsAccess
     {
+        private readonly string _insertSql = "INSERT INTO PersonEmails(Email) VALUES(@email); SELECT CAST(scope_identity() AS int";
         private readonly string? connectionString;
 
         public PersonEmailAccess(IConfiguration inConfig)
         {
             connectionString = inConfig.GetConnectionString("ConnectMsSqlString");
         }
-        public bool CreatePersonEmail(PersonEmail personEmailToAdd)
+        public int CreatePersonEmail(PersonEmail personEmailToAdd)
         {
-            int numRowsInserted = 0;
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            // int numRowsInserted = 0;
+            using SqlConnection connection = new SqlConnection(connectionString);
+
+            connection.Open();
+            SqlCommand cmdInsertEmail = new SqlCommand(_insertSql, connection);
+
+
+            cmdInsertEmail.Parameters.AddWithValue("email", personEmailToAdd.Email);
+            try
             {
-                connection.Open();
-                using (SqlCommand cmdInsertEmail = connection.CreateCommand())
-                {
-                    //cmdInsertEmail.CommandText = "INSERT INTO PersonEmails(Email) VALUES(@email); SELECT CAST(scope_identity() AS int";
-                    //cmdInsertEmail.Parameters.AddWithValue("email", personEmailToAdd.Email);
-                    //try
-                    //{
-                    //    int insertedDbGeneratedKey = (int)cmdInsertEmail.ExecuteScalar();
-                    //    int newID = insertedDbGeneratedKey;
-                    //    return insertedDbGeneratedKey;
-                    //}
-                    //catch (Exception exc)
-                    //{
-                    //    throw new Exception($"Exception while trying to insert an Email", exc);
-                    //}
-
-                    cmdInsertEmail.CommandText = "INSERT INTO PersonEmails(Email) VALUES(@email)";
-                    cmdInsertEmail.Parameters.AddWithValue("email", personEmailToAdd.Email);
-                    int newID = (int)cmdInsertEmail.ExecuteScalar();
-                    if (newID > 0)
-                    {
-                        personEmailToAdd.PersonId = newID;
-                        numRowsInserted = 1;
-                    }
-                }
-                return (numRowsInserted == 1);
-
+                int insertedDbGeneratedKey = (int)cmdInsertEmail.ExecuteScalar();
+                personEmailToAdd.PersonId = insertedDbGeneratedKey;
+                return insertedDbGeneratedKey;
             }
+            catch (Exception exc)
+            {
+                throw new Exception($"Exception while trying to insert an Email", exc);
+            }
+
+            //cmdInsertEmail.CommandText = "INSERT INTO PersonEmails(Email) VALUES(@email)";
+            //cmdInsertEmail.Parameters.AddWithValue("email", personEmailToAdd.Email);
+            //int newID = (int)cmdInsertEmail.ExecuteScalar();
+            //if (newID > 0)
+            //{
+            //    personEmailToAdd.PersonId = newID;
+            //    numRowsInserted = 1;
+            //}
+
+            // return (numRowsInserted == 1);
+
+
         }
 
         public bool DeletePersonEmailById(int targetId)
@@ -52,17 +53,17 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
             throw new NotImplementedException();
         }
 
-        public PersonEmailAccess? GetPersonEmailById(int targetId)
+        public PersonEmail? GetPersonEmailById(int targetId)
         {
             throw new NotImplementedException();
         }
 
-        public IEnumerable<PersonEmailAccess>? GetPersonEmailsAll()
+        public IEnumerable<PersonEmail>? GetPersonEmailsAll()
         {
             throw new NotImplementedException();
         }
 
-        public bool UpdatePersonEmail(PersonEmailAccess personEmailToUpdate)
+        public bool UpdatePersonEmail(PersonEmail personEmailToUpdate)
         {
             throw new NotImplementedException();
         }
