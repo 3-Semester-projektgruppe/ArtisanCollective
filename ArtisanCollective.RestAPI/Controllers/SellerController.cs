@@ -25,7 +25,10 @@ public class SellersController : ControllerBase
         if (sellerToInsert == null)
             return BadRequest("No data received");
         //Seller seller = SellerDTOConvert.GetSeller(sellerDTO);
-        bool success = _sellerLogic.InsertSellerToDataBase(sellerToInsert);
+        if (_sellerLogic.InsertSellerToDataBase(sellerToInsert))
+        {
+            return Ok();
+        }
         return StatusCode(500, "Something went wrong"); //return actual status code depending on success
     }
 
