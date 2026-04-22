@@ -38,7 +38,7 @@ namespace ArtisanCollective.RestAPI.ModelConvert
                     inSellerDTO.StreetName,
                     inSellerDTO.PropertyNo,
                     inSellerDTO.ZipcodeCityID,
-                    inSellerDTO.HasCVR,
+                    inSellerDTO.HasCvr,
                     inSellerDTO.CVR
 
                 );
