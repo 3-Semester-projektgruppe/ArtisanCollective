@@ -6,6 +6,6 @@ namespace ArtisanCollective.WebClient.ServiceAccess
     {
         Task<IEnumerable<Seller>?>? GetSellersAsync(int id = -1);
 
-        Task<> CreateSellerAsync(Seller seller);
+        Task<bool> CreateSellerAsync(Seller seller);
     }
 }
