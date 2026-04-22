@@ -1,8 +1,10 @@
-﻿namespace ArtisanCollective.DataAccess.DatabaseAccess
+﻿using ArtisanCollective.DataAccess.Model;
+
+namespace ArtisanCollective.DataAccess.DatabaseAccess
 {
     public class ZipCodeCityAccess : IZipCodeCityAccess
     {
-        public int CreateZipCodeCity(ZipCodeCityAccess zipCodeCityToAdd)
+        public int CreateZipCodeCity(ZipCodeCity zipCodeCityToAdd)
         {
             throw new NotImplementedException();
         }
@@ -12,17 +14,17 @@
             throw new NotImplementedException();
         }
 
-        public IEnumerable<ZipCodeCityAccess>? GetZipCodeCities()
+        public IEnumerable<ZipCodeCity>? GetZipCodeCities()
         {
             throw new NotImplementedException();
         }
 
-        public ZipCodeCityAccess? GetZipCodeCityById(int targetId)
+        public ZipCodeCity? GetZipCodeCityById(int targetId)
         {
             throw new NotImplementedException();
         }
 
-        bool IZipCodeCityAccess.UpdateZipCodeCity(IZipCodeCityAccess zipCodeCityToUpdate)
+        public bool UpdateZipCodeCity(ZipCodeCity zipCodeCityToUpdate)
         {
             throw new NotImplementedException();
         }
