@@ -8,8 +8,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddControllers();
-builder.Services.AddScoped<ISellerLogic, SellerLogic>();
-builder.Services.AddScoped<ISellerAccess, SellerAccess>();
+//builder.Services.AddScoped<ISellerLogic, SellerLogic>();
+//builder.Services.AddScoped<ISellerAccess, SellerAccess>();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddSwaggerGen(options =>
 {
@@ -21,10 +21,10 @@ builder.Services.AddSwaggerGen(options =>
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    //app.MapOpenApi();
-}
+//if (app.Environment.IsDevelopment())
+//{
+//}
+//app.MapOpenApi();
 
 app.UseHttpsRedirection();
 
@@ -36,7 +36,7 @@ app.MapSwagger();
 app.UseSwagger();
 app.UseSwaggerUI(options =>
 {
-    options.SwaggerEndpoint("v1/swagger.json", "SellerAPI");
+    options.SwaggerEndpoint("v1/swagger.json", "SellerAPI V1");
 });
 
 app.Run();

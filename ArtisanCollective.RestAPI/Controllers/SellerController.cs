@@ -7,8 +7,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace ArtisanCollective.RestAPI.Controllers;
 
-[ApiController]
 [Route("[controller]")]
+[ApiController]
 public class SellersController : ControllerBase
 {
     private readonly ISellerLogic _sellerLogic;
@@ -18,7 +18,7 @@ public class SellersController : ControllerBase
         this._sellerLogic = sellerLogic; 
     }
 
-    [HttpPost("insertseller")]
+    [HttpPost]
     public IActionResult InsertSeller([FromBody] Seller sellerToInsert)
     {
        
