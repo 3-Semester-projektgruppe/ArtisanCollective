@@ -21,7 +21,7 @@ namespace ArtisanCollective.RestAPI.ModelConvert
             SellerDTO sellerDTO = null;
             if (inSeller != null)
             {
-                sellerDTO = new(inSeller.FirstName, inSeller.LastName, inSeller.PhoneNO, inSeller.Email, inSeller.StreetName, inSeller.PropertyNO, inSeller.ZipcodeCityID);
+                sellerDTO = new(inSeller.FirstName, inSeller.LastName, inSeller.PhoneNO, inSeller.Email, inSeller.StreetName, inSeller.PropertyNO, inSeller.ZipcodeCityID, inSeller.HasCVR, inSeller.CVR);
             }
             return sellerDTO;
         }
@@ -38,6 +38,8 @@ namespace ArtisanCollective.RestAPI.ModelConvert
                     inSellerDTO.StreetName,
                     inSellerDTO.PropertyNo,
                     inSellerDTO.ZipcodeCityID,
+                    inSellerDTO.HasCVR,
+                    inSellerDTO.CVR
 
                 );
             }
