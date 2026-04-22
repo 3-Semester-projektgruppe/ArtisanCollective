@@ -46,7 +46,7 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
 
         public bool InsertSellerToDataBase(Seller seller)
         {
-            return _SellerAccess.InsertSellerToDatabase(seller);
+            return _SellerAccess.CreateSeller(seller);
         }
     }
 }

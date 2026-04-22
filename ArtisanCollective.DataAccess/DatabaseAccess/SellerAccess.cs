@@ -21,7 +21,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
             throw new NotImplementedException();
         }
 
-        public bool InsertSellerToDatabase(Seller sellerToInsert)
+        public bool CreateSeller(Seller sellerToInsert)
         {
             int numRowsInserted = 0;
             using (SqlConnection connection = new SqlConnection(connectionString))
