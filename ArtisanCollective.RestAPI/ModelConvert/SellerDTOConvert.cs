@@ -18,12 +18,28 @@ namespace ArtisanCollective.RestAPI.ModelConvert
 
         public static SellerDTO? GetSellerDTO(Seller inSeller)
         {
-            SellerDTO sellerDTO = null;
+            SellerDTO newSellerDTO = null;
             if (inSeller != null)
             {
-                sellerDTO = new(inSeller.FirstName, inSeller.LastName, inSeller.PhoneNO, inSeller.Email, inSeller.StreetName, inSeller.PropertyNO, inSeller.ZipcodeCity, "seller",inSeller.HasCVR, inSeller.CVR);
+                newSellerDTO = new();
+                newSellerDTO.PersonType = inSeller.PersonType;
+                newSellerDTO.ID = inSeller.ID;
+                newSellerDTO.FirstName = inSeller.FirstName;
+                newSellerDTO.LastName = inSeller.LastName;
+                newSellerDTO.PhoneNo = inSeller.PhoneNO.PhoneNO;
+                newSellerDTO.Email = inSeller.Email.Email;
+                newSellerDTO.StreetName = inSeller.StreetName;
+                newSellerDTO.PropertyNO = inSeller.PropertyNO;
+                newSellerDTO.Zipcode = inSeller.ZipcodeCity.ZipCode;
+                newSellerDTO.City = inSeller.ZipcodeCity.City;
+                if (inSeller.HasCVR)
+                {
+                    newSellerDTO.HasCVR = inSeller.HasCVR;
+                    newSellerDTO.CVR = inSeller.CVR;
+                }
             }
-            return sellerDTO;
+            return newSellerDTO;
+          //sellerDTO = new(inSeller.FirstName, inSeller.LastName, inSeller.PhoneNO, inSeller.Email, inSeller.StreetName, inSeller.PropertyNO, inSeller.ZipcodeCity, "seller",inSeller.HasCVR, inSeller.CVR);
         }
         public static Seller? GetSeller(SellerDTO inSellerDTO) // Tager En seller fra frontend laver det om til et objekt så det kan sendes til database
         {
