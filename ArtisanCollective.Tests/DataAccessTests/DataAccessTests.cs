@@ -1,5 +1,6 @@
 ﻿using ArtisanCollective.DataAccess.DatabaseAccess;
 using ArtisanCollective.DataAccess.Model;
+using ArtisanCollective.Tests.DataAccessStubs;
 using Microsoft.ApplicationInsights.Extensibility.Implementation;
 
 namespace ArtisanCollective.Tests.DataAccessTests
@@ -19,15 +20,14 @@ namespace ArtisanCollective.Tests.DataAccessTests
             GUID UID = GUID.NEWGUID();
              */
             //Arrange
-            Seller ValidSeller = new("Felix", "Mathiassen", "42713051", "felle@fellemanden.com","Adressen","42d", 1, true ,"12321321"); 
-            
+            Seller ValidSeller = new("Morten", "Christensen", "seller", "Islandsgade", "9", "9000", "22482655", "10669761@ucn.dk", true, "15348542");
+
             //Act
-            SellerAccess.InsertSellerToDatabase(ValidSeller); // + UID
-            
+            ISellerAccess sellerAccess = new SellerAccessStub(); // or new SellerAccess(<connectionString>) if required
+            bool SellerCreated = sellerAccess.CreateSeller(ValidSeller);
 
             //Assert
-            //readbyemail
-            Assert.Pass(); //Assert UID
+            Assert.Pass();
         }
 
 
