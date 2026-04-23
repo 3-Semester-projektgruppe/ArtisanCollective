@@ -9,8 +9,13 @@ namespace ArtisanCollective.RestAPI.ModelConvert
 
         public static List<SellerDTO?>? GetSellerDTOCollection(IEnumerable<Seller> inSellers)
         {
-            List<SellerDTO> sellerDTOList = null;
-            throw new NotImplementedException();
+            List<SellerDTO> sellerDTOList = new();
+            foreach(Seller inSeller in inSellers)
+            {
+                sellerDTOList.Add(GetSellerDTO(inSeller));
+
+            }
+            return sellerDTOList;
         }
 
 
@@ -41,25 +46,25 @@ namespace ArtisanCollective.RestAPI.ModelConvert
             return newSellerDTO;
           //sellerDTO = new(inSeller.FirstName, inSeller.LastName, inSeller.PhoneNO, inSeller.Email, inSeller.StreetName, inSeller.PropertyNO, inSeller.ZipcodeCity, "seller",inSeller.HasCVR, inSeller.CVR);
         }
-        public static Seller? GetSeller(SellerDTO inSellerDTO) // Tager En seller fra frontend laver det om til et objekt så det kan sendes til database
-        {
-            Seller seller = null;
-            if (inSellerDTO != null)
-            {
-                seller = new Seller(
-                    inSellerDTO.FirstName,
-                    inSellerDTO.LastName,
-                    inSellerDTO.PhoneNo,
-                    inSellerDTO.Email,
-                    inSellerDTO.StreetName,
-                    inSellerDTO.PropertyNo,
-                    inSellerDTO.ZipcodeCityID,
-                    inSellerDTO.HasCvr,
-                    inSellerDTO.CVR
+        //public static Seller? GetSeller(SellerDTO inSellerDTO) // Tager En seller fra frontend laver det om til et objekt så det kan sendes til database
+        //{
+        //    Seller seller = null;
+        //    if (inSellerDTO != null)
+        //    {
+        //        seller = new Seller(
+        //            inSellerDTO.FirstName,
+        //            inSellerDTO.LastName,
+        //            inSellerDTO.PhoneNo,
+        //            inSellerDTO.Email,
+        //            inSellerDTO.StreetName,
+        //            inSellerDTO.PropertyNo,
+        //            inSellerDTO.ZipcodeCityID,
+        //            inSellerDTO.HasCvr,
+        //            inSellerDTO.CVR
 
-                );
-            }
-            return seller;
-        }
+        //        );
+        //    }
+        //    return seller;
+        //}
     }
 }
