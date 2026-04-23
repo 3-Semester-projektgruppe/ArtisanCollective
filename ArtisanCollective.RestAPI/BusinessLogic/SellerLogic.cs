@@ -14,7 +14,7 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
             _SellerAccess = inSellerAccess;
         }
 
-       
+        
 
         public IEnumerable<SellerDTO?>? GetAllSellers()
         {
