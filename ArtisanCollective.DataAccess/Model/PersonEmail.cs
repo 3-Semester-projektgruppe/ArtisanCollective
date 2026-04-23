@@ -6,6 +6,7 @@ namespace ArtisanCollective.DataAccess.Model
 {
     public class PersonEmail
     {
+        public PersonEmail() { }
         public PersonEmail(int personId, string email)
         {
             PersonId = personId;
