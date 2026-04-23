@@ -1,5 +1,6 @@
 ﻿using ArtisanCollective.DataAccess.DatabaseAccess;
 using ArtisanCollective.DataAccess.Model;
+using ArtisanCollective.RestAPI.BusinessLogic;
 using ArtisanCollective.Tests.DataAccessStubs;
 using Microsoft.ApplicationInsights.Extensibility.Implementation;
 
@@ -20,12 +21,19 @@ namespace ArtisanCollective.Tests.DataAccessTests
             GUID UID = GUID.NEWGUID();
              */
             //Arrange
-            Seller ValidSeller = new("Morten", "Christensen", "seller", "Islandsgade", "9", "9000", "22482655", "10669761@ucn.dk", true, "15348542");
+            SellerLogic sellerlogic = new(new SellerAccessStub()); // or new SellerLogic(new SellerAccess(<connectionString>)) if required
+
+            ZipCodeCity zipCodeCity = new(1, "9000", "Aalborg");
+            PersonPhoneNO phone = new(0, "22482655");
+            PersonEmail email = new(0, "morten@ucn.dk");
+            Seller validSeller = new("Morten", "Christensen", "seller",
+                                      "Islandsgade", "9",
+                                      zipCodeCity, phone, email,
+                                      true, "15348542");
 
             //Act
             ISellerAccess sellerAccess = new SellerAccessStub(); // or new SellerAccess(<connectionString>) if required
-            bool SellerCreated = sellerAccess.CreateSeller(ValidSeller);
-
+            bool SellerCreated = sellerAccess.CreateSeller(validSeller);
             //Assert
             Assert.Pass();
         }
