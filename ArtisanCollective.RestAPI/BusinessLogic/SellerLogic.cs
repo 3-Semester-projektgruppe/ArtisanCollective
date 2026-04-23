@@ -29,7 +29,7 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
 
         public SellerDTO? GetSellerByID(int id)
         {
-            Seller sellerToConvert = _SellerAccess.GetSellerByID(id); 
+            Seller sellerToConvert = (Seller)_SellerAccess.GetSellerByID(id); 
 
             SellerDTO? sellerToReturn = ModelConvert.SellerDTOConvert.GetSellerDTO(sellerToConvert);
 
