@@ -12,16 +12,30 @@ namespace ArtisanCollective.RestAPI.ModelConvert
             List<SellerDTO> sellerDTOList = new();
             foreach(Seller inSeller in inSellers)
             {
-                sellerDTOList.Add(GetSellerDTO(inSeller));
+                sellerDTOList.Add(ConvertSellerToDTO(inSeller));
 
             }
             return sellerDTOList;
         }
 
 
-
+        /*
+         * #TODO
+         * Handle seller is Null
+         * throw InvalidArgument exception??
+         * 
+         */
 
         public static SellerDTO? GetSellerDTO(Seller inSeller)
+        {
+            SellerDTO newSellerDTO = null;
+            if (inSeller != null)
+            {
+                 newSellerDTO = ConvertSellerToDTO(inSeller); 
+            }
+            return newSellerDTO;
+        }
+        private static SellerDTO ConvertSellerToDTO(Seller inSeller) 
         {
             SellerDTO newSellerDTO = null;
             if (inSeller != null)
@@ -44,8 +58,10 @@ namespace ArtisanCollective.RestAPI.ModelConvert
                 }
             }
             return newSellerDTO;
-          //sellerDTO = new(inSeller.FirstName, inSeller.LastName, inSeller.PhoneNO, inSeller.Email, inSeller.StreetName, inSeller.PropertyNO, inSeller.ZipcodeCity, "seller",inSeller.HasCVR, inSeller.CVR);
         }
+
+
+
         //public static Seller? GetSeller(SellerDTO inSellerDTO) // Tager En seller fra frontend laver det om til et objekt så det kan sendes til database
         //{
         //    Seller seller = null;
