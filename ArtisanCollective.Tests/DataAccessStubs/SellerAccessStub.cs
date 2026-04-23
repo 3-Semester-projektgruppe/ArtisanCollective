@@ -17,5 +17,10 @@ namespace ArtisanCollective.Tests.DataAccessStubs
         {
             throw new NotImplementedException();
         }
+
+        public bool CreateSeller(Seller sellerToAdd)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
