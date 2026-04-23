@@ -23,9 +23,13 @@ public class SellerLogicTests
          * 
          */
         SellerLogic sellerLogic = new(new SellerAccessStub()); //SellerAccessStub, for at kunne lave test uden at skulle bruge DB forbindelse
-        Seller validSeller = new( "Morten", "Christensen", "seller", "Islandsgade", "9", "9000", "22482655", "10669761@ucn.dk", true, "15348542"); 
-        
-        
+        ZipCodeCity zipCodeCity = new(1, "9000", "Aalborg");
+        PersonPhoneNO phone = new(0, "22482655");
+        PersonEmail email = new(0, "morten@ucn.dk");
+        Seller validSeller = new("Morten", "Christensen", "seller",
+                                  "Islandsgade", "9",
+                                  zipCodeCity, phone, email,
+                                  true, "15348542");
         //Act
         /*
          SellerLogic InsertSellerToDatabase
