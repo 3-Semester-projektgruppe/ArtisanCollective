@@ -77,7 +77,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
             }
             catch (Exception exc)
             {
-                throw new Exception($"Exception while trying to find zipcode and city with id '{targetId}", exc);
+                throw new Exception($"Exception while trying to find email with id '{targetId}", exc);
             }
         }
 
