@@ -6,6 +6,10 @@ namespace ArtisanCollective.DataAccess.Model
 {
     public class ZipCodeCity
     {
+        public ZipCodeCity()
+        {
+        }
+
         public ZipCodeCity(int zipCodeCityId, string zipCode, string city)
         {
             ZipCodeCityId = zipCodeCityId;
