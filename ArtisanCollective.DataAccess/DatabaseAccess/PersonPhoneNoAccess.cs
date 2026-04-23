@@ -20,8 +20,8 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
         {
             using SqlConnection connection = new SqlConnection(connectionString);
             connection.Open();
-            SqlCommand cmdInsertPhoneNO = new SqlCommand(connectionString, connection);
-            cmdInsertPhoneNO.Parameters.AddWithValue("phoneNO", personPhoneNOToAdd);
+            SqlCommand cmdInsertPhoneNO = new SqlCommand(_insertSql, connection);
+            cmdInsertPhoneNO.Parameters.AddWithValue("phoneNO", personPhoneNOToAdd.PhoneNO);
             try
             {
                 int insertedDBGenerateKey = (int)cmdInsertPhoneNO.ExecuteScalar();
