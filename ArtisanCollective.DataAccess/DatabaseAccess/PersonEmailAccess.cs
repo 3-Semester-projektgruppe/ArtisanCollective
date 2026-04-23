@@ -7,6 +7,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
     public class PersonEmailAccess : IPersonEmailsAccess
     {
         private readonly string _insertSql = "INSERT INTO PersonEmails(Email) VALUES(@email); SELECT CAST(scope_identity() AS int";
+        
         private readonly string? connectionString;
 
         public PersonEmailAccess(IConfiguration inConfig)
@@ -21,7 +22,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
             connection.Open();
             SqlCommand cmdInsertEmail = new SqlCommand(_insertSql, connection);
 
-
+;
             cmdInsertEmail.Parameters.AddWithValue("email", personEmailToAdd.Email);
             try
             {

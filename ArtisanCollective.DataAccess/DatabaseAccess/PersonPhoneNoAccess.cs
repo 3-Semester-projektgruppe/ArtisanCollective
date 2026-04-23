@@ -1,15 +1,37 @@
 ﻿using ArtisanCollective.DataAccess.Model;
+using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace ArtisanCollective.DataAccess.DatabaseAccess
 {
-    internal class PersonPhoneNoAccess : IPersonPhoneNOAccess
+    public class PersonPhoneNoAccess : IPersonPhoneNOAccess
     {
+        private readonly string _insertSql = "INSERT INTO PersonPhoneNOs(phoneNO) VALUES (@phoneNO); SELECT CAST(scope_identity() AS int";
+        
+        private readonly string? connectionString;
+        public PersonPhoneNoAccess(IConfiguration inConfig) 
+        {
+            connectionString = inConfig.GetConnectionString("ConnectMsSqlString");
+        }
         public int CreatePersonPhoneNO(PersonPhoneNO personPhoneNOToAdd)
         {
-            throw new NotImplementedException();
+            using SqlConnection connection = new SqlConnection(connectionString);
+            connection.Open();
+            SqlCommand cmdInsertPhoneNO = new SqlCommand(connectionString, connection);
+            cmdInsertPhoneNO.Parameters.AddWithValue("phoneNO", personPhoneNOToAdd);
+            try
+            {
+                int insertedDBGenerateKey = (int)cmdInsertPhoneNO.ExecuteScalar();
+                personPhoneNOToAdd.PersonId = insertedDBGenerateKey;
+                return insertedDBGenerateKey;
+            }
+            catch (Exception exc)
+            {
+                throw new Exception($"Exception while trying to insert an phone number", exc);
+            }
         }
 
         public bool DeletePersonPhoneNO(int targetId)
