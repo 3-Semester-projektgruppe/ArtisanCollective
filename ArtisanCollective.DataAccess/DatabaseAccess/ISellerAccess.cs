@@ -11,7 +11,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
 
         bool CreateSeller(Seller sellerToAdd);
 
-        Seller GetSellerByID(int id);
+        Person GetSellerByID(int id); //Person access fælles interface
    
     }
 }
