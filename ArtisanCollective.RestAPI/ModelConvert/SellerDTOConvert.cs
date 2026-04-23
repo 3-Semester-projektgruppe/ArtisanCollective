@@ -9,41 +9,78 @@ namespace ArtisanCollective.RestAPI.ModelConvert
 
         public static List<SellerDTO?>? GetSellerDTOCollection(IEnumerable<Seller> inSellers)
         {
-            List<SellerDTO> sellerDTOList = null;
-            throw new NotImplementedException();
+            List<SellerDTO> sellerDTOList = new();
+            foreach(Seller inSeller in inSellers)
+            {
+                sellerDTOList.Add(ConvertSellerToDTO(inSeller));
+
+            }
+            return sellerDTOList;
         }
 
 
-
+        /*
+         * #TODO
+         * Handle seller is Null
+         * throw InvalidArgument exception??
+         * 
+         */
 
         public static SellerDTO? GetSellerDTO(Seller inSeller)
         {
-            SellerDTO sellerDTO = null;
+            SellerDTO newSellerDTO = null;
             if (inSeller != null)
             {
-                sellerDTO = new(inSeller.FirstName, inSeller.LastName, inSeller.PhoneNO, inSeller.Email, inSeller.StreetName, inSeller.PropertyNO, inSeller.ZipcodeCity, "seller",inSeller.HasCVR, inSeller.CVR);
+                 newSellerDTO = ConvertSellerToDTO(inSeller); 
             }
-            return sellerDTO;
+            return newSellerDTO;
         }
-        public static Seller? GetSeller(SellerDTO inSellerDTO) // Tager En seller fra frontend laver det om til et objekt så det kan sendes til database
+        private static SellerDTO ConvertSellerToDTO(Seller inSeller) 
         {
-            Seller seller = null;
-            if (inSellerDTO != null)
+            SellerDTO newSellerDTO = null;
+            if (inSeller != null)
             {
-                seller = new Seller(
-                    inSellerDTO.FirstName,
-                    inSellerDTO.LastName,
-                    inSellerDTO.PhoneNo,
-                    inSellerDTO.Email,
-                    inSellerDTO.StreetName,
-                    inSellerDTO.PropertyNo,
-                    inSellerDTO.ZipcodeCityID,
-                    inSellerDTO.HasCvr,
-                    inSellerDTO.CVR
-
-                );
+                newSellerDTO = new();
+                newSellerDTO.PersonType = inSeller.PersonType;
+                newSellerDTO.ID = inSeller.ID;
+                newSellerDTO.FirstName = inSeller.FirstName;
+                newSellerDTO.LastName = inSeller.LastName;
+                newSellerDTO.PhoneNo = inSeller.PhoneNO.PhoneNO;
+                newSellerDTO.Email = inSeller.Email.Email;
+                newSellerDTO.StreetName = inSeller.StreetName;
+                newSellerDTO.PropertyNO = inSeller.PropertyNO;
+                newSellerDTO.Zipcode = inSeller.ZipcodeCity.ZipCode;
+                newSellerDTO.City = inSeller.ZipcodeCity.City;
+                if (inSeller.HasCVR)
+                {
+                    newSellerDTO.HasCVR = inSeller.HasCVR;
+                    newSellerDTO.CVR = inSeller.CVR;
+                }
             }
-            return seller;
+            return newSellerDTO;
         }
+
+
+
+        //public static Seller? GetSeller(SellerDTO inSellerDTO) // Tager En seller fra frontend laver det om til et objekt så det kan sendes til database
+        //{
+        //    Seller seller = null;
+        //    if (inSellerDTO != null)
+        //    {
+        //        seller = new Seller(
+        //            inSellerDTO.FirstName,
+        //            inSellerDTO.LastName,
+        //            inSellerDTO.PhoneNo,
+        //            inSellerDTO.Email,
+        //            inSellerDTO.StreetName,
+        //            inSellerDTO.PropertyNo,
+        //            inSellerDTO.ZipcodeCityID,
+        //            inSellerDTO.HasCvr,
+        //            inSellerDTO.CVR
+
+        //        );
+        //    }
+        //    return seller;
+        //}
     }
 }
