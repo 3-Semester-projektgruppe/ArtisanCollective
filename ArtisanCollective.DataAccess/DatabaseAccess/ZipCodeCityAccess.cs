@@ -63,7 +63,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
 
                 if (zipcodeCityReader.Read())
                 {
-                    return (ZipCodeCity?)GetZipcodeCityFromReader(zipcodeCityReader);
+                    return GetZipcodeCityFromReader(zipcodeCityReader);
                 }
                 else
                 {
@@ -84,7 +84,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
             throw new NotImplementedException();
         }
 
-        private object GetZipcodeCityFromReader(SqlDataReader zipcodeCityReader)
+        private ZipCodeCity GetZipcodeCityFromReader(SqlDataReader zipcodeCityReader)
         {
             ZipCodeCity zipCodeCity = new ZipCodeCity();
             
