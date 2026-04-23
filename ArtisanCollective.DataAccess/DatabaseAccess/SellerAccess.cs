@@ -54,7 +54,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
 
        
 
-        Seller ISellerAccess.GetSellerByID(int id) //????
+        Person ISellerAccess.GetSellerByID(int id) //????
         {
             throw new NotImplementedException();
         }
