@@ -51,10 +51,14 @@ namespace ArtisanCollective.RestAPI.ModelConvert
                 newSellerDTO.PropertyNO = inSeller.PropertyNO;
                 newSellerDTO.Zipcode = inSeller.ZipcodeCity.ZipCode;
                 newSellerDTO.City = inSeller.ZipcodeCity.City;
+                newSellerDTO.HasCVR = inSeller.HasCVR;
                 if (inSeller.HasCVR)
                 {
-                    newSellerDTO.HasCVR = inSeller.HasCVR;
                     newSellerDTO.CVR = inSeller.CVR;
+                }
+                else
+                {
+                    newSellerDTO.CVR = "-1";
                 }
             }
             return newSellerDTO;
