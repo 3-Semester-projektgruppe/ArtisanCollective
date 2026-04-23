@@ -6,6 +6,10 @@ namespace ArtisanCollective.DataAccess.Model
 {
     public class PersonPhoneNO
     {
+        public PersonPhoneNO()
+        {
+        }
+
         public PersonPhoneNO(int personId, string phoneNO)
         {
             PersonId = personId;
