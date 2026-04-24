@@ -7,9 +7,9 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
 {
     public class SellerLogic : ISellerLogic
     {
-        private readonly IPersonAccess _SellerAccess;
+        private readonly IPersonAccess<Seller> _SellerAccess;
 
-        public SellerLogic(IPersonAccess inSellerAccess)
+        public SellerLogic(IPersonAccess<Seller> inSellerAccess)
         {
             _SellerAccess = inSellerAccess;
         }
