@@ -10,6 +10,9 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
     {
         //https://learncsharpmastery.com/generic-interfaces/
 
+        private readonly string _insertSql = "INSERT INTO Sellers(firstName, lastName, phoneNO, email,hasCvr, cvr,streetname, propertyNO, FKzipcodeCityID) VALUES(@firstName, @lastName, @phoneNO, @email, @hasCvr, @cvr, @streetname, @propertyNO, @FKzipcodeCityID ); SELECT CAST(SCOPE_IDENTITY() AS INT)";
+
+
         private readonly string? connectionString;
 
         public SellerAccess(IConfiguration inConfig)
@@ -27,16 +30,15 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
             throw new NotImplementedException();
         }
 
-        public bool CreatePerson(Seller sellerToInsert)
+        public int CreatePerson(Seller sellerToInsert)
         {
-            int numRowsInserted = 0;
-            using (SqlConnection connection = new SqlConnection(connectionString))
+           using (SqlConnection connection = new SqlConnection(connectionString))
             {
                 connection.Open();
-                using (SqlCommand cmdInsertSeller = connection.CreateCommand())
-                {
-                    cmdInsertSeller.CommandText =
-                        "INSERT INTO Sellers(firstName, lastName, phoneNO, email,hasCvr, cvr,streetname, propertyNO, FKzipcodeCityID) VALUES(@firstName, @lastName, @phoneNO, @email, @hasCvr, @cvr, @streetname, @propertyNO, @FKzipcodeCityID ); SELECT CAST(SCOPE_IDENTITY() AS INT)";
+                SqlCommand cmdInsertSeller = new SqlCommand(_insertSql, connection);
+                
+                    
+                       
                     cmdInsertSeller.Parameters.AddWithValue("firstName", sellerToInsert.FirstName);
                     cmdInsertSeller.Parameters.AddWithValue("lastName", sellerToInsert.LastName);
                     cmdInsertSeller.Parameters.AddWithValue("phoneNO", sellerToInsert.PhoneNO);
@@ -46,17 +48,23 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
                     cmdInsertSeller.Parameters.AddWithValue("streetname", sellerToInsert.StreetName);
                     cmdInsertSeller.Parameters.AddWithValue("propertyNO", sellerToInsert.PropertyNO);
                     cmdInsertSeller.Parameters.AddWithValue("FKzipcodeCityID", sellerToInsert.ZipcodeCity);
-                    int newID = (int)cmdInsertSeller.ExecuteScalar();
-                    if (newID > 0)
-                    {
-                        sellerToInsert.ID = newID;
-                        numRowsInserted = 1;
-                    }
+                try
+                {
+                    int insertedDbGeneratedKey = (int)cmdInsertSeller.ExecuteScalar();
+                    sellerToInsert.ID = insertedDbGeneratedKey;
+                    return insertedDbGeneratedKey;
+                }
+                catch (Exception exc)
+                {
+                    throw new Exception($"Exception while trying to insert a Seller", exc);
+                }
+                
+                
                 }
             }
 
-            return (numRowsInserted == 1);
-        }
+            
+        
 
      
 
