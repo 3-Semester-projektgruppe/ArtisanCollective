@@ -6,9 +6,10 @@ using Microsoft.Extensions.Configuration;
 namespace ArtisanCollective.DataAccess.DatabaseAccess
 
 {
-    public class SellerAccess : ISellerAccess
+    public class SellerAccess : IPersonAccess<Seller>
     {
-       
+        //https://learncsharpmastery.com/generic-interfaces/
+
         private readonly string? connectionString;
 
         public SellerAccess(IConfiguration inConfig)
@@ -16,12 +17,17 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
             connectionString = inConfig.GetConnectionString("ConnectMsSqlString"); 
         }
 
-        public Seller GetSellerByID(int id)
+        //public Seller GetSellerByID(int id)
+        //{
+        //    throw new NotImplementedException();
+        //}
+
+        Seller IPersonAccess<Seller>.GetPersonById(int id)
         {
             throw new NotImplementedException();
         }
 
-        public bool CreateSeller(Seller sellerToInsert)
+        public bool CreatePerson(Seller sellerToInsert)
         {
             int numRowsInserted = 0;
             using (SqlConnection connection = new SqlConnection(connectionString))
@@ -52,11 +58,8 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
             return (numRowsInserted == 1);
         }
 
-       
+     
 
-        Person ISellerAccess.GetSellerByID(int id) //????
-        {
-            throw new NotImplementedException();
-        }
+       
     }
 }

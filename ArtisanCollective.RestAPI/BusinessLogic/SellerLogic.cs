@@ -7,9 +7,9 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
 {
     public class SellerLogic : ISellerLogic
     {
-        private readonly ISellerAccess _SellerAccess;
+        private readonly IPersonAccess _SellerAccess;
 
-        public SellerLogic(ISellerAccess inSellerAccess)
+        public SellerLogic(IPersonAccess inSellerAccess)
         {
             _SellerAccess = inSellerAccess;
         }
@@ -29,7 +29,7 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
 
         public SellerDTO? GetSellerByID(int id)
         {
-            Seller sellerToConvert = _SellerAccess.GetSellerByID(id); 
+            Seller sellerToConvert = _SellerAccess.GetPersonByID(id); 
 
             SellerDTO? sellerToReturn = ModelConvert.SellerDTOConvert.GetSellerDTO(sellerToConvert);
 
@@ -46,7 +46,7 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
 
         public bool InsertSellerToDataBase(Seller seller)
         {
-            return _SellerAccess.CreateSeller(seller);
+            return _SellerAccess.CreatePerson(seller);
         }
     }
 }
