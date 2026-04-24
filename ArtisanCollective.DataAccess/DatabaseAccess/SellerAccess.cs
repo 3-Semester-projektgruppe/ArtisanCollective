@@ -22,7 +22,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
         //    throw new NotImplementedException();
         //}
 
-        Seller IPersonAccess<Seller>.GetPersonById(int id)
+        public Seller GetPersonById(int id)
         {
             throw new NotImplementedException();
         }
