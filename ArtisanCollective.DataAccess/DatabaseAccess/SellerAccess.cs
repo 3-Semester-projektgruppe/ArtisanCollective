@@ -29,7 +29,19 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
         {
             throw new NotImplementedException();
         }
-
+        /*
+         * New ZipcodeCityAccess
+         * insert ZipcodeCity
+         * SellerToInsert.ZipcodeCityID = autogen ID fra ZipcodeCity
+         * AutoGen id Person id = Insert person
+         * PersonEmail.PersonID = AG id
+         * PersonPhoneNo.PersonID = AG id
+         * insert PersonEmail && Phone
+         * insert resten af seller
+         * 
+         * 
+         * 
+         */
         public int CreatePerson(Seller sellerToInsert)
         {
            using (SqlConnection connection = new SqlConnection(connectionString))
