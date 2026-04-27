@@ -15,7 +15,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
         {
             connectionString = inConfig.GetConnectionString("ConnectMsSqlString");
         }
-        public int CreatePersonEmail(PersonEmail personEmailToAdd)
+        public bool CreatePersonEmail(PersonEmail personEmailToAdd)
         {
             // int numRowsInserted = 0;
             using SqlConnection connection = new SqlConnection(connectionString);
@@ -27,9 +27,8 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
             cmdInsertEmail.Parameters.AddWithValue("email", personEmailToAdd.Email);
             try
             {
-                int insertedDbGeneratedKey = (int)cmdInsertEmail.ExecuteScalar();
-                personEmailToAdd.PersonId = insertedDbGeneratedKey;
-                return insertedDbGeneratedKey;
+              
+                return cmdInsertEmail.ExecuteNonQuery()==1;
             }
             catch (Exception exc)
             {
