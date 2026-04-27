@@ -4,13 +4,13 @@ public class OrderLine
 {
     public OrderLine() {    }
 
-    public OrderLine(Jewerly jewerly, int quantity, decimal pricePerItem)
+    public OrderLine(Jewelry jewelry, int quantity, decimal pricePerItem)
     {
-        this.Jewerly = jewerly;
+        this.Jewelry = jewelry;
         this.Quantity = quantity;
         this.PricePerItem = pricePerItem;
     }
-    public Jewerly Jewerly { get; set; }
+    public Jewelry Jewelry { get; set; }
     public int Quantity { get; set; }
     public decimal PricePerItem { get; set; }
     

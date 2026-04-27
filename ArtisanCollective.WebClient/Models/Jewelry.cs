@@ -2,9 +2,9 @@ using System.ComponentModel;
 
 namespace ArtisanCollective.WebClient.Models;
 
-public class Jewerly
+public class Jewelry
 {
-    public Jewerly(string title, string jewelryQuantity, decimal price, Seller seller)
+    public Jewelry(string title, string jewelryQuantity, decimal price, Seller seller)
     {
         this.Title = title;
         this.JewelryQuantity = jewelryQuantity;

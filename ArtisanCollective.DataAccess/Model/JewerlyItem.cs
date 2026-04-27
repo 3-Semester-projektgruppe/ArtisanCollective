@@ -2,11 +2,11 @@ namespace ArtisanCollective.DataAccess.Model;
 
 public class JewerlyItem
 {
-    public JewerlyItem(int productNo, Jewerly jewerly )
+    public JewerlyItem(int productNo, Jewelry jewelry )
     {
         this.ProductNo = productNo;
-        this.Jewerly = jewerly;
+        this.Jewelry = jewelry;
     }
     public int ProductNo { get; set; }
-    public Jewerly Jewerly{ get; set; }
+    public Jewelry Jewelry{ get; set; }
 }

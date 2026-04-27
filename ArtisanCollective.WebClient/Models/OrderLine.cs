@@ -7,18 +7,18 @@ public class OrderLine
 {
     public OrderLine() {    }
 
-    public OrderLine(int quantity, decimal pricePerItem, Jewerly jewerly)
+    public OrderLine(int quantity, decimal pricePerItem, Jewelry jewelry)
     {
-        this.Jewerly = jewerly;
+        this.Jewelry = jewelry;
         this.Quantity = quantity;
         this.PricePerItem = pricePerItem;
     }
     
-    [DisplayName("Jewerly")]
-    public Jewerly Jewerly { get; set; }
+    [DisplayName("Smykke")]
+    public Jewelry Jewelry { get; set; }
     
-    [DisplayName("Quantity")]
+    [DisplayName("Antal")]
     public int Quantity { get; set; }
-    [DisplayName("Price")]
+    [DisplayName("Pris")]
     public decimal PricePerItem { get; set; }
 }

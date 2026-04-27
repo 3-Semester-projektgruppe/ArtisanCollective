@@ -1,8 +1,8 @@
 namespace ArtisanCollective.DataAccess.Model;
 
-public class Jewerly
+public class Jewelry
 {
-    public Jewerly(int jewerlyId,string title, string description, string category, string material, string colour, string size, string jewelryQuantity)
+    public Jewelry(int jewerlyId,string title, string description, string category, string material, string colour, string size, string jewelryQuantity)
     {
         this.Title = title;
         this.Description = description; 
