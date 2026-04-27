@@ -17,7 +17,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
         {
             connectionString = inConfig.GetConnectionString("ConnectMsSqlString");
         }
-        public int CreatePersonPhoneNO(PersonPhoneNO personPhoneNOToAdd)
+        public bool CreatePersonPhoneNO(PersonPhoneNO personPhoneNOToAdd)
         {
             using SqlConnection connection = new SqlConnection(connectionString);
             connection.Open();
@@ -25,9 +25,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
             cmdInsertPhoneNO.Parameters.AddWithValue("phoneNO", personPhoneNOToAdd.PhoneNO);
             try
             {
-                int insertedDBGenerateKey = (int)cmdInsertPhoneNO.ExecuteScalar();
-                personPhoneNOToAdd.PersonId = insertedDBGenerateKey;
-                return insertedDBGenerateKey;
+                return cmdInsertPhoneNO.ExecuteNonQuery()==1;
             }
             catch (Exception exc)
             {
