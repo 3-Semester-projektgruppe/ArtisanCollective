@@ -25,23 +25,23 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
         //    throw new NotImplementedException();
         //}
 
-        public Seller GetPersonByID(int id) 
+        private Seller GetPersonByID(int id) 
         {
+            return (Seller)base.GetPersonByID(id, new Seller());
             
-            Seller seller = (Seller)base.GetPersonByID(id, new Seller());
-            seller = GetSellerByID(id, seller);
-            return seller;
-            
-        
+           // Seller seller = (Seller)base.GetPersonByID(id, new Seller());
+           // seller = GetSellerByID(id, seller);
+
+
             /* Base.GetPersonByID returner et Person objekt som kan castes til et seller
              * eller senere customer, employee.
             *
             */
-          //  throw new NotImplementedException();
+            //  throw new NotImplementedException();
         }
 
 
-        public Seller GetSellerByID(int targetId, Seller seller)
+        public Seller GetSellerByID(int targetId)
         {
             using SqlConnection connection = new SqlConnection(connectionString);
             connection.Open();
@@ -50,6 +50,8 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
             cmdGetPersonByID.Parameters.AddWithValue("@Id", targetId);
             try
             {
+                //Seller seller = (Seller)base.GetPersonByID(targetId, new Seller());
+                Seller seller = GetPersonByID(targetId);
                 SqlDataReader PersonReader = cmdGetPersonByID.ExecuteReader();
                 return SellerFromReader(PersonReader, seller);
 
