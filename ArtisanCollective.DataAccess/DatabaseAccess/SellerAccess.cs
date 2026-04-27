@@ -6,43 +6,23 @@ using Microsoft.Extensions.Configuration;
 namespace ArtisanCollective.DataAccess.DatabaseAccess
 
 {
-    public class SellerAccess : PersonAccessBase, IPersonAccess<Seller>
+    public class SellerAccess : PersonAccessBase, ISellerAccess //IPersonAccess<Seller>
     {
         //https://learncsharpmastery.com/generic-interfaces/
 
         private readonly string _insertSql = "INSERT INTO Sellers(firstName, lastName, phoneNO, email,hasCvr, cvr,streetname, propertyNO, FKzipcodeCityID) VALUES(@firstName, @lastName, @phoneNO, @email, @hasCvr, @cvr, @streetname, @propertyNO, @FKzipcodeCityID ); SELECT CAST(SCOPE_IDENTITY() AS INT)";
         private readonly string _GetSellerByIDSql = "SELECT * FROM Sellers Where PersonID = id"; //#TODO
 
-      //  private readonly string? connectionString;
+   
 
-        public SellerAccess(IConfiguration inConfig) : base(inConfig)
-        {
-       //     connectionString = inConfig.GetConnectionString("ConnectMsSqlString"); 
-        }
+        public SellerAccess(IConfiguration inConfig) : base(inConfig) { }
 
-        //public Seller GetSellerByID(int id)
-        //{
-        //    throw new NotImplementedException();
-        //}
-
-        public Seller GetPersonByID(int id) 
-        {
-            return (Seller)base.GetPersonByID(id, new Seller());
-            
-           // Seller seller = (Seller)base.GetPersonByID(id, new Seller());
-           // seller = GetSellerByID(id, seller);
-
-
-            /* Base.GetPersonByID returner et Person objekt som kan castes til et seller
-             * eller senere customer, employee.
-            *
-            */
-            //  throw new NotImplementedException();
-        }
+   
 
 
         public Seller GetSellerByID(int targetId)
         {
+            Seller seller = (Seller)base.GetPersonByID(targetId, new Seller());
             using SqlConnection connection = new SqlConnection(connectionString);
             connection.Open();
 
@@ -50,8 +30,6 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
             cmdGetPersonByID.Parameters.AddWithValue("@Id", targetId);
             try
             {
-                //Seller seller = (Seller)base.GetPersonByID(targetId, new Seller());
-                Seller seller = GetPersonByID(targetId);
                 SqlDataReader PersonReader = cmdGetPersonByID.ExecuteReader();
                 return SellerFromReader(PersonReader, seller);
 
@@ -80,6 +58,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
                 connection.Open();
                 SqlCommand cmdInsertSeller = new SqlCommand(_insertSql, connection);
                 
+                    //#TODO
                     
                        
                     cmdInsertSeller.Parameters.AddWithValue("firstName", sellerToInsert.FirstName);
