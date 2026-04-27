@@ -6,18 +6,18 @@ using Microsoft.Extensions.Configuration;
 namespace ArtisanCollective.DataAccess.DatabaseAccess
 
 {
-    public class SellerAccess : IPersonAccess<Seller>
+    public class SellerAccess : PersonAccessBase, IPersonAccess<Seller>
     {
         //https://learncsharpmastery.com/generic-interfaces/
 
         private readonly string _insertSql = "INSERT INTO Sellers(firstName, lastName, phoneNO, email,hasCvr, cvr,streetname, propertyNO, FKzipcodeCityID) VALUES(@firstName, @lastName, @phoneNO, @email, @hasCvr, @cvr, @streetname, @propertyNO, @FKzipcodeCityID ); SELECT CAST(SCOPE_IDENTITY() AS INT)";
+        private readonly string _GetSellerByIDSql = "SELECT * FROM Sellers Where PersonID = id";
 
+      //  private readonly string? connectionString;
 
-        private readonly string? connectionString;
-
-        public SellerAccess(IConfiguration inConfig)
+        public SellerAccess(IConfiguration inConfig) : base(inConfig)
         {
-            connectionString = inConfig.GetConnectionString("ConnectMsSqlString"); 
+       //     connectionString = inConfig.GetConnectionString("ConnectMsSqlString"); 
         }
 
         //public Seller GetSellerByID(int id)
@@ -25,23 +25,52 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
         //    throw new NotImplementedException();
         //}
 
-        public Seller GetPersonById(int id)
+        public Seller GetPersonByID(int id) 
         {
-            throw new NotImplementedException();
+            
+            Seller seller = (Seller)base.GetPersonByID(id, new Seller());
+            seller = GetSellerByID(id, seller);
+            return seller;
+            
+        
+            /* Base.GetPersonByID returner et Person objekt som kan castes til et seller
+             * eller senere customer, employee.
+            *
+            */
+          //  throw new NotImplementedException();
         }
-        /*
-         * New ZipcodeCityAccess
-         * insert ZipcodeCity
-         * SellerToInsert.ZipcodeCityID = autogen ID fra ZipcodeCity
-         * AutoGen id Person id = Insert person
-         * PersonEmail.PersonID = AG id
-         * PersonPhoneNo.PersonID = AG id
-         * insert PersonEmail && Phone
-         * insert resten af seller
-         * 
-         * 
-         * 
-         */
+
+
+        public Seller GetSellerByID(int targetId, Seller seller)
+        {
+            using SqlConnection connection = new SqlConnection(connectionString);
+            connection.Open();
+
+            SqlCommand cmdGetPersonByID = new SqlCommand(_GetSellerByIDSql, connection);
+            cmdGetPersonByID.Parameters.AddWithValue("@Id", targetId);
+            try
+            {
+                SqlDataReader PersonReader = cmdGetPersonByID.ExecuteReader();
+                return SellerFromReader(PersonReader, seller);
+
+            }
+            catch (Exception exc)
+            {
+                throw new Exception($"Exception while trying to find email with id '{targetId}", exc);
+            }
+        }
+
+        private Seller SellerFromReader(SqlDataReader SellerReader, Seller sellerToReturn)
+        {
+            sellerToReturn.HasCVR = (bool)SellerReader["HasCVR"];
+            if (sellerToReturn.HasCVR)
+            {
+                sellerToReturn.CVR = (string)SellerReader["CVRNumber"];
+            }
+            return sellerToReturn;
+
+        }
+   
         public int CreatePerson(Seller sellerToInsert)
         {
            using (SqlConnection connection = new SqlConnection(connectionString))

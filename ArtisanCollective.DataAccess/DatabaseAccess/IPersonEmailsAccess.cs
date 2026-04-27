@@ -5,7 +5,7 @@ using System.Text;
 
 namespace ArtisanCollective.DataAccess.DatabaseAccess
 {
-    internal interface IPersonEmailsAccess
+    public interface IPersonEmailsAccess
     {
         IEnumerable<PersonEmail>? GetPersonEmailsAll();
         PersonEmail? GetPersonEmailById(int targetId);

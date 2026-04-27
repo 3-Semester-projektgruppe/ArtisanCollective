@@ -7,7 +7,7 @@ using ArtisanCollective.DataAccess.Model;
     public interface ISellerLogic
     {
         IEnumerable<SellerDTO?>? GetAllSellers();
-        SellerDTO? GetSellerByID(int id);
+        SellerDTO? GetSellerDTOByID(int id);
         bool InsertSellerToDataBase(Seller seller);
     }
 }

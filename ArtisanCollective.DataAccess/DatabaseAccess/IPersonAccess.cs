@@ -17,6 +17,6 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
     public interface IPersonAccess<T>
     {
         int CreatePerson(T personToAdd);
-        T GetPersonById(int id);
+        T GetPersonByID(int id);
     }
 }
