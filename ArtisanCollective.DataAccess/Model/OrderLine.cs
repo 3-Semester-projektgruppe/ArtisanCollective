@@ -1,8 +1,10 @@
 namespace ArtisanCollective.DataAccess.Model;
 
-public class CartLine
+public class OrderLine
 {
-    public CartLine(Jewerly jewerly, int quantity, decimal pricePerItem)
+    public OrderLine() {    }
+
+    public OrderLine(Jewerly jewerly, int quantity, decimal pricePerItem)
     {
         this.Jewerly = jewerly;
         this.Quantity = quantity;

@@ -9,18 +9,18 @@ public class CartController : Controller
     public IActionResult addToCart(Jewerly jewerly)
     {
         string? cartString = HttpContext.Session.GetString("cart");
-        Cart cart;
+        Order cart;
         if (cartString == null)
         {
-            cart = new Cart();
+            cart = new Order();
         }
         else
         {
-            cart = JsonSerializer.Deserialize<Cart>(cartString);
+            cart = JsonSerializer.Deserialize<Order>(cartString);
         }
         decimal price; 
         price = jewerly.Prices.OrderByDescending(p => p.Date).First().Price;
-        CartLine line = new CartLine(jewerly, 1, price );
+        OrderLine line = new OrderLine(jewerly, 1, price );
         cart.Lines.Add(line); 
         HttpContext.Session.SetString("cart", JsonSerializer.Serialize(cart));
        return RedirectToAction("Index"); // skal ændres Til anonnece adresse når den bliver lavet
@@ -29,14 +29,14 @@ public class CartController : Controller
     public IActionResult RemoveFromCart(int jewerlyId)
     {
         string? cartString = HttpContext.Session.GetString("cart");
-        Cart cart;
+        Order cart;
         if (cartString == null)
         {
-            cart = new Cart();
+            cart = new Order();
         }
         else
         {
-            cart = JsonSerializer.Deserialize<Cart>(cartString);
+            cart = JsonSerializer.Deserialize<Order>(cartString);
         }
 
         cart.Lines.RemoveAll(line => line.Jewerly.JewerlyId == jewerlyId);
@@ -46,16 +46,16 @@ public class CartController : Controller
     public IActionResult UpdateCart(int jewerlyId, int quantity)
     {
         string? cartString = HttpContext.Session.GetString("cart");
-        Cart cart;
+        Order cart;
         if (cartString == null)
         {
-            cart = new Cart();
+            cart = new Order();
         }
         else
         {
-            cart = JsonSerializer.Deserialize<Cart>(cartString);
+            cart = JsonSerializer.Deserialize<Order>(cartString);
         }
-        CartLine? line = cart.Lines.FirstOrDefault(line => line.Jewerly.JewerlyId == jewerlyId);
+        OrderLine? line = cart.Lines.FirstOrDefault(line => line.Jewerly.JewerlyId == jewerlyId);
         if (line != null)
         {
             line.Quantity = quantity;
