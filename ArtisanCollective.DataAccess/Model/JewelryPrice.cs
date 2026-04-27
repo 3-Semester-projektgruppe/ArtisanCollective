@@ -1,8 +1,8 @@
 namespace ArtisanCollective.DataAccess.Model;
 
-public class JewerlyPrice
+public class JewelryPrice
 {
-    public JewerlyPrice(decimal price, DateTime date)
+    public JewelryPrice(decimal price, DateTime date)
     {
         this.Price = price;
         this.Date = date;
