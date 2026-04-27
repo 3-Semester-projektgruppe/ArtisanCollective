@@ -6,15 +6,18 @@ using Microsoft.Extensions.Configuration;
 namespace ArtisanCollective.DataAccess.DatabaseAccess
 
 {
-    public class SellerAccess : IPersonAccess<Seller>
+    public class SellerAccess : PersonAccessBase, IPersonAccess<Seller>
     {
         //https://learncsharpmastery.com/generic-interfaces/
 
-        private readonly string? connectionString;
+        private readonly string _insertSql = "INSERT INTO Sellers(firstName, lastName, phoneNO, email,hasCvr, cvr,streetname, propertyNO, FKzipcodeCityID) VALUES(@firstName, @lastName, @phoneNO, @email, @hasCvr, @cvr, @streetname, @propertyNO, @FKzipcodeCityID ); SELECT CAST(SCOPE_IDENTITY() AS INT)";
+        private readonly string _GetSellerByIDSql = "SELECT * FROM Sellers Where PersonID = id"; //#TODO
 
-        public SellerAccess(IConfiguration inConfig)
+      //  private readonly string? connectionString;
+
+        public SellerAccess(IConfiguration inConfig) : base(inConfig)
         {
-            connectionString = inConfig.GetConnectionString("ConnectMsSqlString"); 
+       //     connectionString = inConfig.GetConnectionString("ConnectMsSqlString"); 
         }
 
         //public Seller GetSellerByID(int id)
@@ -22,21 +25,61 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
         //    throw new NotImplementedException();
         //}
 
-        Seller IPersonAccess<Seller>.GetPersonById(int id)
+        public Seller GetPersonByID(int id) 
         {
-            throw new NotImplementedException();
+            
+            Seller seller = (Seller)base.GetPersonByID(id, new Seller());
+            seller = GetSellerByID(id, seller);
+            return seller;
+            
+        
+            /* Base.GetPersonByID returner et Person objekt som kan castes til et seller
+             * eller senere customer, employee.
+            *
+            */
+          //  throw new NotImplementedException();
         }
 
-        public bool CreatePerson(Seller sellerToInsert)
+
+        public Seller GetSellerByID(int targetId, Seller seller)
         {
-            int numRowsInserted = 0;
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            using SqlConnection connection = new SqlConnection(connectionString);
+            connection.Open();
+
+            SqlCommand cmdGetPersonByID = new SqlCommand(_GetSellerByIDSql, connection);
+            cmdGetPersonByID.Parameters.AddWithValue("@Id", targetId);
+            try
+            {
+                SqlDataReader PersonReader = cmdGetPersonByID.ExecuteReader();
+                return SellerFromReader(PersonReader, seller);
+
+            }
+            catch (Exception exc)
+            {
+                throw new Exception($"Exception while trying to find email with id '{targetId}", exc);
+            }
+        }
+
+        private Seller SellerFromReader(SqlDataReader SellerReader, Seller sellerToReturn)
+        {
+            sellerToReturn.HasCVR = (bool)SellerReader["HasCVR"];
+            if (sellerToReturn.HasCVR)
+            {
+                sellerToReturn.CVR = (string)SellerReader["CVRNumber"];
+            }
+            return sellerToReturn;
+
+        }
+   
+        public int CreatePerson(Seller sellerToInsert)
+        {
+           using (SqlConnection connection = new SqlConnection(connectionString))
             {
                 connection.Open();
-                using (SqlCommand cmdInsertSeller = connection.CreateCommand())
-                {
-                    cmdInsertSeller.CommandText =
-                        "INSERT INTO Sellers(firstName, lastName, phoneNO, email,hasCvr, cvr,streetname, propertyNO, FKzipcodeCityID) VALUES(@firstName, @lastName, @phoneNO, @email, @hasCvr, @cvr, @streetname, @propertyNO, @FKzipcodeCityID ); SELECT CAST(SCOPE_IDENTITY() AS INT)";
+                SqlCommand cmdInsertSeller = new SqlCommand(_insertSql, connection);
+                
+                    
+                       
                     cmdInsertSeller.Parameters.AddWithValue("firstName", sellerToInsert.FirstName);
                     cmdInsertSeller.Parameters.AddWithValue("lastName", sellerToInsert.LastName);
                     cmdInsertSeller.Parameters.AddWithValue("phoneNO", sellerToInsert.PhoneNO);
@@ -46,17 +89,23 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
                     cmdInsertSeller.Parameters.AddWithValue("streetname", sellerToInsert.StreetName);
                     cmdInsertSeller.Parameters.AddWithValue("propertyNO", sellerToInsert.PropertyNO);
                     cmdInsertSeller.Parameters.AddWithValue("FKzipcodeCityID", sellerToInsert.ZipcodeCity);
-                    int newID = (int)cmdInsertSeller.ExecuteScalar();
-                    if (newID > 0)
-                    {
-                        sellerToInsert.ID = newID;
-                        numRowsInserted = 1;
-                    }
+                try
+                {
+                    int insertedDbGeneratedKey = (int)cmdInsertSeller.ExecuteScalar();
+                    sellerToInsert.ID = insertedDbGeneratedKey;
+                    return insertedDbGeneratedKey;
+                }
+                catch (Exception exc)
+                {
+                    throw new Exception($"Exception while trying to insert a Seller", exc);
+                }
+                
+                
                 }
             }
 
-            return (numRowsInserted == 1);
-        }
+            
+        
 
      
 

@@ -5,7 +5,7 @@ using System.Text;
 
 namespace ArtisanCollective.DataAccess.DatabaseAccess
 {
-    internal interface IPersonPhoneNOAccess
+    public interface IPersonPhoneNOAccess
     {
         IEnumerable<PersonPhoneNO>? GetPersonPhoneNOAll();
         PersonPhoneNO? GetPersonPhoneNOById(int targetId);

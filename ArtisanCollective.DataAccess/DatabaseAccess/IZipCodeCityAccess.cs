@@ -5,7 +5,7 @@ using System.Text;
 
 namespace ArtisanCollective.DataAccess.DatabaseAccess
 {
-    internal interface IZipCodeCityAccess
+    public interface IZipCodeCityAccess
     {
         IEnumerable<ZipCodeCity>? GetZipCodeCities();
         ZipCodeCity? GetZipCodeCityById(int targetId);

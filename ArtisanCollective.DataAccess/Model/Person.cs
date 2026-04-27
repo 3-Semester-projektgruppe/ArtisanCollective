@@ -7,6 +7,7 @@ namespace ArtisanCollective.DataAccess.Model
 {
     public abstract class Person
     {
+        public Person() { }
         public Person(string firstName, string lastName, string personType, string streetname, string propertyNO, ZipCodeCity zipcodeCity, PersonPhoneNO phoneNo, PersonEmail email)
         {
             
