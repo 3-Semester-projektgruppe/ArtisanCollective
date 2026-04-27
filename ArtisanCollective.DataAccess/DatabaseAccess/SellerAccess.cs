@@ -11,7 +11,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
         //https://learncsharpmastery.com/generic-interfaces/
 
         private readonly string _insertSql = "INSERT INTO Sellers(firstName, lastName, phoneNO, email,hasCvr, cvr,streetname, propertyNO, FKzipcodeCityID) VALUES(@firstName, @lastName, @phoneNO, @email, @hasCvr, @cvr, @streetname, @propertyNO, @FKzipcodeCityID ); SELECT CAST(SCOPE_IDENTITY() AS INT)";
-        private readonly string _GetSellerByIDSql = "SELECT * FROM Sellers Where PersonID = id";
+        private readonly string _GetSellerByIDSql = "SELECT * FROM Sellers Where PersonID = id"; //#TODO
 
       //  private readonly string? connectionString;
 
