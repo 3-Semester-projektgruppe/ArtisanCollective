@@ -41,7 +41,9 @@
                                 <i class="bi bi-basket fs-4"></i>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end">
-                                <li><!-- kurv indhold her --></li>
+                                <li><span class="dropdown-item">Din kurv er tom</span></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" asp-controller="Cart" asp-action="Index">Gå til betalling</a></li>
                             </ul>
                         </li>
                         <li class="nav-item">
@@ -49,7 +51,6 @@
                         </li>
 
                     </ul>
-                    
                 </div>
             </div>
         </nav>
