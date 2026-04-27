@@ -7,7 +7,7 @@ using System.Text;
 
 namespace ArtisanCollective.DataAccess.DatabaseAccess
 {
-    public class PersonAccessBase
+    public class PersonAccessBase 
     {
         private readonly string _InsertPersonSql;
         private readonly string _GetPersonSql = "SELECT * WHERE PersonID = id"; //#TODO udskift * med de faktiske navne

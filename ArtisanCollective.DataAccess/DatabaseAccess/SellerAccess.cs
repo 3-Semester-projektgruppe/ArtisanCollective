@@ -25,7 +25,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
         //    throw new NotImplementedException();
         //}
 
-        private Seller GetPersonByID(int id) 
+        public Seller GetPersonByID(int id) 
         {
             return (Seller)base.GetPersonByID(id, new Seller());
             
