@@ -7,12 +7,12 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
 {
     public class SellerLogic : ISellerLogic
     {
-        private readonly IPersonAccess<Seller> _SellerAccess;
+        private readonly ISellerAccess _SellerAccess;
         private readonly IPersonEmailsAccess _PersonEmailAccess; 
         private readonly IPersonPhoneNOAccess _PersonPhoneNOAccess;
         private readonly IZipCodeCityAccess _ZipcodeCityAccess;
 
-        public SellerLogic(IPersonAccess<Seller> inSellerAccess) //#TODO IPersonPhoneAccess, IZipcodeCityAccess
+        public SellerLogic(ISellerAccess inSellerAccess) //#TODO IPersonPhoneAccess, IZipcodeCityAccess
         {
             _SellerAccess = inSellerAccess;
         }
@@ -59,7 +59,7 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
 
         public Seller GetSellerByID(int id)
         {
-            Seller sellerToFind = _SellerAccess.GetPersonByID(id);
+            Seller sellerToFind = _SellerAccess.GetSellerByID(id);
             sellerToFind.Email = _PersonEmailAccess.GetPersonEmailById(id);
             sellerToFind.PhoneNO = _PersonPhoneNOAccess.GetPersonPhoneNOById(id);
             sellerToFind.ZipcodeCity = _ZipcodeCityAccess.GetZipCodeCityById(zipcodeCityidFromPerson);

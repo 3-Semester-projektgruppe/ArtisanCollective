@@ -14,9 +14,9 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
     //    Person GetPersonByID(int id); //Person access fælles interface
    
     //}
-    public interface IPersonAccess<T>
+    public interface IPersonAccess
     {
-        int CreatePerson(T personToAdd);
-        T GetPersonByID(int id);
+        int CreatePerson(Person personToAdd);
+        Person GetPersonByID(int id, Person p);
     }
 }

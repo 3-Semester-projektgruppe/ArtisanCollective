@@ -7,7 +7,7 @@ using System.Text;
 
 namespace ArtisanCollective.DataAccess.DatabaseAccess
 {
-    public class PersonAccessBase
+    public class PersonAccessBase : IPersonAccess
     {
         private readonly string _InsertPersonSql;
         private readonly string _GetPersonSql = "SELECT * WHERE PersonID = id"; //#TODO udskift * med de faktiske navne
@@ -50,6 +50,9 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
 
         public int InsertPerson() { return 0; }
 
-
+        public int CreatePerson(Person personToAdd)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
