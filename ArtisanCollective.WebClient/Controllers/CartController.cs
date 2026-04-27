@@ -1,71 +1,88 @@
-using System.Text.Json;
-using ArtisanCollective.DataAccess.Model;
+using ArtisanCollective.WebClient.BusinessLogic;
+using ArtisanCollective.WebClient.Models;
+using ArtisanCollective.WebClient.ServiceAccess;
 using Microsoft.AspNetCore.Mvc;
 
-namespace ArtisanCollective.WebClient.Controllers;
-
-public class CartController : Controller
+namespace ArtisanCollective.WebClient.Controllers
 {
-    // GET: CartController
-    public ActionResult Index()
+    public class CartController : Controller
     {
-        return View();
-    }
-    public IActionResult addToCart(Jewelry jewelry)
-    {
-        string? cartString = HttpContext.Session.GetString("cart");
-        Order cart;
-        if (cartString == null)
-        {
-            cart = new Order();
-        }
-        else
-        {
-            cart = JsonSerializer.Deserialize<Order>(cartString);
-        }
-        decimal price;
-        price = jewelry.Prices.OrderByDescending(p => p.Date).First().Price;
-        OrderLine line = new OrderLine(jewelry, 1, price);
-        cart.Lines.Add(line);
-        HttpContext.Session.SetString("cart", JsonSerializer.Serialize(cart));
-        return RedirectToAction("Index"); // skal ændres Til anonnece adresse når den bliver lavet
-    }
+        private readonly CartLogic _cartLogic;
 
-    public IActionResult RemoveFromCart(int jewerlyId)
-    {
-        string? cartString = HttpContext.Session.GetString("cart");
-        Order cart;
-        if (cartString == null)
+        public CartController(IHttpContextAccessor httpContextAccessor)
         {
-            cart = new Order();
-        }
-        else
-        {
-            cart = JsonSerializer.Deserialize<Order>(cartString);
+            _cartLogic = new CartLogic(httpContextAccessor);
         }
 
-        cart.Lines.RemoveAll(line => line.Jewelry.JewerlyId == jewerlyId);
-        HttpContext.Session.SetString("cart", JsonSerializer.Serialize(cart));
-        return RedirectToAction("Index"); // skal ændres Til anonnece adresse når den bliver lavet
-    }
-    public IActionResult UpdateCart(int jewerlyId, int quantity)
-    {
-        string? cartString = HttpContext.Session.GetString("cart");
-        Order cart;
-        if (cartString == null)
+        // GET: CartController
+        public ActionResult Index()
         {
-            cart = new Order();
+            Order cart = _cartLogic.GetCart();
+            return View(cart);
         }
-        else
+
+        // POST: CartController/AddToCart
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult AddToCart(Jewelry jewelry, decimal price)
         {
-            cart = JsonSerializer.Deserialize<Order>(cartString);
+            try
+            {
+                _cartLogic.AddToCart(jewelry, price);
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                return View();
+            }
         }
-        OrderLine? line = cart.Lines.FirstOrDefault(line => line.Jewelry.JewerlyId == jewerlyId);
-        if (line != null)
+
+        // POST: CartController/RemoveFromCart
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult RemoveFromCart(int jewelryId)
         {
-            line.Quantity = quantity;
+            try
+            {
+                _cartLogic.RemoveFromCart(jewelryId);
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                return View();
+            }
         }
-        HttpContext.Session.SetString("cart", JsonSerializer.Serialize(cart));
-        return RedirectToAction("Index"); // skal ændres Til anonnece adresse når den bliver lavet
+
+        // POST: CartController/UpdateCart
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult UpdateCart(int jewelryId, int quantity)
+        {
+            try
+            {
+                _cartLogic.UpdateQuantity(jewelryId, quantity);
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                return View();
+            }
+        }
+
+        // POST: CartController/ClearCart
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult ClearCart()
+        {
+            try
+            {
+                _cartLogic.ClearCart();
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                return View();
+            }
+        }
     }
 }
