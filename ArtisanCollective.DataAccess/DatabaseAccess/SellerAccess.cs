@@ -58,6 +58,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
                 connection.Open();
                 SqlCommand cmdInsertSeller = new SqlCommand(_insertSql, connection);
                 
+                    //#TODO
                     
                        
                     cmdInsertSeller.Parameters.AddWithValue("firstName", sellerToInsert.FirstName);
