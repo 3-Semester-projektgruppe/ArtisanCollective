@@ -9,7 +9,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
     {
         IEnumerable<PersonEmail>? GetPersonEmailsAll();
         PersonEmail? GetPersonEmailById(int targetId);
-        int CreatePersonEmail(PersonEmail personEmailToAdd);
+        bool CreatePersonEmail(PersonEmail personEmailToAdd);
         bool UpdatePersonEmail(PersonEmail personEmailToUpdate);
         bool DeletePersonEmailById(int targetId);
     }
