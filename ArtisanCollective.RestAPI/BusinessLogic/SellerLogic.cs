@@ -38,7 +38,7 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
             //Seller sellerToConvert = (Seller)_SellerAccess.GetSellerByID(id); 
 
 
-            SellerDTO? sellerToReturn = ModelConvert.SellerDTOConvert.GetSellerDTO(sellerToConvert);
+            SellerDTO? sellerToReturn = null; //ModelConvert.SellerDTOConvert.GetSellerDTO(sellerToConvert);
 
             return sellerToReturn;
         }
@@ -54,7 +54,7 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
         public bool InsertSellerToDataBase(Seller seller)
         {
 
-            return _SellerAccess.CreatePerson(seller);
+            return false;//_SellerAccess.CreatePerson(seller);
         }
 
         public Seller GetSellerByID(int id)
@@ -62,7 +62,7 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
             Seller sellerToFind = _SellerAccess.GetSellerByID(id);
             sellerToFind.Email = _PersonEmailAccess.GetPersonEmailById(id);
             sellerToFind.PhoneNO = _PersonPhoneNOAccess.GetPersonPhoneNOById(id);
-            sellerToFind.ZipcodeCity = _ZipcodeCityAccess.GetZipCodeCityById(zipcodeCityidFromPerson);
+            sellerToFind.ZipcodeCity = _ZipcodeCityAccess.GetZipCodeCityById(sellerToFind.ZipcodeCity.ZipCodeCityId);
             /* ^
              * | Seller objektBuilder?
              * 

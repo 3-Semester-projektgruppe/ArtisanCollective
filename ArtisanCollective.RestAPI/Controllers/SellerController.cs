@@ -36,7 +36,7 @@ public class SellersController : ControllerBase
     [Route("{id}")]
     public ActionResult<SellerDTO?> GetSellerByID(int id)
     {
-        SellerDTO? sellerDTOToReturn = _sellerLogic.GetSellerByID(id);
+        SellerDTO? sellerDTOToReturn = null;//_sellerLogic.GetSellerByID(id);
         if(sellerDTOToReturn == null)
         {
             return StatusCode(500, "Something went wrong");

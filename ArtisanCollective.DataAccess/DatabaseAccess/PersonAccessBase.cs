@@ -44,6 +44,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
             personToReturn.FirstName = (string)PersonReader["FirstName"];
             personToReturn.LastName = (string)PersonReader["LastName"];
             personToReturn.StreetName = (string)PersonReader["StreetName"];
+            personToReturn.ZipcodeCity.ZipCodeCityId = (int)PersonReader["ZipcodeCityID"];
             return personToReturn;
         }
         //#TODO
