@@ -6,7 +6,7 @@ using Microsoft.Extensions.Configuration;
 namespace ArtisanCollective.DataAccess.DatabaseAccess
 
 {
-    public class SellerAccess : PersonAccessBase, ISellerAccess //IPersonAccess<Seller>
+    public class SellerAccess : PersonAccessBase, ISellerAccess //IPersonAccess<Product>
     {
         //https://learncsharpmastery.com/generic-interfaces/
 
@@ -20,9 +20,9 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
    
 
 
-        public Seller GetSellerByID(int targetId)
+        public Product GetSellerByID(int targetId)
         {
-            Seller seller = (Seller)base.GetPersonByID(targetId, new Seller());
+            Product seller = (Product)base.GetPersonByID(targetId, new Product());
             using SqlConnection connection = new SqlConnection(connectionString);
             connection.Open();
 
@@ -40,7 +40,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
             }
         }
 
-        private Seller SellerFromReader(SqlDataReader SellerReader, Seller sellerToReturn)
+        private Product SellerFromReader(SqlDataReader SellerReader, Product sellerToReturn)
         {
             sellerToReturn.HasCVR = (bool)SellerReader["HasCVR"];
             if (sellerToReturn.HasCVR)
@@ -51,7 +51,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
 
         }
    
-        public int CreatePerson(Seller sellerToInsert)
+        public int CreatePerson(Product sellerToInsert)
         {
            using (SqlConnection connection = new SqlConnection(connectionString))
             {
@@ -78,7 +78,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
                 }
                 catch (Exception exc)
                 {
-                    throw new Exception($"Exception while trying to insert a Seller", exc);
+                    throw new Exception($"Exception while trying to insert a Product", exc);
                 }
                 
                 

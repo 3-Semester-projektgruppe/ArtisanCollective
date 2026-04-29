@@ -27,7 +27,7 @@ namespace ArtisanCollective.WebClient.Models
 
         //TODO
         //Skal bruges senere - jeg er lidt i tvivl om hvorvidt alle parametrene skal med
-        //public Seller(int id, string firstName, string lastName, string phoneNo, string email, string streetName, string houseNo, int zipcode, string city, bool hasCVR, int cVR, string password, string confirmPassword, bool acceptTermsOfUse, bool acceptPrivacyTerms)
+        //public Product(int id, string firstName, string lastName, string phoneNo, string email, string streetName, string houseNo, int zipcode, string city, bool hasCVR, int cVR, string password, string confirmPassword, bool acceptTermsOfUse, bool acceptPrivacyTerms)
         //    : this (firstName, lastName, phoneNo, email, streetName, houseNo, zipcode, city, hasCVR, cVR, password, confirmPassword, acceptTermsOfUse, acceptPrivacyTerms)
         //{
         //    Id = id;  

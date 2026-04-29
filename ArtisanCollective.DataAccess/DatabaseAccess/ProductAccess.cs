@@ -86,7 +86,7 @@ public class ProductAccess : IProduct
         }
         catch (Exception exc)
         {
-            throw new Exception($"Exception while trying to insert a Seller", exc);
+            throw new Exception($"Exception while trying to insert a Product", exc);
         }
     }
     

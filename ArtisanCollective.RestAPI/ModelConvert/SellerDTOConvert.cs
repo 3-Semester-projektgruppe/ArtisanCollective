@@ -7,10 +7,10 @@ namespace ArtisanCollective.RestAPI.ModelConvert
     public class SellerDTOConvert
     {
 
-        public static List<SellerDTO?>? GetSellerDTOCollection(IEnumerable<Seller> inSellers)
+        public static List<SellerDTO?>? GetSellerDTOCollection(IEnumerable<Product> inSellers)
         {
             List<SellerDTO> sellerDTOList = new();
-            foreach(Seller inSeller in inSellers)
+            foreach(Product inSeller in inSellers)
             {
                 sellerDTOList.Add(ConvertSellerToDTO(inSeller));
 
@@ -26,7 +26,7 @@ namespace ArtisanCollective.RestAPI.ModelConvert
          * 
          */
 
-        public static SellerDTO? GetSellerDTO(Seller inSeller)
+        public static SellerDTO? GetSellerDTO(Product inSeller)
         {
             SellerDTO newSellerDTO = null;
             if (inSeller != null)
@@ -35,7 +35,7 @@ namespace ArtisanCollective.RestAPI.ModelConvert
             }
             return newSellerDTO;
         }
-        private static SellerDTO ConvertSellerToDTO(Seller inSeller) 
+        private static SellerDTO ConvertSellerToDTO(Product inSeller) 
         {
             SellerDTO newSellerDTO = null;
             if (inSeller != null)
@@ -66,12 +66,12 @@ namespace ArtisanCollective.RestAPI.ModelConvert
 
 
 
-        //public static Seller? GetSeller(SellerDTO inSellerDTO) // Tager En seller fra frontend laver det om til et objekt så det kan sendes til database
+        //public static Product? GetSeller(SellerDTO inSellerDTO) // Tager En seller fra frontend laver det om til et objekt så det kan sendes til database
         //{
-        //    Seller seller = null;
+        //    Product seller = null;
         //    if (inSellerDTO != null)
         //    {
-        //        seller = new Seller(
+        //        seller = new Product(
         //            inSellerDTO.FirstName,
         //            inSellerDTO.LastName,
         //            inSellerDTO.PhoneNo,
