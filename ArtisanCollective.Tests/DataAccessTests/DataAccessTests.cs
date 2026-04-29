@@ -26,7 +26,7 @@ namespace ArtisanCollective.Tests.DataAccessTests
             ZipCodeCity zipCodeCity = new(1, "9000", "Aalborg");
             PersonPhoneNO phone = new(0, "22482655");
             PersonEmail email = new(0, "morten@ucn.dk");
-            Seller validSeller = new("Morten", "Christensen", "seller",
+            Product validSeller = new("Morten", "Christensen", "seller",
                                       "Islandsgade", "9",
                                       zipCodeCity, phone, email,
                                       true, "15348542");

@@ -46,9 +46,9 @@ namespace ArtisanCollective.WebClient.BusinessLogic
            
             /*
              * Magi
-             * Seller -> API
+             * Product -> API
              * API Siger JATAK
-             * Return Task med Seller eller status kode???
+             * Return Task med Product eller status kode???
              */
         }
     }

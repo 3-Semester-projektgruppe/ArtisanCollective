@@ -33,9 +33,9 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
         public SellerDTO? GetSellerDTOByID(int id)
         {
 
-            //Seller sellerToConvert = _SellerAccess.GetPersonByID(id); 
+            //Product sellerToConvert = _SellerAccess.GetPersonByID(id); 
 
-            //Seller sellerToConvert = (Seller)_SellerAccess.GetSellerByID(id); 
+            //Product sellerToConvert = (Product)_SellerAccess.GetSellerByID(id); 
 
 
             SellerDTO? sellerToReturn = null; //ModelConvert.SellerDTOConvert.GetSellerDTO(sellerToConvert);
@@ -43,7 +43,7 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
             return sellerToReturn;
         }
 
-        private bool IsValidSeller(Seller sellerToCheck)
+        private bool IsValidSeller(Product sellerToCheck)
         {
             throw new NotImplementedException();
             /*
@@ -51,20 +51,20 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
              */
         }
 
-        public bool InsertSellerToDataBase(Seller seller)
+        public bool InsertSellerToDataBase(Product seller)
         {
 
             return false;//_SellerAccess.CreatePerson(seller);
         }
 
-        public Seller GetSellerByID(int id)
+        public Product GetSellerByID(int id)
         {
-            Seller sellerToFind = _SellerAccess.GetSellerByID(id);
+            Product sellerToFind = _SellerAccess.GetSellerByID(id);
             sellerToFind.Email = _PersonEmailAccess.GetPersonEmailById(id);
             sellerToFind.PhoneNO = _PersonPhoneNOAccess.GetPersonPhoneNOById(id);
             sellerToFind.ZipcodeCity = _ZipcodeCityAccess.GetZipCodeCityById(sellerToFind.ZipcodeCity.ZipCodeCityId);
             /* ^
-             * | Seller objektBuilder?
+             * | Product objektBuilder?
              * 
              * #TODO
              * 
@@ -85,7 +85,7 @@ public class SellerLogic : ISellerLogic
         this.SellerAccess = sellerAccess;
     }
 
-    public bool InsertSellerToDataBase(Seller seller)
+    public bool InsertSellerToDataBase(Product seller)
     {
         return SellerAccess.InsertSellerToDatabase(seller);
     }

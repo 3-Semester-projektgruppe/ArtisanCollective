@@ -7,7 +7,7 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
 {
     public interface ISellerAccess
     {
-        Seller GetSellerByID(int id);
+        Product GetSellerByID(int id);
 
     }
 }

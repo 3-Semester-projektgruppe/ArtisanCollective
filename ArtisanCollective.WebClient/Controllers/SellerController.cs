@@ -40,7 +40,7 @@ namespace ArtisanCollective.WebClient.Controllers
             /*
              * get bruger info fra form-kasser
              * 
-             * _sellerLogic opret Seller -> API
+             * _sellerLogic opret Product -> API
              * 
              * send seller objekt til RestAPI
              * 
