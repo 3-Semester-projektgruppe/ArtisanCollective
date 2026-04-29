@@ -11,11 +11,11 @@ public class ProductAccess : IProduct
        public double? Price {  get; set; }
        public int? Quantity { get; set; }
        */
-    private readonly string _getAllSql = "SELECT procutId, productName, price, quantity,  FROM Product";
-    private readonly string _getByIdSql = "SELECT productId, productName, price, quantity, FROM Product WHERE productID = @productID";
-    private readonly string _insertSql = "INSERT INTO Product(productName, price, quantity) VALUES(@productName, @price, @quantity,); SELECT CAST(SCOPE_IDENTITY() AS INT)";
-    private readonly string _updateSql = "UPDATE Product SET price = @price, quantity = @quantity WHERE productId = @productId";
-    private readonly string _deleteSql = "DELETE FROM Product WHERE productId = @productId";
+    private readonly string _getAllSql = "SELECT procutId, productName, price, quantity,  FROM Products";
+    private readonly string _getByIdSql = "SELECT productId, productName, price, quantity, FROM Products WHERE productID = @productID";
+    private readonly string _insertSql = "INSERT INTO Products(productName, price, quantity) VALUES(@productName, @price, @quantity,); SELECT CAST(SCOPE_IDENTITY() AS INT)";
+    private readonly string _updateSql = "UPDATE Products SET price = @price, quantity = @quantity WHERE productId = @productId";
+    private readonly string _deleteSql = "DELETE FROM Products WHERE productId = @productId";
 
     private readonly string? connectionString;
 
@@ -32,10 +32,10 @@ public class ProductAccess : IProduct
         SqlCommand cmdGetAll = new SqlCommand(_getAllSql, connection);
         try
         {
-            SqlDataReader jewelryReader = cmdGetAll.ExecuteReader();
-            while (jewelryReader.Read())
+            SqlDataReader prodcutReader = cmdGetAll.ExecuteReader();
+            while (prodcutReader.Read())
             {
-                products.Add(GetProductsFromReader(jewelryReader));
+                products.Add(GetProductsFromReader(prodcutReader));
             }
 
             return products;
@@ -43,22 +43,22 @@ public class ProductAccess : IProduct
         }
         catch (Exception exc)
         {
-            throw new Exception("Exception while trying to get all jewelries", exc);
+            throw new Exception("Exception while trying to get all products", exc);
         }
     }
     
-    public Product? GetProductById(int jewelryId)
+    public Product? GetProductById(int productId)
     {
         using SqlConnection connection = new SqlConnection(connectionString);
         connection.Open();
         SqlCommand cmdGetById = new SqlCommand(_getByIdSql, connection);
-        cmdGetById.Parameters.AddWithValue("@jewelryId", jewelryId);
+        cmdGetById.Parameters.AddWithValue("@prodcutId", productId);
         try
         { 
-            SqlDataReader jewelryReader = cmdGetById.ExecuteReader();
-            if (jewelryReader.Read())
+            SqlDataReader productReader = cmdGetById.ExecuteReader();
+            if (productReader.Read())
             {
-                return GetProductsFromReader(jewelryReader);
+                return GetProductsFromReader(productReader);
             }
             return null;
 
@@ -66,7 +66,7 @@ public class ProductAccess : IProduct
         }
         catch (Exception exc)
         {
-            throw new Exception($"Exception while trying to get jewelry with id '{jewelryId}'", exc);
+            throw new Exception($"Exception while trying to get Product with id '{productId}'", exc);
         }
     }
 
