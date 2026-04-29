@@ -6,11 +6,6 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess;
 
 public class ProductAccess : IProduct
 {
-    /*public int? ProductID { get; set; }
-       public string? ProductName { get; set; }
-       public double? Price {  get; set; }
-       public int? Quantity { get; set; }
-       */
     private readonly string _getAllSql = "SELECT procutId, productName, price, quantity,  FROM Products";
     private readonly string _getByIdSql = "SELECT productId, productName, price, quantity, FROM Products WHERE productID = @productID";
     private readonly string _insertSql = "INSERT INTO Products(productName, price, quantity) VALUES(@productName, @price, @quantity,); SELECT CAST(SCOPE_IDENTITY() AS INT)";
