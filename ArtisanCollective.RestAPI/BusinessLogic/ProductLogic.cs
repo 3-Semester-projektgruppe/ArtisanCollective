@@ -8,25 +8,25 @@ namespace ArtisanCollective.RestAPI.BusinessLogic;
 
 public class ProductLogic : IProductLogic
 {
-    private readonly ProductAccess _productAccess;
+    private readonly IProductAccess _productAccess;
 
-    public ProductLogic(IProductAccess inProducrAccess)
+    public ProductLogic(IProductAccess inProductAccess)
     {
         _productAccess = inProductAccess;
         
     }
 
-    public IEnumerable<ProductDTO?>? GetAllProduct()
-    {
-        IEnumerable<Product>? allProducts = _productAccess.getAllProducts();
-        return ProductDTOConvert.GetProductDTOCollection(allProducts);
-    }
+    //public IEnumerable<ProductDTO?>? GetAllProduct()
+    //{
+    //    IEnumerable<Product>? allProducts = _productAccess.getAllProducts();
+    //    return ProductDTOConvert.GetProductDTOCollection(allProducts);
+    //}
 
-    public ProductDTO? GetProductById(int id)
-    {
-        Product? Product = _ProcuctAccess.GetProductById(id);
-        return ProductDTOConvert.GetProductDTO(Product);
-    }
+    //public ProductDTO? GetProductById(int id)
+    //{
+    //    Product? Product = _ProductAccess.GetProductById(id);
+    //    return ProductDTOConvert.GetProductDTO(Product);
+    //}
 
     public bool InsertProductToDataBase(Product product)
     {
