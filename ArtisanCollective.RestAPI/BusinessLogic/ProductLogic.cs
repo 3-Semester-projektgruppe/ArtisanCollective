@@ -16,17 +16,11 @@ public class ProductLogic : IProductLogic
         
     }
 
-    //public IEnumerable<ProductDTO?>? GetAllProduct()
-    //{
-    //    IEnumerable<Product>? allProducts = _productAccess.getAllProducts();
-    //    return ProductDTOConvert.GetProductDTOCollection(allProducts);
-    //}
-
-    //public ProductDTO? GetProductById(int id)
-    //{
-    //    Product? Product = _ProductAccess.GetProductById(id);
-    //    return ProductDTOConvert.GetProductDTO(Product);
-    //}
+    public IEnumerable<Product> getAllProducts()
+    {
+        IEnumerable<Product> allProducts = _productAccess.getAllProducts();
+        return allProducts;
+    }
 
     public bool InsertProductToDataBase(Product product)
     {
