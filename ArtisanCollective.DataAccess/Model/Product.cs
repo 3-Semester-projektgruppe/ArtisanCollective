@@ -7,7 +7,7 @@ namespace ArtisanCollective.DataAccess.Model
 {
     public class Product
     {
-        public Product(int productId, string productName, double price, int quantity)
+        public Product(int productId, string productName, decimal price, int quantity)
         {
             this.ProductID = productId;
             this.ProductName = productName;
@@ -18,7 +18,7 @@ namespace ArtisanCollective.DataAccess.Model
         
         public int? ProductID { get; set; }
         public string? ProductName { get; set; }
-        public double? Price {  get; set; }
+        public decimal? Price {  get; set; }
         public int? Quantity { get; set; }
 
     }

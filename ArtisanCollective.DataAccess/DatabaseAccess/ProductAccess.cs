@@ -6,11 +6,11 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess;
 
 public class ProductAccess : IProductAccess
 {
-    private readonly string _getAllSql = "SELECT procutId, productName, price, quantity,  FROM Products";
-    private readonly string _getByIdSql = "SELECT productId, productName, price, quantity, FROM Products WHERE productID = @productID";
+    private readonly string _getAllSql = "SELECT productID, productName, price, quantity  FROM Products";
+    private readonly string _getByIdSql = "SELECT productID, productName, price, quantity FROM Products WHERE productID = @productID";
     private readonly string _insertSql = "INSERT INTO Products(productName, price, quantity) VALUES(@productName, @price, @quantity,); SELECT CAST(SCOPE_IDENTITY() AS INT)";
-    private readonly string _updateSql = "UPDATE Products SET price = @price, quantity = @quantity WHERE productId = @productId";
-    private readonly string _deleteSql = "DELETE FROM Products WHERE productId = @productId";
+    private readonly string _updateSql = "UPDATE Products SET price = @price, quantity = @quantity WHERE productID = @productID";
+    private readonly string _deleteSql = "DELETE FROM Products WHERE productID = @productID";
 
     private readonly string? connectionString;
 
@@ -47,7 +47,7 @@ public class ProductAccess : IProductAccess
         using SqlConnection connection = new SqlConnection(connectionString);
         connection.Open();
         SqlCommand cmdGetById = new SqlCommand(_getByIdSql, connection);
-        cmdGetById.Parameters.AddWithValue("@prodcutId", productId);
+        cmdGetById.Parameters.AddWithValue("@prodcutID", productId);
         try
         { 
             SqlDataReader productReader = cmdGetById.ExecuteReader();
@@ -109,7 +109,7 @@ public class ProductAccess : IProductAccess
         using SqlConnection connection = new SqlConnection(connectionString);
         connection.Open();
         SqlCommand cmdDeleteProduct = new SqlCommand(_deleteSql, connection);
-        cmdDeleteProduct.Parameters.AddWithValue("@productId", productId);
+        cmdDeleteProduct.Parameters.AddWithValue("@productID", productId);
         try
         {
             int rowsAffected = cmdDeleteProduct.ExecuteNonQuery();
@@ -125,9 +125,9 @@ public class ProductAccess : IProductAccess
      private Product GetProductsFromReader(SqlDataReader reader)
     {
         return new Product(
-           (int)reader["ProductId"],
+           (int)reader["ProductID"],
             (string)reader["productName"],
-            (double)reader["price"],
+            (decimal)reader["price"],
             (int)reader["quantity"]
             
         );
