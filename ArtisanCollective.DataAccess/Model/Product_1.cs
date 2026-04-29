@@ -3,13 +3,13 @@ using System.Security.Cryptography.X509Certificates;
 
 namespace ArtisanCollective.DataAccess.Model
 {
-    public class Seller : Person
+    public class Product : Person
     {
-       public Seller() : base()
+       public Product() : base()
         {
 
         }
-        public Seller(string firstName, string lastName, string personType, string streetname, string propertyNO, ZipCodeCity zipcodeCity, PersonPhoneNO phoneNO, PersonEmail email, bool hasCVR, string CVR)
+        public Product(string firstName, string lastName, string personType, string streetname, string propertyNO, ZipCodeCity zipcodeCity, PersonPhoneNO phoneNO, PersonEmail email, bool hasCVR, string CVR)
             : base(firstName, lastName, "seller", streetname, propertyNO, zipcodeCity, phoneNO, email)
         {
             this.HasCVR = HasCVR;

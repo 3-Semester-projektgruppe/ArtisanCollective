@@ -8,17 +8,17 @@ namespace ArtisanCollective.Tests.DataAccessStubs
 {
     internal class SellerAccessStub : IPersonAccess
     {
-        public bool InsertSellerToDatabase(Seller sellerToAdd)
+        public bool InsertSellerToDatabase(Product sellerToAdd)
         {
             throw new NotImplementedException();
         }
 
-        public Seller GetSellerByID(int id)
+        public Product GetSellerByID(int id)
         {
             throw new NotImplementedException();
         }
 
-        public bool CreatePerson(Seller sellerToAdd)
+        public bool CreatePerson(Product sellerToAdd)
         {
             throw new NotImplementedException();
         }
