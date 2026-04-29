@@ -6,20 +6,19 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
     public class OrderLogic : IOrderLogic
     {
         private readonly IOrderAccess _OrderAccess;
-        public OrderLogic(IOrderLogic orderAccess) 
+        public OrderLogic(IOrderAccess orderAccess) 
         {
             _OrderAccess = orderAccess;
         }
 
         public IEnumerable<Order> GetAllOrders()
         {
-            List<Order> AllOrders = _OrderAccess.GetAllOrders();
-            return AllOrders;
+            return _OrderAccess.getAllOrders();
         }
 
         public bool InsertOrderIntoDB(Order orderToSave)
         {
-            return _OrderAccess.InsertOrderIntoDB(orderToSave);
+            return _OrderAccess.CreateOrder(orderToSave) > 0;
         }
     }
 }
