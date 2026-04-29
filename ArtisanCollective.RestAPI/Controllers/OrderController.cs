@@ -1,4 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using ArtisanCollective.RestAPI.BusinessLogic;
+using ArtisanCollective.DataAccess.Model;
 
 namespace ArtisanCollective.RestAPI.Controllers
 {
@@ -17,16 +19,17 @@ namespace ArtisanCollective.RestAPI.Controllers
         [HttpPost]
         public IActionResult PostOrderToDB(Order orderToSave)
         {
-            var res = _OrderLogic.SaveOrderToDB(orderToSave);
-            if(res != null)
+            var res = _OrderLogic.InsertOrderIntoDB(orderToSave);
+            if(res == null)
             {
-                return Ok();
+                return BadRequest();
             }
+            return Ok();
         }
         [HttpGet]
-        public IActionResult GetAllOrders() //#TODO
+        public IActionResult GetAllOrders() 
         {
-            return Ok();
+            return Ok(_OrderLogic.GetAllOrders());
         }
     }
 }

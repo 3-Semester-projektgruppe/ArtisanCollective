@@ -10,6 +10,13 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
         {
             _OrderAccess = orderAccess;
         }
+
+        public IEnumerable<Order> GetAllOrders()
+        {
+            List<Order> AllOrders = _OrderAccess.GetAllOrders();
+            return AllOrders;
+        }
+
         public bool InsertOrderIntoDB(Order orderToSave)
         {
             return _OrderAccess.InsertOrderIntoDB(orderToSave);
