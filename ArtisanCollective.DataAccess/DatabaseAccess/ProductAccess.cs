@@ -1,33 +1,140 @@
+using ArtisanCollective.DataAccess.Model;
+using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
+
 namespace ArtisanCollective.DataAccess.DatabaseAccess;
 
 public class ProductAccess : IProduct
 {
-    public IEnumerable<Product>? getAllJewelries()
+    /*public int? ProductID { get; set; }
+       public string? ProductName { get; set; }
+       public double? Price {  get; set; }
+       public int? Quantity { get; set; }
+       */
+    private readonly string _getAllSql = "SELECT procutId, productName, price, quantity,  FROM Product";
+    private readonly string _getByIdSql = "SELECT productId, productName, price, quantity, FROM Product WHERE productID = @productID";
+    private readonly string _insertSql = "INSERT INTO Product(productName, price, quantity) VALUES(@productName, @price, @quantity,); SELECT CAST(SCOPE_IDENTITY() AS INT)";
+    private readonly string _updateSql = "UPDATE Product SET price = @price, quantity = @quantity WHERE productId = @productId";
+    private readonly string _deleteSql = "DELETE FROM Product WHERE productId = @productId";
+
+    private readonly string? connectionString;
+
+    public ProductAccess(IConfiguration inConfig)
     {
-        throw new NotImplementedException();
+        connectionString = inConfig.GetConnectionString("ConnectMsSqlString");
     }
 
-    public Product? GetJewelryById(int productId)
+    public IEnumerable<Product>? getAllProducts()
     {
-        throw new NotImplementedException();
-    }
+        List<Product> products = new List<Product>();
+        using SqlConnection connection = new SqlConnection(connectionString);
+        connection.Open();
+        SqlCommand cmdGetAll = new SqlCommand(_getAllSql, connection);
+        try
+        {
+            SqlDataReader jewelryReader = cmdGetAll.ExecuteReader();
+            while (jewelryReader.Read())
+            {
+                products.Add(GetProductsFromReader(jewelryReader));
+            }
 
-    public int CreateJewelry(Product productToAdd)
-    {
-        throw new NotImplementedException();
-    }
+            return products;
 
-    public bool UpdateJewelry(Product productToUpdate)
-    {
-        throw new NotImplementedException();
+        }
+        catch (Exception exc)
+        {
+            throw new Exception("Exception while trying to get all jewelries", exc);
+        }
     }
-
-    public bool DeleteJewelryById(int productId)
-    {
-        throw new NotImplementedException();
-    }
-}
-
-{
     
+    public Product? GetProductById(int jewelryId)
+    {
+        using SqlConnection connection = new SqlConnection(connectionString);
+        connection.Open();
+        SqlCommand cmdGetById = new SqlCommand(_getByIdSql, connection);
+        cmdGetById.Parameters.AddWithValue("@jewelryId", jewelryId);
+        try
+        { 
+            SqlDataReader jewelryReader = cmdGetById.ExecuteReader();
+            if (jewelryReader.Read())
+            {
+                return GetProductsFromReader(jewelryReader);
+            }
+            return null;
+
+
+        }
+        catch (Exception exc)
+        {
+            throw new Exception($"Exception while trying to get jewelry with id '{jewelryId}'", exc);
+        }
+    }
+
+    public int CreateProduct(Product productToInsert)
+    {
+        using SqlConnection connection = new SqlConnection(connectionString);
+        connection.Open();
+        SqlCommand cmdInsertProduct = new SqlCommand(_insertSql, connection);
+        cmdInsertProduct.Parameters.AddWithValue("productName", productToInsert.ProductName);
+        cmdInsertProduct.Parameters.AddWithValue("price", productToInsert.Price);
+        cmdInsertProduct.Parameters.AddWithValue("quantity", productToInsert.Quantity);
+        try
+        {
+            int insertedDbGeneratedKey = (int)cmdInsertProduct.ExecuteScalar();
+            productToInsert.ProductID = insertedDbGeneratedKey;
+            return insertedDbGeneratedKey;
+        }
+        catch (Exception exc)
+        {
+            throw new Exception($"Exception while trying to insert a Seller", exc);
+        }
+    }
+    
+    public bool UpdateProduct(Product productToUpdate)
+    {
+        using SqlConnection connection = new SqlConnection(connectionString);
+        connection.Open();
+        SqlCommand cmdUpdateProduct = new SqlCommand(_updateSql, connection);
+        cmdUpdateProduct.Parameters.AddWithValue("productName", productToUpdate.ProductName);
+        cmdUpdateProduct.Parameters.AddWithValue("price", productToUpdate.Price);
+        cmdUpdateProduct.Parameters.AddWithValue("quantity", productToUpdate.Quantity);
+        try
+        {
+            int rowsAffected = cmdUpdateProduct.ExecuteNonQuery();
+            return rowsAffected > 0;
+        }
+        catch (Exception exc)
+        {
+            throw new Exception($"Exception while trying to update", exc);
+        }
+    }
+
+    public bool DeleteProductById(int productId)
+    {
+        using SqlConnection connection = new SqlConnection(connectionString);
+        connection.Open();
+        SqlCommand cmdDeleteProduct = new SqlCommand(_deleteSql, connection);
+        cmdDeleteProduct.Parameters.AddWithValue("@productId", productId);
+        try
+        {
+            int rowsAffected = cmdDeleteProduct.ExecuteNonQuery();
+            return rowsAffected > 0;
+        }
+        catch (Exception exc)
+        {
+            Console.WriteLine("Exception while trying to delete", exc);
+        }
+
+        return false; 
+    }
+     private Product GetProductsFromReader(SqlDataReader reader)
+    {
+        return new Product(
+           (int)reader["ProductId"],
+            (string)reader["productName"],
+            (double)reader["price"],
+            (int)reader["quantity"]
+            
+        );
+    }
 }
