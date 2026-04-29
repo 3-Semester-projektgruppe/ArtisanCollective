@@ -11,37 +11,39 @@ namespace ArtisanCollective.RestAPI.Controllers;
 [ApiController]
 public class ProductController : ControllerBase
 {
-    private readonly ISellerLogic _sellerLogic;
+    private readonly IProductLogic _productLogic;
 
-    public ProductController(ISellerLogic sellerLogic)
+    public ProductController(IProductLogic productLogic)
     {
-        _sellerLogic = sellerLogic;
+        _productLogic = productLogic;
     }
 
     [HttpPost]
-    public IActionResult InsertProduct([FromBody] Product sellerToInsert)
+    public IActionResult InsertProduct([FromBody] Product productToInsert )
     {
-        if (sellerToInsert == null)
+        if (productToInsert == null)
             return BadRequest("No data received");
 
-        if (_sellerLogic.InsertSellerToDataBase(sellerToInsert))
+        if (_productLogic.InsertProductToDataBase(productToInsert))
         {
             return Ok();
         }
         return StatusCode(500, "Something went wrong"); //return actual status code depending on success
     }
-
+    /*
     [HttpGet]
     [Route("{id}")]
-    public ActionResult<SellerDTO?> GetSellerByID(int id)
+    public ActionResult<ProductDTO?> GetProductByID(int id)
     {
-        SellerDTO? sellerDTOToReturn = _sellerLogic.GetSellerByID(id);
+        ProductDTO? prodcutDTOToReturn = _productLogic.GetProductByID(id);
         if (sellerDTOToReturn == null)
         {
             return StatusCode(500, "Something went wrong");
         }
 
-        return sellerDTOToReturn;
+        return productDTOToReturn;
 
     }
+    */
+    
 }
