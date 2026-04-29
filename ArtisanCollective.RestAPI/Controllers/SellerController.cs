@@ -19,12 +19,12 @@ public class ProductController : ControllerBase
     }
 
     [HttpPost]
-    public IActionResult InsertSeller([FromBody] Product sellerToInsert)
+    public IActionResult InsertSeller([FromBody] Seller sellerToInsert)
     {
        
         if (sellerToInsert == null)
             return BadRequest("No data received");
-        //Product seller = SellerDTOConvert.GetSeller(sellerDTO);
+        //Seller seller = SellerDTOConvert.GetSeller(sellerDTO);
         if (_sellerLogic.InsertSellerToDataBase(sellerToInsert))
         {
             return Ok();
