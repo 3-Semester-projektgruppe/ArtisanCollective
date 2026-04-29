@@ -8,9 +8,9 @@ namespace ArtisanCollective.RestAPI.BusinessLogic;
 
 public class ProductLogic : IProductLogic
 {
-    private readonly IProductAccess _ProductAccess;
+    private readonly ProductAccess _ProductAccess;
 
-    public ProductLogic(IProducrAccess inProducrAccess)
+    public ProductLogic(IProductAccess inProducrAccess)
     {
         _ProductAccess = inProductAccess;
     }
@@ -38,6 +38,11 @@ public class ProductLogic : IProductLogic
     }
 
     public bool DeleteProductById(int productID)
+    {
+        throw new NotImplementedException();
+    }
+
+    public bool UpdateProduct(Product product)
     {
         throw new NotImplementedException();
     }
