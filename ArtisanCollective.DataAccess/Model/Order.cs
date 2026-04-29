@@ -1,0 +1,17 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace ArtisanCollective.DataAccess.Model
+{
+    public class Order
+    {
+        public Order() { }
+
+
+        public int? OrderNO { get; set; }
+        public int? ProductNO { get; set; }
+        public int? CustomerNO { get; set; }
+        public double? Price { get; set; }
+    }
+}
