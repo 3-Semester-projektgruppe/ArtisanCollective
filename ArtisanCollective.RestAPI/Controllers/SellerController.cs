@@ -9,11 +9,11 @@ namespace ArtisanCollective.RestAPI.Controllers;
 
 [Route("[controller]")]
 [ApiController]
-public class SellersController : ControllerBase
+public class ProductController : ControllerBase
 {
     private readonly ISellerLogic _sellerLogic;
 
-    public SellersController(ISellerLogic sellerLogic)
+    public ProductController(ISellerLogic sellerLogic)
     {
         this._sellerLogic = sellerLogic; 
     }
