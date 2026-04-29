@@ -6,9 +6,9 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess;
 
 public class OrderAccess : IOrderAccess
 {
-    private readonly string _getAllSql = "SELECT orderId, productNo, customerNo, price  FROM Orders";
-    private readonly string _getByIdSql = "SELECT orderId, productNo, customerNo, price FROM Orders WHERE orderNo = @orderId";
-    private readonly string _insertSql = "INSERT INTO Orders(orderNo, productNo, customerNo, price) VALUES(@orderId, @productNo, @customerNo, @price); SELECT CAST(SCOPE_IDENTITY() AS INT)";
+    private readonly string _getAllSql = "SELECT OrderID, ProductID, CustomerNO, Price  FROM Orders";
+    private readonly string _getByIdSql = "SELECT OrderID, ProductID, CustomerNO, Price FROM Orders WHERE orderID = @orderId";
+    private readonly string _insertSql = "INSERT INTO Orders(OrderNO, ProductID, CustomerNO, Price) VALUES(@orderID, @productNo, @customerNo, @price); SELECT CAST(SCOPE_IDENTITY() AS INT)";
     private readonly string _deleteSql = "DELETE FROM Orders WHERE orderId = @orderId";
     private readonly string? connectionString;
     public OrderAccess(IConfiguration inConfig)
@@ -70,10 +70,10 @@ public class OrderAccess : IOrderAccess
     {
         return new Order
         {
-            OrderId = (int)orderReader["orderId"],
-            ProductNO = (int)orderReader["productNo"],
+            OrderId = (int)orderReader["orderID"],
+            ProductNO = (int)orderReader["productID"],
             CustomerNO = (int)orderReader["customerNo"],
-            Price = (double)orderReader["price"]
+            Price = (decimal)orderReader["price"]
         };
     }
 }

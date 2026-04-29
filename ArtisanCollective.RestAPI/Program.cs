@@ -12,6 +12,8 @@ builder.Services.AddControllers();
 //builder.Services.AddScoped<ISellerAccess, SellerAccess>();
 builder.Services.AddScoped<IProductLogic, ProductLogic>();
 builder.Services.AddScoped<IProductAccess, ProductAccess>();
+builder.Services.AddScoped <IOrderLogic, OrderLogic>();
+builder.Services.AddScoped<IOrderAccess, OrderAccess>();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddSwaggerGen(options =>
 {
