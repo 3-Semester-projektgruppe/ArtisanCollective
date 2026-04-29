@@ -8,16 +8,16 @@ namespace ArtisanCollective.RestAPI.BusinessLogic;
 
 public class ProductLogic : IProductLogic
 {
-    private readonly ProductAccess _ProductAccess;
+    private readonly ProductAccess _productAccess;
 
     public ProductLogic(IProductAccess inProducrAccess)
     {
-        _ProductAccess = inProductAccess;
+        _productAccess = inProductAccess;
     }
 
     public IEnumerable<ProductDTO?>? GetAllProduct()
     {
-        IEnumerable<Product>? allProducts = _ProductAccess.getAllProducts();
+        IEnumerable<Product>? allProducts = _productAccess.getAllProducts();
         return ProductDTOConvert.GetProductDTOCollection(allProducts);
     }
 

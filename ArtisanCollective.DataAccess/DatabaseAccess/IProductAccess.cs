@@ -2,7 +2,7 @@ using ArtisanCollective.DataAccess.Model;
 
 namespace ArtisanCollective.DataAccess.DatabaseAccess;
 
-public interface IProduct
+public interface IProductAccess
 {
     IEnumerable<Product>? getAllProducts();
     Product? GetProductById(int productId);

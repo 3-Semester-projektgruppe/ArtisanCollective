@@ -4,7 +4,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace ArtisanCollective.DataAccess.DatabaseAccess;
 
-public class ProductAccess : IProduct
+public class ProductAccess : IProductAccess
 {
     private readonly string _getAllSql = "SELECT procutId, productName, price, quantity,  FROM Products";
     private readonly string _getByIdSql = "SELECT productId, productName, price, quantity, FROM Products WHERE productID = @productID";

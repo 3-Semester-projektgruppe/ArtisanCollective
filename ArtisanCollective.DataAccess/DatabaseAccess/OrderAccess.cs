@@ -4,15 +4,8 @@ using Microsoft.Extensions.Configuration;
 
 namespace ArtisanCollective.DataAccess.DatabaseAccess;
 
-public class OrderAccess : IOrder
+public class OrderAccess : IOrderAccess
 {
-    /*
-     * public int? OrderNO { get; set; }
-       public int? ProductNO { get; set; }
-       public int? CustomerNO { get; set; }
-       public double? Price { get; set; }
-     */
-    
     private readonly string _getAllSql = "SELECT orderId, productNo, customerNo, price,  FROM Orders";
     private readonly string _getByIdSql = "SELECT orderId, productNo, customerNo, price, FROM Orders WHERE orderNo = @orderId";
     private readonly string _insertSql = "INSERT INTO Orders(orderNo, productNo, customerNo, price) VALUES(@orderId, @productNo, @customerNo, @price); SELECT CAST(SCOPE_IDENTITY() AS INT)";
@@ -22,7 +15,36 @@ public class OrderAccess : IOrder
     {
         connectionString = inConfig.GetConnectionString("ConnectMsSqlString");
     }
-   /* public IEnumerable<OrderAccess>? getAllOrders()
+    
+    public int CreateOrder(Order orderToInsert)
+    {
+        using (SqlConnection connection = new SqlConnection(connectionString))
+        {
+            connection.Open();
+            SqlCommand cmdInsertOrder = new SqlCommand(_insertSql, connection);
+            
+            cmdInsertOrder.Parameters.AddWithValue("@orderId", orderToInsert.OrderId);
+            cmdInsertOrder.Parameters.AddWithValue("@productNo", orderToInsert.ProductNO);
+            cmdInsertOrder.Parameters.AddWithValue("@customerNo", orderToInsert.CustomerNO);
+            cmdInsertOrder.Parameters.AddWithValue("@price", orderToInsert.Price);
+            try
+            {
+                int insertedDbGeneratedKey = (int)cmdInsertOrder.ExecuteScalar();
+                orderToInsert.OrderId = insertedDbGeneratedKey;
+                return insertedDbGeneratedKey;
+            }
+            catch (Exception exc)
+            {
+                throw new Exception($"Exception while trying to insert Order", exc);
+            }
+        }
+    }
+    
+    public bool DeleteOrderById(int OrderId)
+    {
+        throw new NotImplementedException();
+    }
+    public IEnumerable<Order>? getAllOrders()
     {
         List<Order> orders = new List<Order>();
         using SqlConnection connection = new SqlConnection(connectionString);
@@ -43,35 +65,15 @@ public class OrderAccess : IOrder
         {
             throw new Exception("Exception while trying to get all Orders", exc);
         }
-        throw new NotImplementedException();
     }
-    */ 
-    public int CreateOrder(Order orderToInsert)
+    private Order GetOrdersFromReader(SqlDataReader orderReader)
     {
-        using (SqlConnection connection = new SqlConnection(connectionString))
+        return new Order
         {
-            connection.Open();
-            SqlCommand cmdInsertSeller = new SqlCommand(_insertSql, connection);
-            
-            cmdInsertSeller.Parameters.AddWithValue("orderId", orderToInsert.OrderId);
-            cmdInsertSeller.Parameters.AddWithValue("productNo", orderToInsert.ProductNo);
-            cmdInsertSeller.Parameters.AddWithValue("customerNo", orderToInsert.CustomerNo);
-            cmdInsertSeller.Parameters.AddWithValue("price", orderToInsert.Price);
-            try
-            {
-                int insertedDbGeneratedKey = (int)cmdInsertSeller.ExecuteScalar();
-                orderToInsert.OrderId = insertedDbGeneratedKey;
-                return insertedDbGeneratedKey;
-            }
-            catch (Exception exc)
-            {
-                throw new Exception($"Exception while trying to insert a Seller", exc);
-            }
-        }
-    }
-    
-    public bool DeleteOrderById(int OrderId)
-    {
-        throw new NotImplementedException();
+            OrderId = (int)orderReader["orderId"],
+            ProductNO = (int)orderReader["productNo"],
+            CustomerNO = (int)orderReader["customerNo"],
+            Price = (double)orderReader["price"]
+        };
     }
 }
