@@ -1,4 +1,7 @@
-﻿namespace ArtisanCollective.RestAPI.BusinessLogic
+﻿using ArtisanCollective.DataAccess.Model;
+using ArtisanCollective.DataAccess.DatabaseAccess;
+
+namespace ArtisanCollective.RestAPI.BusinessLogic
 {
     public class OrderLogic : IOrderLogic
     {
