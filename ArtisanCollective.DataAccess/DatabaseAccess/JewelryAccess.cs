@@ -1,17 +1,69 @@
 using ArtisanCollective.DataAccess.Model;
+using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 
 namespace ArtisanCollective.DataAccess.DatabaseAccess;
 
 public class JewelryAccess : IJewelryAccess
 {
+    private readonly string _getAllSql = "SELECT jewelryId, title, description, category, material, colour, size, jewelryQuantity FROM Jewelry";
+    private readonly string _getByIdSql = "SELECT jewelryId, title, description, category, material, colour, size, jewelryQuantity FROM Jewelry WHERE jewelryId = @jewelryId";
+    private readonly string _insertSql = "INSERT INTO Jewelry(title, description, category, material, colour, size, jewelryQuantity) VALUES(@title, @description, @category, @material, @colour, @size, @jewelryQuantity); SELECT CAST(SCOPE_IDENTITY() AS INT)";
+    private readonly string _updateSql = "UPDATE Jewelry SET title = @title, description = @description, category = @category, material = @material, colour = @colour, size = @size, jewelryQuantity = @jewelryQuantity WHERE jewelryId = @jewelryId";
+    private readonly string _deleteSql = "DELETE FROM Jewelry WHERE jewelryId = @jewelryId";
+
+    private readonly string? connectionString;
+
+    public JewelryAccess(IConfiguration inConfig)
+    {
+        connectionString = inConfig.GetConnectionString("ConnectMsSqlString");
+    }
+
     public IEnumerable<Jewelry>? getAllJewelries()
     {
-        throw new NotImplementedException();
+        List<Jewelry> jewelries = new List<Jewelry>();
+        using SqlConnection connection = new SqlConnection(connectionString);
+        connection.Open();
+        SqlCommand cmdGetAll = new SqlCommand(_getAllSql, connection);
+        try
+        {
+            SqlDataReader jewelryReader = cmdGetAll.ExecuteReader();
+            while (jewelryReader.Read())
+            {
+                jewelries.Add(GetJeweleryFromReader(jewelryReader));
+            }
+
+            return jewelries;
+
+        }
+        catch (Exception exc)
+        {
+            throw new Exception("Exception while trying to get all jewelries", exc);
+        }
     }
+    
 
     public Jewelry? GetJewelryById(int jewelryId)
     {
-        throw new NotImplementedException();
+        using SqlConnection connection = new SqlConnection(connectionString);
+        connection.Open();
+        SqlCommand cmdGetById = new SqlCommand(_getByIdSql, connection);
+        cmdGetById.Parameters.AddWithValue("@jewelryId", jewelryId);
+        try
+        { 
+            SqlDataReader jewelryReader = cmdGetById.ExecuteReader();
+            if (jewelryReader.Read())
+            {
+                return GetJeweleryFromReader(jewelryReader);
+            }
+            return null;
+
+
+        }
+        catch (Exception exc)
+        {
+            throw new Exception($"Exception while trying to get jewelry with id '{jewelryId}'", exc);
+        }
     }
 
     public int CreateJewelry(Jewelry jewelryToAdd)
@@ -25,6 +77,10 @@ public class JewelryAccess : IJewelryAccess
     }
 
     public bool DeleteJewelryById(int jewelryId)
+    {
+        throw new NotImplementedException();
+    }
+    private Jewelry GetJeweleryFromReader(SqlDataReader jewelryReader)
     {
         throw new NotImplementedException();
     }
