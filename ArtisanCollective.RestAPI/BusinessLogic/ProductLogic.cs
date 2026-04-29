@@ -13,6 +13,7 @@ public class ProductLogic : IProductLogic
     public ProductLogic(IProductAccess inProducrAccess)
     {
         _productAccess = inProductAccess;
+        
     }
 
     public IEnumerable<ProductDTO?>? GetAllProduct()
@@ -32,17 +33,12 @@ public class ProductLogic : IProductLogic
         return _productAccess.CreateProduct(product) > 0;
     }
 
-    bool IProductLogic.UpdateJewelry(Product product)
+    public bool UpdateProduct(Product product)
     {
         throw new NotImplementedException();
     }
 
     public bool DeleteProductById(int productID)
-    {
-        throw new NotImplementedException();
-    }
-
-    public bool UpdateProduct(Product product)
     {
         throw new NotImplementedException();
     }
