@@ -16,7 +16,7 @@ public class ProductLogic : IProductLogic
         
     }
 
-    public IEnumerable<Product> getAllProducts()
+    public IEnumerable<Product> GetAllProducts()
     {
         IEnumerable<Product> allProducts = _productAccess.getAllProducts();
         return allProducts;

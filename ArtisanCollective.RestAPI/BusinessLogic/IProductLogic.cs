@@ -10,4 +10,5 @@ public interface IProductLogic
     bool InsertProductToDataBase(Product product);
     bool UpdateProduct(Product product);
     bool DeleteProductById(int productId);
+    IEnumerable<Product> GetAllProducts();
 }

@@ -30,6 +30,13 @@ public class ProductController : ControllerBase
         }
         return StatusCode(500, "Something went wrong"); //return actual status code depending on success
     }
+    
+    
+    [HttpGet]
+    public IActionResult GetAllProducts() 
+    {
+        return Ok(_productLogic.GetAllProducts());
+    }
     /*
     [HttpGet]
     [Route("{id}")]
