@@ -6,8 +6,8 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess;
 
 public class OrderAccess : IOrderAccess
 {
-    private readonly string _getAllSql = "SELECT orderId, productNo, customerNo, price,  FROM Orders";
-    private readonly string _getByIdSql = "SELECT orderId, productNo, customerNo, price, FROM Orders WHERE orderNo = @orderId";
+    private readonly string _getAllSql = "SELECT orderId, productNo, customerNo, price  FROM Orders";
+    private readonly string _getByIdSql = "SELECT orderId, productNo, customerNo, price FROM Orders WHERE orderNo = @orderId";
     private readonly string _insertSql = "INSERT INTO Orders(orderNo, productNo, customerNo, price) VALUES(@orderId, @productNo, @customerNo, @price); SELECT CAST(SCOPE_IDENTITY() AS INT)";
     private readonly string _deleteSql = "DELETE FROM Orders WHERE orderId = @orderId";
     private readonly string? connectionString;
