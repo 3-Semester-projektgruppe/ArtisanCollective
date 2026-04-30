@@ -6,6 +6,7 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
     public class OrderLogic : IOrderLogic
     {
         private readonly IOrderAccess _OrderAccess;
+        private readonly IProductAccess _ProductAccess;
         public OrderLogic(IOrderAccess orderAccess) 
         {
             _OrderAccess = orderAccess;
@@ -16,9 +17,16 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
             return _OrderAccess.getAllOrders();
         }
 
+        //public bool InsertOrderIntoDB(Order orderToSave)
+        //{
+        //    return _OrderAccess.CreateOrder(orderToSave) > 0;
+        //}
+
         public bool InsertOrderIntoDB(Order orderToSave)
         {
-            return _OrderAccess.CreateOrder(orderToSave) > 0;
+            Product? product = _ProductAccess.GetProductById(orderToSave.ProductNO.Value);
+
+
         }
     }
 }
