@@ -7,12 +7,12 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
 {
     public class SellerLogic : ISellerLogic
     {
-        private readonly IPersonAccess<Seller> _SellerAccess;
+        private readonly ISellerAccess _SellerAccess;
         private readonly IPersonEmailsAccess _PersonEmailAccess; 
         private readonly IPersonPhoneNOAccess _PersonPhoneNOAccess;
         private readonly IZipCodeCityAccess _ZipcodeCityAccess;
 
-        public SellerLogic(IPersonAccess<Seller> inSellerAccess) //#TODO IPersonPhoneAccess, IZipcodeCityAccess
+        public SellerLogic(ISellerAccess inSellerAccess) //#TODO IPersonPhoneAccess, IZipcodeCityAccess
         {
             _SellerAccess = inSellerAccess;
         }
@@ -38,7 +38,7 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
             //Seller sellerToConvert = (Seller)_SellerAccess.GetSellerByID(id); 
 
 
-            SellerDTO? sellerToReturn = ModelConvert.SellerDTOConvert.GetSellerDTO(sellerToConvert);
+            SellerDTO? sellerToReturn = null; //ModelConvert.SellerDTOConvert.GetSellerDTO(sellerToConvert);
 
             return sellerToReturn;
         }
@@ -54,15 +54,15 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
         public bool InsertSellerToDataBase(Seller seller)
         {
 
-            return _SellerAccess.CreatePerson(seller);
+            return false;//_SellerAccess.CreatePerson(seller);
         }
 
         public Seller GetSellerByID(int id)
         {
-            Seller sellerToFind = _SellerAccess.GetPersonByID(id);
+            Seller sellerToFind = _SellerAccess.GetSellerByID(id);
             sellerToFind.Email = _PersonEmailAccess.GetPersonEmailById(id);
             sellerToFind.PhoneNO = _PersonPhoneNOAccess.GetPersonPhoneNOById(id);
-            sellerToFind.ZipcodeCity = _ZipcodeCityAccess.GetZipCodeCityById(zipcodeCityidFromPerson);
+            sellerToFind.ZipcodeCity = _ZipcodeCityAccess.GetZipCodeCityById(sellerToFind.ZipcodeCity.ZipCodeCityId);
             /* ^
              * | Seller objektBuilder?
              * 

@@ -7,7 +7,7 @@ using System.Text;
 
 namespace ArtisanCollective.DataAccess.DatabaseAccess
 {
-    public class PersonAccessBase
+    public class PersonAccessBase : IPersonAccess
     {
         private readonly string _InsertPersonSql;
         private readonly string _GetPersonSql = "SELECT * WHERE PersonID = id"; //#TODO udskift * med de faktiske navne
@@ -44,12 +44,16 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess
             personToReturn.FirstName = (string)PersonReader["FirstName"];
             personToReturn.LastName = (string)PersonReader["LastName"];
             personToReturn.StreetName = (string)PersonReader["StreetName"];
+            personToReturn.ZipcodeCity.ZipCodeCityId = (int)PersonReader["ZipcodeCityID"];
             return personToReturn;
         }
         //#TODO
 
         public int InsertPerson() { return 0; }
 
-
+        public int CreatePerson(Person personToAdd)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

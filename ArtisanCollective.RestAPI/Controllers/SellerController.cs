@@ -9,11 +9,11 @@ namespace ArtisanCollective.RestAPI.Controllers;
 
 [Route("[controller]")]
 [ApiController]
-public class SellersController : ControllerBase
+public class SellerController : ControllerBase
 {
     private readonly ISellerLogic _sellerLogic;
 
-    public SellersController(ISellerLogic sellerLogic)
+    public SellerController(ISellerLogic sellerLogic)
     {
         this._sellerLogic = sellerLogic; 
     }
@@ -36,7 +36,7 @@ public class SellersController : ControllerBase
     [Route("{id}")]
     public ActionResult<SellerDTO?> GetSellerByID(int id)
     {
-        SellerDTO? sellerDTOToReturn = _sellerLogic.GetSellerByID(id);
+        SellerDTO? sellerDTOToReturn = null;//_sellerLogic.GetSellerByID(id);
         if(sellerDTOToReturn == null)
         {
             return StatusCode(500, "Something went wrong");
