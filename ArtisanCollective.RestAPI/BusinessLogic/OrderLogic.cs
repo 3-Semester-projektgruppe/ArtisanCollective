@@ -7,9 +7,10 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
     {
         private readonly IOrderAccess _OrderAccess;
         private readonly IProductAccess _ProductAccess;
-        public OrderLogic(IOrderAccess orderAccess) 
+        public OrderLogic(IOrderAccess orderAccess, IProductAccess productAccess)
         {
             _OrderAccess = orderAccess;
+            _ProductAccess = productAccess;
         }
 
         public IEnumerable<Order> GetAllOrders()
@@ -24,9 +25,19 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
 
         public bool InsertOrderIntoDB(Order orderToSave)
         {
+            // 1. checker lagerbeholdning for product
             Product? product = _ProductAccess.GetProductById(orderToSave.ProductNO.Value);
+            if (product == null || product.Quantity <= 0)
+                return false; // Product not found or out of stock
 
+            // 2. Opret order i databasen
+            bool orderCreated = _OrderAccess.CreateOrder(orderToSave) > 0;
+            if (!orderCreated)
+                return false; // Failed to create order
 
+            // 3. Opdater product lagerbeholdning
+            product.Quantity -= 1;
+            return _ProductAccess.UpdateProduct(product);
         }
     }
 }
