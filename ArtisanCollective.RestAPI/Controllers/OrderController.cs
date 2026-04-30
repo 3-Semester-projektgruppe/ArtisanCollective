@@ -4,7 +4,7 @@ using ArtisanCollective.DataAccess.Model;
 
 namespace ArtisanCollective.RestAPI.Controllers
 {
-    [Route("Controller")]
+    [Route("[controller]")]
     [ApiController]
     public class OrderController : ControllerBase
     {
