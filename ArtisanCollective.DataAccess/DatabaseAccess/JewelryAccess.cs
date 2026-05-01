@@ -82,6 +82,16 @@ public class JewelryAccess : IJewelryAccess
     }
     private Jewelry GetJeweleryFromReader(SqlDataReader jewelryReader)
     {
-        throw new NotImplementedException();
+        return new Jewelry(
+            (int)jewelryReader["jewelryId"],
+            (string)jewelryReader["title"],
+            (string)jewelryReader["description"],
+            (string)jewelryReader["category"],
+            (string)jewelryReader["material"],
+            (string)jewelryReader["colour"],
+            "",
+            (string)jewelryReader["size"],
+            (string)jewelryReader["jewelryQuantity"]
+        );
     }
 }

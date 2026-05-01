@@ -1,3 +1,5 @@
+using ArtisanCollective.WebClient.ServiceAccess;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -7,6 +9,7 @@ builder.Services.AddSession(options =>
 
     options.IdleTimeout = TimeSpan.FromMinutes(30);
 });
+builder.Services.AddScoped<IJewelryAccess, JewelryServiceAccess>();
 
 builder.Services.AddHttpContextAccessor();
 

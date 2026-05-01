@@ -10,4 +10,5 @@ public class JewelryDTO
     public string Colour { get; set; }
     public string Size { get; set; }
     public string JewelryQuantity { get; set; }
+    
 }
