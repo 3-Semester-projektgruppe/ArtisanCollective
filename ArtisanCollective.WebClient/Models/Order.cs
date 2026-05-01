@@ -1,4 +1,5 @@
-﻿namespace ArtisanCollective.WebClient.Models
+
+namespace ArtisanCollective.WebClient.Models
 {
     public class Order
     {
@@ -18,3 +19,12 @@
         public decimal? Price { get; set; } 
     }
 }
+/*
+namespace ArtisanCollective.WebClient.Models;
+
+public class Order
+{
+    public List<OrderLine> Lines { get; set; } = new List<OrderLine>();
+}
+
+*/
