@@ -12,7 +12,7 @@ namespace ArtisanCollective.WebClient.ServiceAccess
         public SellerServiceAccess(IConfiguration inConfiguration) :
             base(inConfiguration["serviceUrlToUse"])
         { }
-        public async Task<IEnumerable<Seller>?>? GetSellerAsync(int id = -1)
+        public async Task<IEnumerable<Seller>?>? GetSellersAsync(int id = -1)
         {
             IEnumerable<Seller>? sellersFromService = null;
             UseUrl = BaseUrl + "sellers" + "/";
@@ -66,11 +66,7 @@ namespace ArtisanCollective.WebClient.ServiceAccess
 
         }
 
-        public Task<IEnumerable<Seller>?>? GetSellersAsync(int id = -1)
-        {
-            throw new NotImplementedException();
-        }
-
+     
         public async Task<bool> CreateSellerAsync(Seller seller)
         {
 

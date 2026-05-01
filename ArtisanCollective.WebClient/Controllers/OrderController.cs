@@ -1,10 +1,18 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using ArtisanCollective.WebClient.BusinessLogic;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ArtisanCollective.WebClient.Controllers
 {
     public class OrderController : Controller
     {
+        private readonly OrderLogic _orderLogic;
+
+        public OrderController(IConfiguration inConfiguration)
+        {
+            _orderLogic = new OrderLogic(inConfiguration);
+        }
+
         // GET: OrderController
         public ActionResult Index()
         {
@@ -26,15 +34,15 @@ namespace ArtisanCollective.WebClient.Controllers
         // POST: OrderController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(IFormCollection collection)
+        public ActionResult Create(int productId, int customerId)
         {
-            try
+            if(OrderWasSuccesfull)
             {
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Confirmation));
             }
-            catch
+            else
             {
-                return View();
+                return RedirectToAction(nameof(SoldOut));
             }
         }
 
