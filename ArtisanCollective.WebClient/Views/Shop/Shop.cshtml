@@ -2,8 +2,22 @@
 
 @{
     ViewData["Title"] = "Shop";
+    var categories = Model?.GroupBy(j => j.Category) ?? Enumerable.Empty<IGrouping<string, ArtisanCollective.WebClient.Models.Jewelry>>();
 }
-<h1>@ViewData["Title"]</h1>
+
+<h2 class="mb-4" style="color: #2a6496;">Annonceoversigt</h2>
+
+<!-- Filtrer -->
+<div class="d-flex align-items-center gap-2 mb-4 p-2 border">
+    <span>Filtrer:</span>
+    <input type="text" class="form-control" style="max-width:200px;" placeholder="Søgefelt" />
+    <select class="form-select form-select-sm" style="width:auto;"><option>Kategori</option></select>
+    <select class="form-select form-select-sm" style="width:auto;"><option>Materiale</option></select>
+    <select class="form-select form-select-sm" style="width:auto;"><option>Farve</option></select>
+    <select class="form-select form-select-sm" style="width:auto;"><option>Størrelse</option></select>
+    <select class="form-select form-select-sm" style="width:auto;"><option>Smykkekunstner</option></select>
+    <select class="form-select form-select-sm" style="width:auto;"><option>Pris</option></select>
+</div>
 
 @if (Model == null || !Model.Any())
 {
@@ -11,22 +25,34 @@
 }
 else
 {
-    <ul>
-        @foreach (var jewelry in Model)
-        {
-            <li>
-                @jewelry.Title
-                <a asp-controller="Order" asp-action="Confirmation">
-                    <button>Køb</button>
-                </a>
-                <form asp-controller="Cart" asp-action="AddToCart" method="post">
-                    <input type="hidden" name="jewelry.JewelryId" value="@jewelry.JewelryId" />
-                    <input type="hidden" name="jewelry.Title" value="@jewelry.Title" />
-                    <input type="hidden" name="jewelry.JewelryQuantity" value="@jewelry.JewelryQuantity" />
-                    <input type="hidden" name="price" value="0" />
-                    <button type="submit">Læg i kurv</button>
-                </form>
-            </li>
-        }
-    </ul>
+    @foreach (var category in categories)
+    {
+        <h4 class="mt-4 mb-3">@category.Key</h4>
+        <div class="d-flex flex-row gap-3 overflow-auto mb-4 pb-2">
+            @foreach (var jewelry in category)
+            {
+                <div class="card shadow-sm" style="min-width:160px; max-width:160px;">
+                    <img src="@(string.IsNullOrEmpty(jewelry.ImageUrl) ? "https://placehold.co/160x130?text=Smykke" : jewelry.ImageUrl)"
+                         class="card-img-top"
+                         alt="@jewelry.Title"
+                         style="height:130px; object-fit:cover;" />
+                    <div class="card-body p-2">
+                        <p class="card-text fw-bold small mb-1">@jewelry.Title</p>
+                        <p class="card-text text-muted small mb-2">
+                            @jewelry.Price.ToString("C", new System.Globalization.CultureInfo("da-DK"))
+                        </p>
+                        <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                            <input type="hidden" name="jewelry.JewelryId" value="@jewelry.JewelryId" />
+                            <input type="hidden" name="jewelry.Title" value="@jewelry.Title" />
+                            <input type="hidden" name="jewelry.JewelryQuantity" value="@jewelry.JewelryQuantity" />
+                            <input type="hidden" name="price" value="@jewelry.Price" />
+                            <input type="hidden" name="jewelry.ImageUrl" value="@jewelry.ImageUrl" />
+                            <button type="submit" class="btn btn-dark btn-sm w-100">Læg i kurv</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+        <hr />
+    }
 }

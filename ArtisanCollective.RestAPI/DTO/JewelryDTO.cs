@@ -11,4 +11,9 @@ public class JewelryDTO
     public string Size { get; set; }
     public string JewelryQuantity { get; set; }
     
+    public string ImageUrl { get; set; }
+    
+    public decimal Price { get; set; }
+    
+    
 }

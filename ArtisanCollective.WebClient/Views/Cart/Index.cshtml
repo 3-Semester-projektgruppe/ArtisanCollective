@@ -22,7 +22,7 @@ else
         @foreach (var line in Model.Lines)
         {
             <div class="d-flex align-items-center gap-3 border p-2">
-                <img src="~/images/placeholder.png"
+                <img src="@(string.IsNullOrEmpty(line.Jewelry?.ImageUrl) ? "https://placehold.co/100x80?text=Smykke" : line.Jewelry.ImageUrl)"
                      alt="@line.Jewelry?.Title"
                      style="width:100px; height:80px; object-fit:cover; border:1px solid #ccc;" />
 
@@ -30,7 +30,7 @@ else
                     <span style="min-width:140px;">@line.Jewelry?.Title</span>
 
                     <form asp-action="UpdateCart" method="post" class="d-flex align-items-center gap-1 mb-0">
-                        <input type="hidden" name="jewerlyId" value="@line.Jewelry?.JewelryId" />
+                        <input type="hidden" name="jewelryId" value="@line.Jewelry?.JewelryId" />
                         <span>Antal</span>
                         <input type="number"
                                name="quantity"
@@ -46,7 +46,7 @@ else
                 </div>
 
                 <form asp-action="RemoveFromCart" method="post" class="mb-0">
-                    <input type="hidden" name="jewerlyId" value="@line.Jewelry?.JewelryId" />
+                    <input type="hidden" name="jewelryId" value="@line.Jewelry?.JewelryId" />
                     <button type="submit" class="btn btn-link p-0 text-danger fs-4" title="Fjern fra kurv">
                         <i class="bi bi-x-circle-fill"></i>
                     </button>

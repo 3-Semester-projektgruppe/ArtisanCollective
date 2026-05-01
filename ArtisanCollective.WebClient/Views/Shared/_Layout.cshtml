@@ -46,10 +46,24 @@
                                 <li><a class="dropdown-item" asp-controller="Cart" asp-action="Index">Gå til betalling</a></li>
                             </ul>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Profile" asp-action="Profile"><i class="bi bi-person fs-3"></i></a>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                                <i class="bi bi-person fs-3"></i>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Seller" asp-action="Create">
+                                        Opret profil
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Profile" asp-action="Profile">
+                                        Log ind
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
-
                     </ul>
                 </div>
             </div>

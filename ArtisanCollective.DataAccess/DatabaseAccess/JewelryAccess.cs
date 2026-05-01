@@ -6,8 +6,18 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess;
 
 public class JewelryAccess : IJewelryAccess
 {
-    private readonly string _getAllSql = "SELECT jewelryId, title, description, category, material, colour, size, jewelryQuantity FROM Jewelry";
-    private readonly string _getByIdSql = "SELECT jewelryId, title, description, category, material, colour, size, jewelryQuantity FROM Jewelry WHERE jewelryId = @jewelryId";
+    
+    private readonly string _getAllSql = @"
+    SELECT j.jewelryId, j.title, j.description, j.category, j.material, 
+           j.colour, j.size, j.jewelryQuantity, j.imageUrl,
+           (SELECT TOP 1 price FROM JewelryPrice WHERE FKjewelryId = j.jewelryId ORDER BY date DESC) AS price
+    FROM Jewelry j";
+
+    private readonly string _getByIdSql = @"
+    SELECT j.jewelryId, j.title, j.description, j.category, j.material, 
+           j.colour, j.size, j.jewelryQuantity, j.imageUrl,
+           (SELECT TOP 1 price FROM JewelryPrice WHERE FKjewelryId = j.jewelryId ORDER BY date DESC) AS price
+    FROM Jewelry j WHERE j.jewelryId = @jewelryId";
     private readonly string _insertSql = "INSERT INTO Jewelry(title, description, category, material, colour, size, jewelryQuantity) VALUES(@title, @description, @category, @material, @colour, @size, @jewelryQuantity); SELECT CAST(SCOPE_IDENTITY() AS INT)";
     private readonly string _updateSql = "UPDATE Jewelry SET title = @title, description = @description, category = @category, material = @material, colour = @colour, size = @size, jewelryQuantity = @jewelryQuantity WHERE jewelryId = @jewelryId";
     private readonly string _deleteSql = "DELETE FROM Jewelry WHERE jewelryId = @jewelryId";
@@ -92,6 +102,11 @@ public class JewelryAccess : IJewelryAccess
             "",
             (string)jewelryReader["size"],
             (string)jewelryReader["jewelryQuantity"]
-        );
+            
+        )
+        {
+            Price = jewelryReader["price"] == DBNull.Value ? 0 : (decimal)jewelryReader["price"],
+            ImageUrl = jewelryReader["imageUrl"] == DBNull.Value ? "" : (string)jewelryReader["imageUrl"]
+        };
     }
 }

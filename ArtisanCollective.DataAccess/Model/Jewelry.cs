@@ -4,6 +4,7 @@ public class Jewelry
 {
     public Jewelry(int jewerlyId,string title, string description, string category, string material, string colour,string status ,string size, string jewelryQuantity)
     {
+        this.JewerlyId = jewerlyId;
         this.Title = title;
         this.Description = description; 
         this.Category = category;
@@ -21,6 +22,9 @@ public class Jewelry
     public string Size { get; set; }
     public string JewelryQuantity { get; set; }
     public string Material { get; set; }
+    public decimal Price { get; set; }
+    
+    public string ImageUrl { get; set; }
     
     public List<JewelryItem> ProductItems { get; set; }
     public List<Tag> Tags { get; set; }
