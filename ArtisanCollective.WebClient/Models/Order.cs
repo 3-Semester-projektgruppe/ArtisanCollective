@@ -17,6 +17,7 @@ namespace ArtisanCollective.WebClient.Models
         public int? ProductNO { get; set; }
         public int? CustomerNO { get; set; }
         public decimal? Price { get; set; } 
+        public List<OrderLine> Lines { get; set; } = new List<OrderLine>();
     }
 }
 /*
