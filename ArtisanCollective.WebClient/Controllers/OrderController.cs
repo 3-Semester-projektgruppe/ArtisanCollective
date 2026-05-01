@@ -34,9 +34,10 @@ namespace ArtisanCollective.WebClient.Controllers
         // POST: OrderController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(int productId, int customerId)
+        public async Task<ActionResult> Create(int productId, int customerId)
         {
-            if(OrderWasSuccesfull)
+            bool wasOk = await _orderLogic.SaveOrderAsync(productId, customerId);
+            if (wasOk)
             {
                 return RedirectToAction(nameof(Confirmation));
             }
