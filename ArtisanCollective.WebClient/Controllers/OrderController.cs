@@ -36,6 +36,7 @@ namespace ArtisanCollective.WebClient.Controllers
         [ValidateAntiForgeryToken]
         public async Task<ActionResult> Create(int productId, int customerId)
         {
+            customerId = 1;
             bool wasOk = await _orderLogic.SaveOrderAsync(productId, customerId);
             if (wasOk)
             {
