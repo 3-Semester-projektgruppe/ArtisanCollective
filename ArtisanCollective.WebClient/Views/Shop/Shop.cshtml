@@ -32,10 +32,10 @@ else
             @foreach (var jewelry in category)
             {
                 <div class="card shadow-sm" style="min-width:160px; max-width:160px;">
-                    <img src="@(string.IsNullOrEmpty(jewelry.ImageUrl) ? "https://placehold.co/160x130?text=Smykke" : jewelry.ImageUrl)"
+                  @*   <img src="@(string.IsNullOrEmpty(jewelry.ImageUrl) ? "https://placehold.co/160x130?text=Smykke" : jewelry.ImageUrl)"
                          class="card-img-top"
                          alt="@jewelry.Title"
-                         style="height:130px; object-fit:cover;" />
+                         style="height:130px; object-fit:cover;" /> *@
                     <div class="card-body p-2">
                         <p class="card-text fw-bold small mb-1">@jewelry.Title</p>
                         <p class="card-text text-muted small mb-2">
@@ -46,7 +46,7 @@ else
                             <input type="hidden" name="jewelry.Title" value="@jewelry.Title" />
                             <input type="hidden" name="jewelry.JewelryQuantity" value="@jewelry.JewelryQuantity" />
                             <input type="hidden" name="price" value="@jewelry.Price" />
-                            <input type="hidden" name="jewelry.ImageUrl" value="@jewelry.ImageUrl" />
+                           @*  <input type="hidden" name="jewelry.ImageUrl" value="@jewelry.ImageUrl" /> *@
                             <button type="submit" class="btn btn-dark btn-sm w-100">Læg i kurv</button>
                         </form>
                     </div>

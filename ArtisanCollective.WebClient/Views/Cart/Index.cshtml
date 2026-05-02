@@ -21,10 +21,10 @@ else
     <div class="d-flex flex-column gap-3 mb-4">
         @foreach (var line in Model.Lines)
         {
-            <div class="d-flex align-items-center gap-3 border p-2">
+            @* <div class="d-flex align-items-center gap-3 border p-2">
                 <img src="@(string.IsNullOrEmpty(line.Jewelry?.ImageUrl) ? "https://placehold.co/100x80?text=Smykke" : line.Jewelry.ImageUrl)"
                      alt="@line.Jewelry?.Title"
-                     style="width:100px; height:80px; object-fit:cover; border:1px solid #ccc;" />
+                     style="width:100px; height:80px; object-fit:cover; border:1px solid #ccc;" /> *@
 
                 <div class="flex-grow-1 d-flex align-items-center gap-4">
                     <span style="min-width:140px;">@line.Jewelry?.Title</span>
@@ -51,7 +51,7 @@ else
                         <i class="bi bi-x-circle-fill"></i>
                     </button>
                 </form>
-            </div>
+           // </div>
         }
     </div>
 

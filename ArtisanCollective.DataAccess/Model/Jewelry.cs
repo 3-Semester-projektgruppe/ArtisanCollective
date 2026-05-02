@@ -24,7 +24,7 @@ public class Jewelry
     public string Material { get; set; }
     public decimal Price { get; set; }
     
-    public string ImageUrl { get; set; }
+    //public string ImageUrl { get; set; }
     
     public List<JewelryItem> ProductItems { get; set; }
     public List<Tag> Tags { get; set; }

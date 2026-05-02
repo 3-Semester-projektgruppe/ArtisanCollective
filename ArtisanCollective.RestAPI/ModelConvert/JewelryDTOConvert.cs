@@ -38,7 +38,7 @@ public class JewelryDTOConvert
         newJewelryDTO.Size = inJewelry.Size;
         newJewelryDTO.JewelryQuantity = inJewelry.JewelryQuantity;
         newJewelryDTO.Price = inJewelry.Price;
-        newJewelryDTO.ImageUrl = inJewelry.ImageUrl;
+        //newJewelryDTO.ImageUrl = inJewelry.ImageUrl;
         return newJewelryDTO;
     }
 }

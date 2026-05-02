@@ -9,15 +9,17 @@ public class JewelryAccess : IJewelryAccess
     
     private readonly string _getAllSql = @"
     SELECT j.jewelryId, j.title, j.description, j.category, j.material, 
-           j.colour, j.size, j.jewelryQuantity, j.imageUrl,
+           j.colour, j.size, j.jewelryQuantity, 
            (SELECT TOP 1 price FROM JewelryPrice WHERE FKjewelryId = j.jewelryId ORDER BY date DESC) AS price
     FROM Jewelry j";
+    //Slettet imageurl
 
     private readonly string _getByIdSql = @"
     SELECT j.jewelryId, j.title, j.description, j.category, j.material, 
-           j.colour, j.size, j.jewelryQuantity, j.imageUrl,
+           j.colour, j.size, j.jewelryQuantity, 
            (SELECT TOP 1 price FROM JewelryPrice WHERE FKjewelryId = j.jewelryId ORDER BY date DESC) AS price
     FROM Jewelry j WHERE j.jewelryId = @jewelryId";
+    //SLettet imageurl
     private readonly string _insertSql = "INSERT INTO Jewelry(title, description, category, material, colour, size, jewelryQuantity) VALUES(@title, @description, @category, @material, @colour, @size, @jewelryQuantity); SELECT CAST(SCOPE_IDENTITY() AS INT)";
     private readonly string _updateSql = "UPDATE Jewelry SET title = @title, description = @description, category = @category, material = @material, colour = @colour, size = @size, jewelryQuantity = @jewelryQuantity WHERE jewelryId = @jewelryId";
     private readonly string _deleteSql = "DELETE FROM Jewelry WHERE jewelryId = @jewelryId";
@@ -106,7 +108,7 @@ public class JewelryAccess : IJewelryAccess
         )
         {
             Price = jewelryReader["price"] == DBNull.Value ? 0 : (decimal)jewelryReader["price"],
-            ImageUrl = jewelryReader["imageUrl"] == DBNull.Value ? "" : (string)jewelryReader["imageUrl"]
+            //ImageUrl = jewelryReader["imageUrl"] == DBNull.Value ? "" : (string)jewelryReader["imageUrl"]
         };
     }
 }
