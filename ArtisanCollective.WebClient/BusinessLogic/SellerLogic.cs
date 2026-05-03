@@ -37,19 +37,18 @@ namespace ArtisanCollective.WebClient.BusinessLogic
 
         public async Task<Seller?> CreateSellerAsync(Seller? seller)
         {
-
+            bool wasOk = false;
+            
             if (seller != null) { 
-                bool succes = await _sellerAccess.CreateSellerAsync(seller);
+                wasOk = await _sellerAccess.CreateSellerAsync(seller);
              }
 
-            return null;
-           
-            /*
-             * Magi
-             * Seller -> API
-             * API Siger JATAK
-             * Return Task med Seller eller status kode???
-             */
+            return wasOk;
+
+
+            
+            
+            
         }
     }
 }

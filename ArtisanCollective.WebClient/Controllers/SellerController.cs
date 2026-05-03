@@ -33,9 +33,13 @@ namespace ArtisanCollective.WebClient.Controllers
         // POST: SellerController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(Seller seller)
+        public async Task<ActionResult> Create(Seller newseller)
         {
-
+            bool wasOk = await _sellerLogic.CreateSellerAsync(newseller);
+            if (wasOk)
+            {
+                
+            }
 
             /*
              * get bruger info fra form-kasser

@@ -75,11 +75,11 @@ namespace ArtisanCollective.WebClient.Models
 
         public int CVR { get; set; }
 
-        [Required]
+       // [Required]
         public string Password { get; set; }
 
         
-        [Required]
+        //[Required]
         [DisplayName("Gentag Password")]
         public string ConfirmPassword { get; set; }
 
