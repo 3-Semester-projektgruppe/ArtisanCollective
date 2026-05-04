@@ -57,11 +57,11 @@ namespace ArtisanCollective.WebClient.Controllers
         // POST: CartController/UpdateCart
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult UpdateCart(int jewelryId, int quantity)
+        public async Task<ActionResult> UpdateCart(int jewelryId, int quantity)
         {
             try
             {
-                _cartLogic.UpdateQuantity(jewelryId, quantity);
+                await _cartLogic.UpdateQuantity(jewelryId, quantity);
                 return RedirectToAction(nameof(Index));
             }
             catch

@@ -27,16 +27,30 @@ public class CartLogic
     {
         Order cart = GetCart();
         OrderLine? existingLine = cart.Lines.FirstOrDefault(l => l.Jewelry.JewelryId == jewelry.JewelryId);
+
         if (existingLine != null)
         {
-        existingLine.Quantity++;
+            IEnumerable<Jewelry>? jewelryFromApi = await _jewelryAccess.GetJewelryAsync(jewelry.JewelryId);
+            Jewelry? jewelryWithPrice = jewelryFromApi?.FirstOrDefault();
+        
+            int maxQuantity = int.TryParse(jewelryWithPrice?.JewelryQuantity, out int qty) ? qty : 0;
+        
+            if (existingLine.Quantity < maxQuantity)
+            {
+                existingLine.Quantity++;
+            }
         }
         else
         {
             IEnumerable<Jewelry>? jewelryFromApi = await _jewelryAccess.GetJewelryAsync(jewelry.JewelryId);
             Jewelry? jewelryWithPrice = jewelryFromApi?.FirstOrDefault();
             decimal price = jewelryWithPrice?.Price ?? 0;
-            cart.Lines.Add(new OrderLine(1, price, jewelry));
+            int maxQuantity = int.TryParse(jewelryWithPrice?.JewelryQuantity, out int qty) ? qty : 0;
+
+            if (maxQuantity > 0)
+            {
+                cart.Lines.Add(new OrderLine(1, price, jewelry));
+            }
         }
 
         SaveCart(cart);
@@ -49,14 +63,25 @@ public class CartLogic
         SaveCart(cart);
     }
 
-    public void UpdateQuantity(int jewelryId, int quantity)
+    public async Task UpdateQuantity(int jewelryId, int quantity)
     {
         Order cart = GetCart();
         OrderLine? line = cart.Lines.FirstOrDefault(l => l.Jewelry.JewelryId == jewelryId);
 
         if (line != null)
         {
-            line.Quantity = quantity;
+            IEnumerable<Jewelry>? jewelryFromApi = await _jewelryAccess.GetJewelryAsync(jewelryId);
+            Jewelry? jewelryWithPrice = jewelryFromApi?.FirstOrDefault();
+            int maxQuantity = int.TryParse(jewelryWithPrice?.JewelryQuantity, out int qty) ? qty : 0;
+
+            if (quantity <= maxQuantity)
+            {
+                line.Quantity = quantity;
+            }
+            else
+            {
+                line.Quantity = maxQuantity;
+            }
         }
 
         SaveCart(cart);
