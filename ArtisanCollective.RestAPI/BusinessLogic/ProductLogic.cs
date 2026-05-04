@@ -36,4 +36,10 @@ public class ProductLogic : IProductLogic
     {
         throw new NotImplementedException();
     }
+
+    ProductDTO? IProductLogic.GetProductById(int id)
+    {
+        Product? product = _productAccess.GetProductById(id);
+        return ProductDTOConvert.GetProductDTO(product);
+    }
 }
