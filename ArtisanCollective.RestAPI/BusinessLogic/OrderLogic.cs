@@ -34,7 +34,7 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
                 return false; // Product not found or out of stock
 
             // 2. Opret order i databasen
-         //   orderToSave.Price = CalculatePrice(orderToSave);
+            orderToSave.Price = CalculatePrice(orderToSave);
             bool orderCreated = _OrderAccess.CreateOrder(orderToSave) > 0;
             if (!orderCreated)
                 return false; // Failed to create order
