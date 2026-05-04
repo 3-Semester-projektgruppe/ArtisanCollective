@@ -9,6 +9,7 @@ public class OrderAccess : IOrderAccess
     private readonly string _getAllSql = "SELECT OrderID, ProductID, CustomerNO, Price  FROM Orders";
     private readonly string _getByIdSql = "SELECT OrderID, ProductID, CustomerNO, Price FROM Orders WHERE orderID = @orderId";
     private readonly string _insertSql = "INSERT INTO Orders(OrderNO, ProductID, CustomerNO, Price) VALUES(@orderID, @productNo, @customerNo, @price); SELECT CAST(SCOPE_IDENTITY() AS INT)";
+    private readonly string _insertOrderlineSql = "INSERT INTO Orderlines(FKOrderNO, ProductID, Quantity, PricePerItem) VALUES "; //#TODO Halvtfærdig
     private readonly string _deleteSql = "DELETE FROM Orders WHERE orderId = @orderId";
     private readonly string? connectionString;
     public OrderAccess(IConfiguration inConfig)
