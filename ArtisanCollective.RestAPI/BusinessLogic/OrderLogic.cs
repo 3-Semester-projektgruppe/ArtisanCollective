@@ -31,6 +31,7 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
                 return false; // Product not found or out of stock
 
             // 2. Opret order i databasen
+            orderToSave.Price = CalculatePrice(orderToSave);
             bool orderCreated = _OrderAccess.CreateOrder(orderToSave) > 0;
             if (!orderCreated)
                 return false; // Failed to create order
@@ -38,6 +39,18 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
             // 3. Opdater product lagerbeholdning
             product.Quantity -= 1;
             return _ProductAccess.UpdateProduct(product);
+        }
+
+        private bool isProductAvailable(Product productToCheck)
+        {
+            return true;
+        }
+
+        //#TODO
+        //Mock CalculatePrice v0.1
+        private decimal CalculatePrice(Order order) 
+        {
+            return 500;
         }
     }
 }
