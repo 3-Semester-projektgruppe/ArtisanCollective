@@ -16,16 +16,29 @@ namespace ArtisanCollective.RestAPI.Controllers
 
 
 
+        //[HttpPost]
+        //public IActionResult PostOrderToDB(Order orderToSave)
+        //{
+        //    var res = _OrderLogic.InsertOrderIntoDB(orderToSave);
+        //    if(res == null)
+        //    {
+        //        return BadRequest();
+        //    }
+        //    return Ok();
+        //}
         [HttpPost]
-        public IActionResult PostOrderToDB(Order orderToSave)
+        public IActionResult PostOrderToDB([FromBody] Order orderToSave)
         {
-            var res = _OrderLogic.InsertOrderIntoDB(orderToSave);
-            if(res == null)
-            {
-                return BadRequest();
-            }
+            if (orderToSave == null)
+                return BadRequest("Ingen ordredata modtaget");
+
+            bool success = _OrderLogic.InsertOrderIntoDB(orderToSave);
+            if (!success)
+                return Conflict("Produktet er udsolgt");
+
             return Ok();
         }
+
         [HttpGet]
         public IActionResult GetAllOrders() 
         {

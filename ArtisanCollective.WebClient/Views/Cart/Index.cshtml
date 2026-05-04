@@ -60,6 +60,11 @@ else
         <div class="border w-100 text-center py-2">
             Samlet pris: @totalPrice.ToString("C", new System.Globalization.CultureInfo("da-DK"))
         </div>
-        <a asp-action="Checkout" class="btn btn-dark w-100 mt-1">Gå til betaling</a>
+        <form asp-controller="Order" asp-action="Checkout" method="post">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-dark w-100 mt-1">
+                Gå til betaling
+            </button>
+        </form>
     </div>
 }
