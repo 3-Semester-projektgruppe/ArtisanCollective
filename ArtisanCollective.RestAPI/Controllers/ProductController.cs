@@ -37,20 +37,20 @@ public class ProductController : ControllerBase
     {
         return Ok(_productLogic.GetAllProducts());
     }
-    /*
+    
     [HttpGet]
     [Route("{id}")]
     public ActionResult<ProductDTO?> GetProductByID(int id)
     {
-        ProductDTO? prodcutDTOToReturn = _productLogic.GetProductByID(id);
-        if (sellerDTOToReturn == null)
+        ProductDTO? productDTOToReturn = _productLogic.GetProductByID(id);
+        if (productDTOToReturn != null)
         {
-            return StatusCode(500, "Something went wrong");
+            return Ok(productDTOToReturn);
         }
 
-        return productDTOToReturn;
+        return NotFound();
 
     }
-    */
+    
     
 }

@@ -16,10 +16,10 @@ public class ProductLogic : IProductLogic
         
     }
 
-    public IEnumerable<Product> GetAllProducts()
+    public IEnumerable<ProductDTO?> GetAllProducts()
     {
         IEnumerable<Product> allProducts = _productAccess.getAllProducts();
-        return allProducts;
+        return ProductDTOConvert.GetProductDTOCollection(allProducts);
     }
 
     public bool InsertProductToDataBase(Product product)
