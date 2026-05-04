@@ -1,17 +1,20 @@
 
 using ArtisanCollective.WebClient.Models;
-using System.Text.Json; 
+using System.Text.Json;
+using ArtisanCollective.WebClient.ServiceAccess;
 
 namespace ArtisanCollective.WebClient.BusinessLogic;
 
 public class CartLogic
 {
+    private readonly IJewelryAccess _jewelryAccess;
     private readonly IHttpContextAccessor _httpContextAccessor;
     private const string CartCookieKey = "cart";
 
-    public CartLogic(IHttpContextAccessor httpContextAccessor)
+    public CartLogic(IHttpContextAccessor httpContextAccessor, IJewelryAccess jewelryAccess)
     {
         _httpContextAccessor = httpContextAccessor;
+        _jewelryAccess = jewelryAccess;
     }
 
     public Order GetCart()
@@ -20,7 +23,7 @@ public class CartLogic
         return cartString != null ? JsonSerializer.Deserialize<Order>(cartString) ?? new Order(): new Order();
     }
 
-    public void AddToCart(Jewelry jewelry, decimal price)
+    public async Task AddToCart(Jewelry jewelry)
     {
         Order cart = GetCart();
         OrderLine? existingLine = cart.Lines.FirstOrDefault(l => l.Jewelry.JewelryId == jewelry.JewelryId);
@@ -30,6 +33,9 @@ public class CartLogic
         }
         else
         {
+            IEnumerable<Jewelry>? jewelryFromApi = await _jewelryAccess.GetJewelryAsync(jewelry.JewelryId);
+            Jewelry? jewelryWithPrice = jewelryFromApi?.FirstOrDefault();
+            decimal price = jewelryWithPrice?.Price ?? 0;
             cart.Lines.Add(new OrderLine(1, price, jewelry));
         }
 

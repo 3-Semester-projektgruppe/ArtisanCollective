@@ -9,9 +9,10 @@ namespace ArtisanCollective.WebClient.Controllers
     {
         private readonly CartLogic _cartLogic;
 
-        public CartController(IHttpContextAccessor httpContextAccessor)
+        public CartController(IHttpContextAccessor httpContextAccessor, IJewelryAccess jewelryAccess)
         {
-            _cartLogic = new CartLogic(httpContextAccessor);
+            _cartLogic = new CartLogic(httpContextAccessor, jewelryAccess);
+            
         }
 
         // GET: CartController
@@ -24,11 +25,11 @@ namespace ArtisanCollective.WebClient.Controllers
         // POST: CartController/AddToCart
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult AddToCart(Jewelry jewelry, decimal price)
+        public async Task<ActionResult> AddToCart(Jewelry jewelry)
         {
             try
             {
-                _cartLogic.AddToCart(jewelry, price);
+                await _cartLogic.AddToCart(jewelry);
                 return RedirectToAction(nameof(Index));
             }
             catch

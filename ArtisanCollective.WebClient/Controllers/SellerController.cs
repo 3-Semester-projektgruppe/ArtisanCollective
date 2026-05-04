@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using ArtisanCollective.WebClient.Models;
+
 namespace ArtisanCollective.WebClient.Controllers
 {
     public class SellerController : Controller
@@ -12,6 +13,7 @@ namespace ArtisanCollective.WebClient.Controllers
         {
             _sellerLogic = new SellerLogic(inConfiguration);
         }
+
         // GET: SellerController
         public ActionResult Index()
         {
@@ -31,6 +33,7 @@ namespace ArtisanCollective.WebClient.Controllers
         }
 
         // POST: SellerController/Create
+        /*
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<ActionResult> Create(Seller newseller)
@@ -38,28 +41,28 @@ namespace ArtisanCollective.WebClient.Controllers
             bool wasOk = await _sellerLogic.CreateSellerAsync(newseller);
             if (wasOk)
             {
-                
+
             }
 
-            /*
+
              * get bruger info fra form-kasser
-             * 
+             *
              * _sellerLogic opret Seller -> API
-             * 
+             *
              * send seller objekt til RestAPI
-             * 
+             *
              * vent på svar fra API
-             * 
+             *
              * redirect til confirmation side
-             * 
-             * 
-             * 
-             */
+             *
+             *
+             *
+
             _sellerLogic.CreateSellerAsync(seller);
 
             try
             {
-               
+
                 return RedirectToAction(nameof(Index));
             }
             catch
@@ -109,5 +112,7 @@ namespace ArtisanCollective.WebClient.Controllers
                 return View();
             }
         }
+    }
+    */
     }
 }

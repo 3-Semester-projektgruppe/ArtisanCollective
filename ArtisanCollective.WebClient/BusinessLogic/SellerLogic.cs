@@ -34,6 +34,7 @@ namespace ArtisanCollective.WebClient.BusinessLogic
             }
             return foundSeller;
         }
+        /*
 
         public async Task<Seller?> CreateSellerAsync(Seller? seller)
         {
@@ -43,12 +44,13 @@ namespace ArtisanCollective.WebClient.BusinessLogic
                 wasOk = await _sellerAccess.CreateSellerAsync(seller);
              }
 
-            return wasOk;
+           return wasOk;
 
 
             
             
             
         }
+        */
     }
 }
