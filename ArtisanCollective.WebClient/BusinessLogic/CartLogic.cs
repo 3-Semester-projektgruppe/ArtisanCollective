@@ -30,25 +30,20 @@ public class CartLogic
 
         if (existingLine != null)
         {
-            IEnumerable<Jewelry>? jewelryFromApi = await _jewelryAccess.GetJewelryAsync(jewelry.JewelryId);
-            Jewelry? jewelryWithPrice = jewelryFromApi?.FirstOrDefault();
-        
-            int maxQuantity = int.TryParse(jewelryWithPrice?.JewelryQuantity, out int qty) ? qty : 0;
-        
-            if (existingLine.Quantity < maxQuantity)
+            bool inStock = await _jewelryAccess.CheckStockAsync(jewelry.JewelryId, existingLine.Quantity + 1);
+            if (inStock)
             {
                 existingLine.Quantity++;
             }
         }
         else
         {
-            IEnumerable<Jewelry>? jewelryFromApi = await _jewelryAccess.GetJewelryAsync(jewelry.JewelryId);
-            Jewelry? jewelryWithPrice = jewelryFromApi?.FirstOrDefault();
-            decimal price = jewelryWithPrice?.Price ?? 0;
-            int maxQuantity = int.TryParse(jewelryWithPrice?.JewelryQuantity, out int qty) ? qty : 0;
-
-            if (maxQuantity > 0)
+            bool inStock = await _jewelryAccess.CheckStockAsync(jewelry.JewelryId, 1);
+            if (inStock)
             {
+                IEnumerable<Jewelry>? jewelryFromApi = await _jewelryAccess.GetJewelryAsync(jewelry.JewelryId);
+                Jewelry? jewelryWithPrice = jewelryFromApi?.FirstOrDefault();
+                decimal price = jewelryWithPrice?.Price ?? 0;
                 cart.Lines.Add(new OrderLine(1, price, jewelry));
             }
         }
