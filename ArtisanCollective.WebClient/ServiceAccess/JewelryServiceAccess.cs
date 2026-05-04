@@ -59,4 +59,23 @@ public class JewelryServiceAccess : ServiceConnection, IJewelryAccess
 
         return jewelryFromService;
     }
+    public async Task<bool>? CheckStockAsync(int jewelryId, int quantity)
+    {
+        UseUrl = BaseUrl + $"jewelry/checkstock/{jewelryId}?quantity={quantity}";
+        try
+        {
+            var serviceResponse = await base.CallServiceGetAsync();
+            if (serviceResponse != null && serviceResponse.IsSuccessStatusCode)
+            {
+                string responseData = await serviceResponse.Content.ReadAsStringAsync();
+                return JsonConvert.DeserializeObject<bool>(responseData);
+            }
+            return false;
+        }
+        catch (Exception exc)
+        {
+            Debug.WriteLine("Error: " + exc.ToString());
+            return false;
+        }
+    }
 }

@@ -10,4 +10,5 @@ public interface IJewelryLogic
     bool InsertJewelryToDataBase(Jewelry jewelry);
     bool UpdateJewelry(Jewelry jewelry);
     bool DeleteJewelryById(int jewelryId);
+    bool CheckStock(int jewelryId, int requestedQuantity);
 }

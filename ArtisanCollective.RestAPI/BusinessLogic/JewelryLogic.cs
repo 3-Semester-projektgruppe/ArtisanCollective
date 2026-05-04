@@ -26,7 +26,6 @@ public class JewelryLogic : IJewelryLogic
         Jewelry? jewelry = _jewelryAccess.GetJewelryById(id);
         return JewelryDTOConvert.GetJewelryDTO(jewelry);
     }
-    
     public bool InsertJewelryToDataBase(Jewelry jewelry)
     {
         return _jewelryAccess.CreateJewelry(jewelry) > 0;
@@ -40,5 +39,13 @@ public class JewelryLogic : IJewelryLogic
     public bool DeleteJewelryById(int jewelryId)
     {
         throw new NotImplementedException();
+    }
+    public bool CheckStock(int jewelryId, int requestedQuantity)
+    {
+        Jewelry? jewelry = _jewelryAccess.GetJewelryById(jewelryId);
+        if (jewelry == null) return false;
+    
+        int stock = int.TryParse(jewelry.JewelryQuantity, out int qty) ? qty : 0;
+        return requestedQuantity <= stock;
     }
 }

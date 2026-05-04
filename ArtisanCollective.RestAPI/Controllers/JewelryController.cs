@@ -39,4 +39,11 @@ public class JewelryController : ControllerBase
         }
         return NotFound();
     }
+    [HttpGet]
+    [Route("checkstock/{id}")]
+    public ActionResult<bool> CheckStock(int id, int quantity)
+    {
+        bool inStock = _jewelryLogic.CheckStock(id, quantity);
+        return Ok(inStock);
+    }
 }
