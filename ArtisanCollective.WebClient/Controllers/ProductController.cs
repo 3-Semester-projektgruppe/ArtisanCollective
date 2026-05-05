@@ -1,20 +1,23 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using ArtisanCollective.WebClient.Models;
+using ArtisanCollective.WebClient.ServiceAccess;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ArtisanCollective.WebClient.Controllers
 {
     public class ProductController : Controller
     {
-        // GET: ProductController
-        public ActionResult Index()
+        private readonly IProductAccess _productAccess;
+
+        public ProductController(IProductAccess productAccess)
         {
-            return View();
+            _productAccess = productAccess;
         }
 
-        // GET: ProductController/Details/5
-        public ActionResult Details(int id)
+        // GET: ProductController
+        public async Task<ActionResult> Index()
         {
-            return View();
+            IEnumerable<Product>? products = await _productAccess.GetProductsAsync();
+            return View(products);
         }
 
         // GET: ProductController/Create
@@ -26,52 +29,11 @@ namespace ArtisanCollective.WebClient.Controllers
         // POST: ProductController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(IFormCollection collection)
+        public async Task<ActionResult> Create(Product product)
         {
             try
             {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
-        }
-
-        // GET: ProductController/Edit/5
-        public ActionResult Edit(int id)
-        {
-            return View();
-        }
-
-        // POST: ProductController/Edit/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, IFormCollection collection)
-        {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
-        }
-
-        // GET: ProductController/Delete/5
-        public ActionResult Delete(int id)
-        {
-            return View();
-        }
-
-        // POST: ProductController/Delete/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
-        {
-            try
-            {
+                await _productAccess.CreateProductAsync(product);
                 return RedirectToAction(nameof(Index));
             }
             catch

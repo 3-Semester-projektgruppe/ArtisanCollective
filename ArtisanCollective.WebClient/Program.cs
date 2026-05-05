@@ -10,6 +10,7 @@ builder.Services.AddSession(options =>
     options.IdleTimeout = TimeSpan.FromMinutes(30);
 });
 builder.Services.AddScoped<IJewelryAccess, JewelryServiceAccess>();
+builder.Services.AddScoped<IProductAccess, ProductAccess>();
 
 builder.Services.AddHttpContextAccessor();
 

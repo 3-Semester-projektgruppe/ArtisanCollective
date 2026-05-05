@@ -37,6 +37,11 @@ public class ProductLogic : IProductLogic
         throw new NotImplementedException();
     }
 
+    public bool ReduceStock(int productId, int quantity)
+    {
+        return _productAccess.ReduceStock(productId, quantity);
+    }
+
     public ProductDTO? GetProductById(int id)
     {
         Product? product = _productAccess.GetProductById(id);
