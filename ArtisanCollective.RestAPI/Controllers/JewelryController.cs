@@ -46,4 +46,15 @@ public class JewelryController : ControllerBase
         bool inStock = _jewelryLogic.CheckStock(id, quantity);
         return Ok(inStock);
     }
+    [HttpPost]
+    [Route("reducestock")]
+    public ActionResult<bool> ReduceStock(int jewelryId, int quantity)
+    {
+        bool result = _jewelryLogic.ReduceStock(jewelryId, quantity);
+        if (result)
+        {
+            return Ok(result);
+        }
+        return BadRequest("Kunne ikke reducere lagerbeholdning");
+    }
 }

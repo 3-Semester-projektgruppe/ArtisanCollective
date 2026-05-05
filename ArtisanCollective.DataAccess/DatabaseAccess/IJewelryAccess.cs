@@ -9,4 +9,5 @@ public interface IJewelryAccess
     int CreateJewelry(Jewelry jewelryToAdd);
     bool UpdateJewelry(Jewelry jewelryToUpdate);
     bool DeleteJewelryById(int jewelryId);
+    bool ReduceStock(int jewelryId, int quantity);
 }

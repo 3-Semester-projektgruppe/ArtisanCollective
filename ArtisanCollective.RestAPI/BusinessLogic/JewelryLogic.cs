@@ -48,4 +48,8 @@ public class JewelryLogic : IJewelryLogic
         int stock = int.TryParse(jewelry.JewelryQuantity, out int qty) ? qty : 0;
         return requestedQuantity <= stock;
     }
+    public bool ReduceStock(int jewelryId, int quantity)
+    {
+        return _jewelryAccess.ReduceStock(jewelryId, quantity);
+    }
 }

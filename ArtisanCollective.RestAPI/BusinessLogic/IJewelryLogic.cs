@@ -11,4 +11,5 @@ public interface IJewelryLogic
     bool UpdateJewelry(Jewelry jewelry);
     bool DeleteJewelryById(int jewelryId);
     bool CheckStock(int jewelryId, int requestedQuantity);
+    bool ReduceStock(int jewelryId, int requestedQuantity);
 }
