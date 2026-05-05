@@ -14,6 +14,7 @@ namespace ArtisanCollective.DataAccess.Model
         public int? CustomerNO { get; set; }
         public decimal? Price { get; set; }
         public List<OrderLine?>? OrderLines { get; set; }
+        public DateTime DateOfOrder { get; set; }
         //public OrderLine orderLine { get; set; }
     }
 }

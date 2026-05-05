@@ -6,8 +6,8 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess;
 
 public class OrderAccess : IOrderAccess
 {
-    private readonly string _getAllSql = "SELECT OrderID, ProductID, CustomerNO, Price  FROM Orders";
-    private readonly string _getOrderByIdSql = "SELECT OrderID, ProductID, CustomerNO, Price FROM Orders WHERE orderID = @orderId";
+    private readonly string _getAllSql = "SELECT OrderID, CustomerNO, DateOfOrder  FROM Orders";
+    private readonly string _getOrderByIdSql = "SELECT OrderID, CustomerNO, DateOfOrder FROM Orders WHERE orderID = @orderId";
     private readonly string _getOrdlinesFromOrderIDSql = "SELECT orderID, quantity, productID From Orderlines WHERE orderID = @orderID";
     //private readonly string _insertSql = "INSERT INTO Orders(OrderID, ProductID, CustomerNO, Price) VALUES(@orderID, @productNo, @customerNo, @price); SELECT CAST(SCOPE_IDENTITY() AS INT)";
     private readonly string _insertSql = "INSERT INTO Orders(CustomerNO, DateOfOrder) VALUES(@customerNo, @DateOfOrder); SELECT CAST(SCOPE_IDENTITY() AS INT)";
@@ -130,9 +130,9 @@ public class OrderAccess : IOrderAccess
         Order orderToReturn = new Order
         {
             OrderId = (int)orderReader["orderID"],
-            ProductNO = (int)orderReader["productID"],
             CustomerNO = (int)orderReader["customerNo"],
-            Price = (decimal)orderReader["price"]    
+            DateOfOrder = (DateTime)orderReader["DateOfOrder"]
+  
         };
         orderToReturn.OrderLines = (List<OrderLine>)GetOrderLinesByOrderID(orderToReturn.OrderId);
         return orderToReturn;
