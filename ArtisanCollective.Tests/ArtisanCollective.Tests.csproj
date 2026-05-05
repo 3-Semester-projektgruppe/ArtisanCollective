@@ -20,6 +20,7 @@
   <ItemGroup>
     <ProjectReference Include="..\ArtisanCollective.DataAccess\ArtisanCollective.DataAccess.csproj" />
     <ProjectReference Include="..\ArtisanCollective.RestAPI\ArtisanCollective.RestAPI.csproj" />
+    <ProjectReference Include="..\ArtisanCollective.WebClient\ArtisanCollective.WebClient.csproj" />
   </ItemGroup>
 
   <ItemGroup>
