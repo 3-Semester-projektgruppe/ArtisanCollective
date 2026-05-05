@@ -16,10 +16,10 @@ public class ProductLogic : IProductLogic
         
     }
 
-    public IEnumerable<Product> GetAllProducts()
+    public IEnumerable<ProductDTO?> GetAllProducts()
     {
         IEnumerable<Product> allProducts = _productAccess.getAllProducts();
-        return allProducts;
+        return ProductDTOConvert.GetProductDTOCollection(allProducts);
     }
 
     public bool InsertProductToDataBase(Product product)
@@ -35,5 +35,11 @@ public class ProductLogic : IProductLogic
     public bool DeleteProductById(int productID)
     {
         throw new NotImplementedException();
+    }
+
+    public ProductDTO? GetProductById(int id)
+    {
+        Product? product = _productAccess.GetProductById(id);
+        return ProductDTOConvert.GetProductDTO(product);
     }
 }
