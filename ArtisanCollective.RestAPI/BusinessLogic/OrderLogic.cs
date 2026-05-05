@@ -29,9 +29,9 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
 
 
             // 1. checker lagerbeholdning for product
-            Product? product = _ProductAccess.GetProductById(orderToSave.ProductNO.Value);
-            if (product == null || product.Quantity <= 0)
-                return false; // Product not found or out of stock
+            //Product? product = _ProductAccess.GetProductById(orderToSave.ProductNO.Value);
+            //if (product == null || product.Quantity <= 0)
+            //    return false; // Product not found or out of stock
 
             // 2. Opret order i databasen
             orderToSave.Price = CalculatePrice(orderToSave);
@@ -40,8 +40,8 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
                 return false; // Failed to create order
 
             // 3. Opdater product lagerbeholdning
-            product.Quantity -= 1;
-            return _ProductAccess.UpdateProduct(product);
+            //product.Quantity -= 1;
+            return true; //_ProductAccess.UpdateProduct(product);
         }
 
         private bool IsProductAvailable(Product productToCheck)
