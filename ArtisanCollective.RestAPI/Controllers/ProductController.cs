@@ -42,7 +42,7 @@ public class ProductController : ControllerBase
     [Route("{id}")]
     public ActionResult<ProductDTO?> GetProductByID(int id)
     {
-        ProductDTO? productDTOToReturn = _productLogic.GetProductByID(id);
+        ProductDTO? productDTOToReturn = _productLogic.GetProductById(id);
         if (productDTOToReturn != null)
         {
             return Ok(productDTOToReturn);
