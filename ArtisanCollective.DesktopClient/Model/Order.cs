@@ -16,4 +16,4 @@ namespace ArtisanCollective.DesktopClient.Model
         public OrderLine orderLine { get; set; }
     }
 }
-}
+
