@@ -25,7 +25,10 @@ public class OrderAccess : IOrderAccess
         {
             connection.Open();
             SqlCommand cmdInsertOrder = new SqlCommand(_insertSql, connection);
-            SqlCommand cmdInsertOrderlines = new SqlCommand(_insertOrderlineSql, connection);
+            SqlTransaction transaction = connection.BeginTransaction();
+            cmdInsertOrder.Connection = connection;
+            cmdInsertOrder.Transaction = transaction;
+
             
             //cmdInsertOrder.Parameters.AddWithValue("@orderId", orderToInsert.OrderId);
             cmdInsertOrder.Parameters.AddWithValue("@productNo", orderToInsert.ProductNO);
@@ -33,19 +36,29 @@ public class OrderAccess : IOrderAccess
             cmdInsertOrder.Parameters.AddWithValue("@price", orderToInsert.Price);
 
             //Prepare Orderlines
-            cmdInsertOrderlines.Parameters.AddWithValue("@ProductID", orderToInsert.OrderLine.ProductNO);
-            cmdInsertOrderlines.Parameters.AddWithValue("@Quantity", orderToInsert.OrderLine.Quantity);
 
             try
             {
                 int insertedDbGeneratedKey = (int)cmdInsertOrder.ExecuteScalar();
                 orderToInsert.OrderId = insertedDbGeneratedKey;
-                cmdInsertOrderlines.Parameters.AddWithValue("@OrderID", insertedDbGeneratedKey);
-                cmdInsertOrderlines.ExecuteNonQuery();
+                foreach (OrderLine ol in orderToInsert.OrderLines)
+                {
+                    SqlCommand cmdInsertOrderlines = new SqlCommand(_insertOrderlineSql, connection);
+                    cmdInsertOrderlines.Connection = connection;
+                    cmdInsertOrderlines.Transaction = transaction;
+                    cmdInsertOrderlines.Parameters.AddWithValue("@OrderID", insertedDbGeneratedKey);
+                    cmdInsertOrderlines.Parameters.AddWithValue("@ProductID", ol.ProductNO);
+                    cmdInsertOrderlines.Parameters.AddWithValue("@Quantity", ol.Quantity);
+                    cmdInsertOrderlines.ExecuteNonQuery();
+
+                }
+
+                transaction.Commit();
                 return insertedDbGeneratedKey;
             }
             catch (Exception exc)
             {
+                transaction.Rollback();
                 throw new Exception($"Exception while trying to insert Order", exc);
             }
         }
@@ -73,10 +86,9 @@ public class OrderAccess : IOrderAccess
                 }
                 using (SqlDataReader orderlineReader = cmdGetOrderlinesByOrderID.ExecuteReader())
                 {
-                    while(orderlineReader.Read())
-                    {
-                        orderToReturn.OrderLine = new OrderLine { ProductNO = (int)orderlineReader["productID"], Quantity = (int)orderlineReader["quantity"] };
-                    }
+                    
+                    orderToReturn.OrderLines = (List<OrderLine>)GetOrderlinesFromReader(orderlineReader);
+                    
                 }
                 return orderToReturn;
             }
@@ -122,5 +134,19 @@ public class OrderAccess : IOrderAccess
             CustomerNO = (int)orderReader["customerNo"],
             Price = (decimal)orderReader["price"]
         };
+    }
+
+    private IEnumerable<OrderLine> GetOrderlinesFromReader(SqlDataReader orderlineReader)
+    {
+        List<OrderLine> orderLines = new List<OrderLine>();
+        
+        while (orderlineReader.Read())
+        {
+            orderLines.Add(new OrderLine { ProductNO = (int)orderlineReader["productID"], Quantity = (int)orderlineReader["quantity"] });
+            
+        }
+            
+        
+        return orderLines;
     }
 }
