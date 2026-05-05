@@ -71,9 +71,7 @@ public class OrderAccess : IOrderAccess
             Order orderToReturn = null;
             connection.Open();
             SqlCommand cmdGetOrderByID = new SqlCommand(_getOrderByIdSql, connection);
-          //  SqlCommand cmdGetOrderlinesByOrderID = new SqlCommand(_getOrdlinesFromOrderIDSql, connection);
             cmdGetOrderByID.Parameters.AddWithValue("@orderID", orderID);
-           // cmdGetOrderlinesByOrderID.Parameters.AddWithValue("@orderID", orderID);
 
             try
             {
@@ -83,13 +81,7 @@ public class OrderAccess : IOrderAccess
                     {
                         orderToReturn = GetOrdersFromReader(orderReader);
                     }
-                }
-
-                
-
-                // orderToReturn.OrderLines = (List<OrderLine>)GetOrderLinesByOrderID(orderID);
-                    
-                
+                }            
                 return orderToReturn;
             }
             catch (Exception exc) { return null; }
@@ -152,8 +144,7 @@ public class OrderAccess : IOrderAccess
             OrderId = (int)orderReader["orderID"],
             ProductNO = (int)orderReader["productID"],
             CustomerNO = (int)orderReader["customerNo"],
-            Price = (decimal)orderReader["price"]
-            
+            Price = (decimal)orderReader["price"]    
         };
         orderToReturn.OrderLines = (List<OrderLine>)GetOrderLinesByOrderID(orderToReturn.OrderId);
         return orderToReturn;
@@ -168,8 +159,6 @@ public class OrderAccess : IOrderAccess
             orderLines.Add(new OrderLine { ProductNO = (int)orderlineReader["productID"], Quantity = (int)orderlineReader["quantity"] });
             
         }
-            
-        
         return orderLines;
     }
 }
