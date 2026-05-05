@@ -1,24 +1,23 @@
 using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
-
 namespace ArtisanCollective.WebClient.Models;
 
 public class OrderLine
 {
-    public OrderLine() {    }
+    public OrderLine() { }
 
-    public OrderLine(int quantity, decimal pricePerItem, Jewelry jewelry)
+    public OrderLine(int quantity, decimal pricePerItem, Product product)
     {
-        this.Jewelry = jewelry;
+        this.Product = product;
         this.Quantity = quantity;
         this.PricePerItem = pricePerItem;
     }
-    
-    [DisplayName("Smykke")]
-    public Jewelry Jewelry { get; set; }
-    
+
+    [DisplayName("Produkt")]
+    public Product Product { get; set; }
+
     [DisplayName("Antal")]
     public int Quantity { get; set; }
+
     [DisplayName("Pris")]
     public decimal PricePerItem { get; set; }
 }

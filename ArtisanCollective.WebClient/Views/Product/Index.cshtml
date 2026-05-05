@@ -16,12 +16,12 @@ else
         {
             <li>
                 @product.ProductName — @product.Price?.ToString("C", new System.Globalization.CultureInfo("da-DK"))
-                <form asp-controller="Order" asp-action="Create" method="post">
+                <form asp-controller="Cart" asp-action="AddToCart" method="post">
                     <input type="hidden" name="ProductID" value="@product.ProductID" />
                     <input type="hidden" name="ProductName" value="@product.ProductName" />
-                    <input type="hidden" name="Price" value="@product.Price" />
+                    <input type="hidden" name="Price" value="@product.Price?.ToString(System.Globalization.CultureInfo.InvariantCulture)" />
                     <input type="hidden" name="Quantity" value="@product.Quantity" />
-                    <button type="submit">Køb</button>
+                    <button type="submit">Læg i kurv</button>
                 </form>
             </li>
         }

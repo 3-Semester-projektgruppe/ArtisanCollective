@@ -1,90 +1,80 @@
-
 using ArtisanCollective.WebClient.Models;
-using System.Text.Json;
 using ArtisanCollective.WebClient.ServiceAccess;
+using System.Text.Json;
 
 namespace ArtisanCollective.WebClient.BusinessLogic;
 
 public class CartLogic
 {
-    private readonly IJewelryAccess _jewelryAccess;
     private readonly IHttpContextAccessor _httpContextAccessor;
+    private readonly IProductAccess _productAccess;
     private const string CartCookieKey = "cart";
 
-    public CartLogic(IHttpContextAccessor httpContextAccessor, IJewelryAccess jewelryAccess)
+    public CartLogic(IHttpContextAccessor httpContextAccessor, IProductAccess productAccess)
     {
         _httpContextAccessor = httpContextAccessor;
-        _jewelryAccess = jewelryAccess;
+        _productAccess = productAccess;
     }
 
     public Order GetCart()
     {
         string? cartString = _httpContextAccessor.HttpContext?.Request.Cookies[CartCookieKey];
-        return cartString != null ? JsonSerializer.Deserialize<Order>(cartString) ?? new Order(): new Order();
+        return cartString != null ? JsonSerializer.Deserialize<Order>(cartString) ?? new Order() : new Order();
     }
-
-    public async Task AddToCart(Jewelry jewelry)
+    public async Task AddToCart(Product product)
     {
         Order cart = GetCart();
-        OrderLine? existingLine = cart.Lines.FirstOrDefault(l => l.Jewelry.JewelryId == jewelry.JewelryId);
+        OrderLine? existingLine = cart.Lines.FirstOrDefault(l => l.Product.ProductID == product.ProductID);
 
         if (existingLine != null)
         {
-            bool inStock = await _jewelryAccess.CheckStockAsync(jewelry.JewelryId, existingLine.Quantity + 1);
-            if (inStock)
-            {
-                existingLine.Quantity++;
-            }
+            existingLine.Quantity++;
         }
         else
         {
-            bool inStock = await _jewelryAccess.CheckStockAsync(jewelry.JewelryId, 1);
-            if (inStock)
-            {
-                IEnumerable<Jewelry>? jewelryFromApi = await _jewelryAccess.GetJewelryAsync(jewelry.JewelryId);
-                Jewelry? jewelryWithPrice = jewelryFromApi?.FirstOrDefault();
-                decimal price = jewelryWithPrice?.Price ?? 0;
-                cart.Lines.Add(new OrderLine(1, price, jewelry));
-            }
+            IEnumerable<Product>? productFromApi = await _productAccess.GetProductsAsync(product.ProductID ?? 0);
+            Product? productWithPrice = productFromApi?.FirstOrDefault();
+            decimal price = productWithPrice?.Price ?? 0;
+            cart.Lines.Add(new OrderLine(1, price, product));
         }
 
         SaveCart(cart);
     }
-
-    public void RemoveFromCart(int jewelryId)
+    public void RemoveFromCart(int productId)
     {
         Order cart = GetCart();
-        cart.Lines.RemoveAll(l => l.Jewelry.JewelryId == jewelryId);
+        cart.Lines.RemoveAll(l => l.Product.ProductID == productId);
         SaveCart(cart);
     }
 
-    public async Task UpdateQuantity(int jewelryId, int quantity)
+    public async Task UpdateQuantity(int productId, int quantity)
     {
         Order cart = GetCart();
-        OrderLine? line = cart.Lines.FirstOrDefault(l => l.Jewelry.JewelryId == jewelryId);
+        OrderLine? line = cart.Lines.FirstOrDefault(l => l.Product.ProductID == productId);
 
         if (line != null)
         {
-            IEnumerable<Jewelry>? jewelryFromApi = await _jewelryAccess.GetJewelryAsync(jewelryId);
-            Jewelry? jewelryWithPrice = jewelryFromApi?.FirstOrDefault();
-            int maxQuantity = int.TryParse(jewelryWithPrice?.JewelryQuantity, out int qty) ? qty : 0;
-
-            if (quantity <= maxQuantity)
+            bool inStock = await _productAccess.CheckStockAsync(productId, quantity);
+            if (inStock)
             {
                 line.Quantity = quantity;
             }
             else
             {
-                line.Quantity = maxQuantity;
+                IEnumerable<Product>? productFromApi = await _productAccess.GetProductsAsync(productId);
+                Product? productWithMax = productFromApi?.FirstOrDefault();
+                line.Quantity = productWithMax?.Quantity ?? 0;
             }
         }
 
         SaveCart(cart);
     }
+
     public void ClearCart()
     {
         _httpContextAccessor.HttpContext?.Response.Cookies.Delete(CartCookieKey);
     }
+
     private void SaveCart(Order cart)
     {
         CookieOptions options = new CookieOptions
@@ -94,5 +84,4 @@ public class CartLogic
         };
         _httpContextAccessor.HttpContext?.Response.Cookies.Append(CartCookieKey, JsonSerializer.Serialize(cart), options);
     }
-
 }
