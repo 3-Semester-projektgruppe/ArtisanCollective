@@ -19,14 +19,16 @@ namespace ArtisanCollective.DesktopClient.ServiceAccess
             base(inConfiguration["serviceUrlToUse"])
         { }
 
-     public async Task<IEnumerable<Order?>?> GetOrderAsync(Order order)
+        
+     public async Task<IEnumerable<Order>?>? GetOrderAsync(int id =-1)
         {
             IEnumerable<Order>? ordersFromService = null;
+
             UseUrl = BaseUrl;
-            bool oneOrderById = (order.OrderId > 0);
+            bool oneOrderById = (id > 0);
             if (oneOrderById) 
             {
-                UseUrl += order.OrderId;
+                UseUrl += id;
             }
             try
             {

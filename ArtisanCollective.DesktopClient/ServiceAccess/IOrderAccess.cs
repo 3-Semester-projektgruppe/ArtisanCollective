@@ -4,6 +4,6 @@ namespace ArtisanCollective.WebClient.ServiceAccess
 {
     public interface IOrderAccess
     {
-        Task<IEnumerable<Order>?>? GetOrderyAsync(int id = -1);
+        Task<IEnumerable<Order>?>? GetOrdersAsync(int id = -1);
     }
 }
