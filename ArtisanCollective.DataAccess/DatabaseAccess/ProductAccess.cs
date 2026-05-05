@@ -47,7 +47,7 @@ public class ProductAccess : IProductAccess
         using SqlConnection connection = new SqlConnection(connectionString);
         connection.Open();
         SqlCommand cmdGetById = new SqlCommand(_getByIdSql, connection);
-        cmdGetById.Parameters.AddWithValue("@prodcutID", productId);
+        cmdGetById.Parameters.AddWithValue("@productID", productId);
         try
         { 
             SqlDataReader productReader = cmdGetById.ExecuteReader();
@@ -127,9 +127,9 @@ public class ProductAccess : IProductAccess
         using SqlConnection connection = new SqlConnection(connectionString);
         connection.Open();
 
-        string sql = "UPDATE Products SET quantity = quantity - @quantity WHERE productId = @productId AND quantity >= @quantity";  
+        string sql = "UPDATE Products SET quantity = quantity - @quantity WHERE productID = @productID AND quantity >= @quantity";  
         SqlCommand cmdReduce = new SqlCommand(sql, connection);
-        cmdReduce.Parameters.AddWithValue("@productId", productId);
+        cmdReduce.Parameters.AddWithValue("@productID", productId);
         cmdReduce.Parameters.AddWithValue("@quantity", quantity);
 
         try
@@ -140,6 +140,27 @@ public class ProductAccess : IProductAccess
         catch (Exception exc)
         {
             throw new Exception($"Exception while trying to reduce stock for jewelry with id '{productId}'", exc);
+        }
+    }
+    public bool CheckStock(int productId, int quantity)
+    {
+        using SqlConnection connection = new SqlConnection(connectionString);
+        connection.Open();
+
+        string sql = "SELECT quantity FROM Products WHERE productID = @productID AND quantity >= @quantity";
+    
+        SqlCommand cmdCheckStock = new SqlCommand(sql, connection);
+        cmdCheckStock.Parameters.AddWithValue("@productID", productId);
+        cmdCheckStock.Parameters.AddWithValue("@quantity", quantity);
+
+        try
+        {
+            var result = cmdCheckStock.ExecuteScalar();
+            return result != null;
+        }
+        catch (Exception exc)
+        {
+            throw new Exception($"Exception while trying to check stock for product with id '{productId}'", exc);
         }
     }
      private Product GetProductsFromReader(SqlDataReader reader)

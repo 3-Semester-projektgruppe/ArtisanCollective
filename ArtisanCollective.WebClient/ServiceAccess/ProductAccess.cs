@@ -93,5 +93,26 @@ namespace ArtisanCollective.WebClient.ServiceAccess
                 return false;
             }
         }
+
+        public async Task<bool>? CheckStockAsync(int productId, int quantity)
+        {
+            UseUrl = BaseUrl + $"product/checkstock/{productId}?quantity={quantity}";
+            try
+            {
+                var serviceResponse = await base.CallServiceGetAsync();
+                if (serviceResponse != null && serviceResponse.IsSuccessStatusCode)
+                {
+                    string responseData = await serviceResponse.Content.ReadAsStringAsync();
+                    return JsonConvert.DeserializeObject<bool>(responseData);
+                }
+
+                return false;
+            }
+            catch (Exception exc)
+            {
+                Debug.WriteLine("Error: " + exc.ToString());
+                return false;
+            }
+        }
     }
 }

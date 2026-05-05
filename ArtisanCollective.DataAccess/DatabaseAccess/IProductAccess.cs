@@ -10,4 +10,6 @@ public interface IProductAccess
     bool UpdateProduct(Product productToUpdate);
     bool DeleteProductById(int productId);
     bool ReduceStock(int productId, int quantity);
+    bool CheckStock(int productId, int quantity);
+
 }

@@ -41,6 +41,12 @@ public class ProductLogic : IProductLogic
     {
         return _productAccess.ReduceStock(productId, quantity);
     }
+    public bool CheckStock(int productId, int requestedQuantity)
+    {
+        Product? product = _productAccess.GetProductById(productId);
+        if (product == null) return false;
+        return requestedQuantity <= product.Quantity;
+    }
 
     public ProductDTO? GetProductById(int id)
     {

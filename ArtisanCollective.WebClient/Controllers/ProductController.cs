@@ -1,4 +1,5 @@
-﻿using ArtisanCollective.WebClient.Models;
+﻿using ArtisanCollective.WebClient.BusinessLogic;
+using ArtisanCollective.WebClient.Models;
 using ArtisanCollective.WebClient.ServiceAccess;
 using Microsoft.AspNetCore.Mvc;
 
@@ -6,17 +7,17 @@ namespace ArtisanCollective.WebClient.Controllers
 {
     public class ProductController : Controller
     {
-        private readonly IProductAccess _productAccess;
+        private readonly ProductLogic _productLogic;
 
-        public ProductController(IProductAccess productAccess)
+        public ProductController(IConfiguration inConfiguration)
         {
-            _productAccess = productAccess;
+            _productLogic = new ProductLogic(inConfiguration);
         }
 
         // GET: ProductController
         public async Task<ActionResult> Index()
         {
-            IEnumerable<Product>? products = await _productAccess.GetProductsAsync();
+            IEnumerable<Product>? products = await _productLogic.GetProductsAsync();
             return View(products);
         }
 
@@ -33,7 +34,7 @@ namespace ArtisanCollective.WebClient.Controllers
         {
             try
             {
-                await _productAccess.CreateProductAsync(product);
+                await _productLogic.CreateProductsAsync(product);
                 return RedirectToAction(nameof(Index));
             }
             catch
@@ -41,5 +42,38 @@ namespace ArtisanCollective.WebClient.Controllers
                 return View();
             }
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<ActionResult>? ReduceStockAsync(int productId, int quantity)
+        {
+            try
+            {
+                bool result = await _productLogic.ReduceStockAsync(productId, quantity);
+                if (result)
+                {
+                    return RedirectToAction(nameof(Index));
+                    
+                }
+
+                return View("SoldOut");
+
+            }
+            catch
+            {
+                return View();
+            }
+            
+        }
+        [HttpGet]
+        public async Task<ActionResult> CheckStock(int productId, int quantity)
+        {
+            bool inStock = await _productLogic.CheckStockAsync(productId, quantity);
+            return Json(inStock);
+        }
+
+
+
+
     }
 }

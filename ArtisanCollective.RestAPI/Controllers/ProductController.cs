@@ -62,6 +62,13 @@ public class ProductController : ControllerBase
         }
         return BadRequest("Kunne ikke reducere lagerbeholdning");
     }
+    [HttpGet]
+    [Route("checkstock")]
+    public ActionResult<bool> CheckStock(int productId, int quantity)
+    {
+        bool inStock = _productLogic.CheckStock(productId, quantity);
+        return Ok(inStock);
+    }
     
     
 }

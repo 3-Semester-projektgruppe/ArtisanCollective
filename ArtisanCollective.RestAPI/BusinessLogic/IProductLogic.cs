@@ -11,6 +11,6 @@ public interface IProductLogic
     bool UpdateProduct(Product product);
     bool DeleteProductById(int productId);
     bool ReduceStock(int productId, int requestedQuantity);
-
+    bool CheckStock(int jewelryId, int requestedQuantity);
    
 }
