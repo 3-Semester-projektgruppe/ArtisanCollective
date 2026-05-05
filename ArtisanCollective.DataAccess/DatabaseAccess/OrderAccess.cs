@@ -71,9 +71,9 @@ public class OrderAccess : IOrderAccess
             Order orderToReturn = null;
             connection.Open();
             SqlCommand cmdGetOrderByID = new SqlCommand(_getOrderByIdSql, connection);
-            SqlCommand cmdGetOrderlinesByOrderID = new SqlCommand(_getOrdlinesFromOrderIDSql, connection);
+          //  SqlCommand cmdGetOrderlinesByOrderID = new SqlCommand(_getOrdlinesFromOrderIDSql, connection);
             cmdGetOrderByID.Parameters.AddWithValue("@orderID", orderID);
-            cmdGetOrderlinesByOrderID.Parameters.AddWithValue("@orderID", orderID);
+           // cmdGetOrderlinesByOrderID.Parameters.AddWithValue("@orderID", orderID);
 
             try
             {
@@ -84,12 +84,12 @@ public class OrderAccess : IOrderAccess
                         orderToReturn = GetOrdersFromReader(orderReader);
                     }
                 }
-                using (SqlDataReader orderlineReader = cmdGetOrderlinesByOrderID.ExecuteReader())
-                {
+
+                
+
+                // orderToReturn.OrderLines = (List<OrderLine>)GetOrderLinesByOrderID(orderID);
                     
-                    orderToReturn.OrderLines = (List<OrderLine>)GetOrderlinesFromReader(orderlineReader);
-                    
-                }
+                
                 return orderToReturn;
             }
             catch (Exception exc) { return null; }
@@ -125,15 +125,38 @@ public class OrderAccess : IOrderAccess
             throw new Exception("Exception while trying to get all Orders", exc);
         }
     }
+
+    private IEnumerable<OrderLine> GetOrderLinesByOrderID(int? orderID)
+    {
+        using (SqlConnection connection = new SqlConnection(connectionString))
+        {
+            List<OrderLine> orderLines = null;
+
+            connection.Open();
+
+            SqlCommand cmdGetOrderlinesByOrderID = new SqlCommand(_getOrdlinesFromOrderIDSql, connection);
+            cmdGetOrderlinesByOrderID.Parameters.AddWithValue("@orderID", orderID);
+            SqlDataReader orderlineReader = cmdGetOrderlinesByOrderID.ExecuteReader();
+            orderLines = (List<OrderLine>)GetOrderlinesFromReader(orderlineReader);
+            return orderLines;
+
+
+        }
+     }
+
+
     private Order GetOrdersFromReader(SqlDataReader orderReader)
     {
-        return new Order
+        Order orderToReturn = new Order
         {
             OrderId = (int)orderReader["orderID"],
             ProductNO = (int)orderReader["productID"],
             CustomerNO = (int)orderReader["customerNo"],
             Price = (decimal)orderReader["price"]
+            
         };
+        orderToReturn.OrderLines = (List<OrderLine>)GetOrderLinesByOrderID(orderToReturn.OrderId);
+        return orderToReturn;
     }
 
     private IEnumerable<OrderLine> GetOrderlinesFromReader(SqlDataReader orderlineReader)
