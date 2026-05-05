@@ -35,7 +35,7 @@ public class OrderAccess : IOrderAccess
             cmdInsertOrder.Parameters.AddWithValue("@customerNo", orderToInsert.CustomerNO);
             cmdInsertOrder.Parameters.AddWithValue("@price", orderToInsert.Price);
 
-            //Prepare Orderlines
+            
 
             try
             {
@@ -84,9 +84,7 @@ public class OrderAccess : IOrderAccess
                 }            
                 return orderToReturn;
             }
-            catch (Exception exc) { return null; }
-            
-            
+            catch (Exception exc) { return null; } 
         }
 
     }
@@ -110,7 +108,6 @@ public class OrderAccess : IOrderAccess
             }
 
             return orders;
-
         }
         catch (Exception exc)
         {
