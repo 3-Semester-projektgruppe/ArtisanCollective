@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using ArtisanCollective.DesktopClient.Model;
+using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -12,6 +13,16 @@ namespace ArtisanCollective.DesktopClient.BusinessLogic
         public OrderLogic(IConfiguration inConfiguration)
         {
             _orderAccess = new OrderAccess(inConfiguration);
+        }
+
+        public async Task<IEnumerable<Order>?> GetAllOrdersAsync()
+        {
+            IEnumerable<Order>? foundOrders = null;
+            if (_orderAccess != null)
+            {
+                foundOrders = await _orderAccess.GetOrdersAsync();
+            }
+            return foundOrders;
         }
     }
 }
