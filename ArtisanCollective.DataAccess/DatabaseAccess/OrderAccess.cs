@@ -29,14 +29,10 @@ public class OrderAccess : IOrderAccess
             cmdInsertOrder.Connection = connection;
             cmdInsertOrder.Transaction = transaction;
 
-            
             //cmdInsertOrder.Parameters.AddWithValue("@orderId", orderToInsert.OrderId);
             cmdInsertOrder.Parameters.AddWithValue("@productNo", orderToInsert.ProductNO);
             cmdInsertOrder.Parameters.AddWithValue("@customerNo", orderToInsert.CustomerNO);
             cmdInsertOrder.Parameters.AddWithValue("@price", orderToInsert.Price);
-
-            
-
             try
             {
                 int insertedDbGeneratedKey = (int)cmdInsertOrder.ExecuteScalar();
@@ -50,9 +46,7 @@ public class OrderAccess : IOrderAccess
                     cmdInsertOrderlines.Parameters.AddWithValue("@ProductID", ol.ProductNO);
                     cmdInsertOrderlines.Parameters.AddWithValue("@Quantity", ol.Quantity);
                     cmdInsertOrderlines.ExecuteNonQuery();
-
                 }
-
                 transaction.Commit();
                 return insertedDbGeneratedKey;
             }
@@ -72,7 +66,6 @@ public class OrderAccess : IOrderAccess
             connection.Open();
             SqlCommand cmdGetOrderByID = new SqlCommand(_getOrderByIdSql, connection);
             cmdGetOrderByID.Parameters.AddWithValue("@orderID", orderID);
-
             try
             {
                 using (SqlDataReader orderReader = cmdGetOrderByID.ExecuteReader())
@@ -86,7 +79,6 @@ public class OrderAccess : IOrderAccess
             }
             catch (Exception exc) { return null; } 
         }
-
     }
     
     public bool DeleteOrderById(int OrderId)
@@ -128,8 +120,6 @@ public class OrderAccess : IOrderAccess
             SqlDataReader orderlineReader = cmdGetOrderlinesByOrderID.ExecuteReader();
             orderLines = (List<OrderLine>)GetOrderlinesFromReader(orderlineReader);
             return orderLines;
-
-
         }
      }
 
