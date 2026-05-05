@@ -8,7 +8,7 @@ public class ProductAccess : IProductAccess
 {
     private readonly string _getAllSql = "SELECT productID, productName, price, quantity  FROM Products";
     private readonly string _getByIdSql = "SELECT productID, productName, price, quantity FROM Products WHERE productID = @productID";
-    private readonly string _insertSql = "INSERT INTO Products(productName, price, quantity) VALUES(@productName, @price, @quantity,); SELECT CAST(SCOPE_IDENTITY() AS INT)";
+    private readonly string _insertSql = "INSERT INTO Products(productName, price, quantity) VALUES(@productName, @price, @quantity); SELECT CAST(SCOPE_IDENTITY() AS INT)";
     private readonly string _updateSql = "UPDATE Products SET price = @price, quantity = @quantity WHERE productID = @productID";
     private readonly string _deleteSql = "DELETE FROM Products WHERE productID = @productID";
 
