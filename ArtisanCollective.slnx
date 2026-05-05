@@ -1,5 +1,7 @@
 <Solution>
-  <Project Path="ArtisalCollective.DesktopClient/ArtisalCollective.DesktopClient.csproj" Id="8c96fe45-2a75-4b15-820c-28e4893a97e8" />
+  <Project Path="ArtisalCollective.DesktopClient/ArtisalCollective.DesktopClient.csproj" Id="8c96fe45-2a75-4b15-820c-28e4893a97e8">
+    <Build Solution="Debug|*" Project="false" />
+  </Project>
   <Project Path="ArtisanCollective.DataAccess/ArtisanCollective.DataAccess.csproj" Id="20b76f26-2318-4304-a7e2-1949a5e9ef60" />
   <Project Path="ArtisanCollective.RestAPI/ArtisanCollective.RestAPI.csproj" Id="9c0fe549-f3cc-4b14-90c6-98a41c538a18" />
   <Project Path="ArtisanCollective.Tests/ArtisanCollective.Tests.csproj" Id="adf78f3e-06e9-46b0-874f-72f3ce13ce46" />
