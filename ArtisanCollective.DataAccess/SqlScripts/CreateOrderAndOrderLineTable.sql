@@ -14,7 +14,7 @@ CREATE TABLE OrderLine
     FOREIGN KEY (FKjewelryId) REFERENCES Jewelry (jewelryId)
 );
 
-CREATE TABLE Orderline (
+CREATE TABLE Orderlines (
 orderID INT NOT NULL,
 quantity INT NOT NULL,
 productID INT NOT NULL,

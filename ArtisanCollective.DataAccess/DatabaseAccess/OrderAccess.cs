@@ -10,7 +10,7 @@ public class OrderAccess : IOrderAccess
     private readonly string _getOrderByIdSql = "SELECT OrderID, ProductID, CustomerNO, Price FROM Orders WHERE orderID = @orderId";
     private readonly string _getOrdlinesFromOrderIDSql = "SELECT orderID, quantity, productID From Orderlines WHERE orderID = @orderID";
     //private readonly string _insertSql = "INSERT INTO Orders(OrderID, ProductID, CustomerNO, Price) VALUES(@orderID, @productNo, @customerNo, @price); SELECT CAST(SCOPE_IDENTITY() AS INT)";
-    private readonly string _insertSql = "INSERT INTO Orders(ProductID, CustomerNO, Price) VALUES(@productNo, @customerNo, @price); SELECT CAST(SCOPE_IDENTITY() AS INT)";
+    private readonly string _insertSql = "INSERT INTO Orders(CustomerNO, DateOfOrder) VALUES(@customerNo, @DateOfOrder); SELECT CAST(SCOPE_IDENTITY() AS INT)";
     private readonly string _insertOrderlineSql = "INSERT INTO Orderlines(OrderID, ProductID, Quantity) VALUES (@OrderID, @ProductID, @Quantity)"; //#TODO Halvtfærdig
     private readonly string _deleteSql = "DELETE FROM Orders WHERE orderId = @orderId";
     private readonly string? connectionString;
@@ -33,6 +33,7 @@ public class OrderAccess : IOrderAccess
             cmdInsertOrder.Parameters.AddWithValue("@productNo", orderToInsert.ProductNO);
             cmdInsertOrder.Parameters.AddWithValue("@customerNo", orderToInsert.CustomerNO);
             cmdInsertOrder.Parameters.AddWithValue("@price", orderToInsert.Price);
+            cmdInsertOrder.Parameters.AddWithValue("@DateOfOrder", DateTime.Now);
             try
             {
                 int insertedDbGeneratedKey = (int)cmdInsertOrder.ExecuteScalar();
