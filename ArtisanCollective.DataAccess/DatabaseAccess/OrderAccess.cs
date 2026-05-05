@@ -7,7 +7,8 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess;
 public class OrderAccess : IOrderAccess
 {
     private readonly string _getAllSql = "SELECT OrderID, ProductID, CustomerNO, Price  FROM Orders";
-    private readonly string _getByIdSql = "SELECT OrderID, ProductID, CustomerNO, Price FROM Orders WHERE orderID = @orderId";
+    private readonly string _getOrderByIdSql = "SELECT OrderID, ProductID, CustomerNO, Price FROM Orders WHERE orderID = @orderId";
+    private readonly string _getOrdlinesFromOrderIDSql = "SELECT orderID, quantity, productID From Orderlines WHERE orderID = @orderID";
     //private readonly string _insertSql = "INSERT INTO Orders(OrderID, ProductID, CustomerNO, Price) VALUES(@orderID, @productNo, @customerNo, @price); SELECT CAST(SCOPE_IDENTITY() AS INT)";
     private readonly string _insertSql = "INSERT INTO Orders(ProductID, CustomerNO, Price) VALUES(@productNo, @customerNo, @price); SELECT CAST(SCOPE_IDENTITY() AS INT)";
     private readonly string _insertOrderlineSql = "INSERT INTO Orderlines(OrderID, ProductID, Quantity) VALUES (@OrderID, @ProductID, @Quantity)"; //#TODO Halvtfærdig
@@ -48,6 +49,42 @@ public class OrderAccess : IOrderAccess
                 throw new Exception($"Exception while trying to insert Order", exc);
             }
         }
+    }
+
+    public Order? GetOrderByID(int orderID)
+    {
+        using (SqlConnection connection = new SqlConnection(connectionString))
+        {
+            Order orderToReturn = null;
+            connection.Open();
+            SqlCommand cmdGetOrderByID = new SqlCommand(_getOrderByIdSql, connection);
+            SqlCommand cmdGetOrderlinesByOrderID = new SqlCommand(_getOrdlinesFromOrderIDSql, connection);
+            cmdGetOrderByID.Parameters.AddWithValue("@orderID", orderID);
+            cmdGetOrderlinesByOrderID.Parameters.AddWithValue("@orderID", orderID);
+
+            try
+            {
+                using (SqlDataReader orderReader = cmdGetOrderByID.ExecuteReader())
+                {
+                    while (orderReader.Read())
+                    {
+                        orderToReturn = GetOrdersFromReader(orderReader);
+                    }
+                }
+                using (SqlDataReader orderlineReader = cmdGetOrderlinesByOrderID.ExecuteReader())
+                {
+                    while(orderlineReader.Read())
+                    {
+                    orderToReturn.OrderLine = new OrderLine { ProductNO = (int)orderlineReader["productID"], Quantity = (int)orderlineReader["quantity"] };
+                    }
+                }
+                return orderToReturn;
+            }
+            catch (Exception exc) { return null; }
+            
+            
+        }
+
     }
     
     public bool DeleteOrderById(int OrderId)

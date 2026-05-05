@@ -23,6 +23,11 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
         //    return _OrderAccess.CreateOrder(orderToSave) > 0;
         //}
 
+        public Order? GetOrderByID(int orderID)
+        {
+            return _OrderAccess.GetOrderByID(orderID);
+        }
+
         public bool InsertOrderIntoDB(Order orderToSave)
         {
            

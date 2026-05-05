@@ -31,5 +31,16 @@ namespace ArtisanCollective.RestAPI.Controllers
         {
             return Ok(_OrderLogic.GetAllOrders());
         }
+
+        [HttpGet]
+        [Route("{id}")]
+        public ActionResult<Order?> GetOrderByID(int id)
+        {
+            var res = _OrderLogic.GetOrderByID(id);
+            return Ok(res);
+        
+        }
+
+
     }
 }

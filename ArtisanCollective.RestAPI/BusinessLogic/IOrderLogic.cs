@@ -6,5 +6,6 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
     {
         bool InsertOrderIntoDB(Order orderToSave);
         IEnumerable<Order> GetAllOrders();
+        Order? GetOrderByID(int orderID);
     }
 }
