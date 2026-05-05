@@ -13,6 +13,7 @@ namespace ArtisanCollective.DataAccess.Model
         public int? ProductNO { get; set; }
         public int? CustomerNO { get; set; }
         public decimal? Price { get; set; }
+        public OrderLine? OrderLine { get; set; }
         //public OrderLine orderLine { get; set; }
     }
 }

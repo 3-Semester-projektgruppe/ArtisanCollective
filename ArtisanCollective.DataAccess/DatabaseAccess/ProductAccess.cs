@@ -47,7 +47,7 @@ public class ProductAccess : IProductAccess
         using SqlConnection connection = new SqlConnection(connectionString);
         connection.Open();
         SqlCommand cmdGetById = new SqlCommand(_getByIdSql, connection);
-        cmdGetById.Parameters.AddWithValue("@prodcutID", productId);
+        cmdGetById.Parameters.AddWithValue("@productID", productId);
         try
         { 
             SqlDataReader productReader = cmdGetById.ExecuteReader();

@@ -13,3 +13,11 @@ CREATE TABLE OrderLine
     FOREIGN KEY (orderID) REFERENCES [Order](orderID),
     FOREIGN KEY (FKjewelryId) REFERENCES Jewelry (jewelryId)
 );
+
+CREATE TABLE Orderline (
+orderID INT NOT NULL,
+quantity INT NOT NULL,
+productID INT NOT NULL,
+FOREIGN KEY(orderID) REFERENCES [Orders](orderid),
+FOREIGN KEY(productID) REFERENCES [Products](productID)
+);
