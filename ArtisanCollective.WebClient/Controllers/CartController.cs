@@ -8,28 +8,57 @@ namespace ArtisanCollective.WebClient.Controllers
     public class CartController : Controller
     {
         private readonly CartLogic _cartLogic;
+        private readonly ProductLogic _productLogic;
 
-        public CartController(IHttpContextAccessor httpContextAccessor, IJewelryAccess jewelryAccess)
+        public CartController(IHttpContextAccessor httpContextAccessor, IProductAccess productAccess, IConfiguration inConfiguration)
         {
-            _cartLogic = new CartLogic(httpContextAccessor, jewelryAccess);
-            
+            _cartLogic = new CartLogic(httpContextAccessor, productAccess);
+            _productLogic = new ProductLogic(inConfiguration);
         }
 
-        // GET: CartController
         public ActionResult Index()
         {
             Order cart = _cartLogic.GetCart();
             return View(cart);
         }
 
-        // POST: CartController/AddToCart
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<ActionResult> AddToCart(Jewelry jewelry)
+        public async Task<ActionResult> AddToCart(Product product)
         {
             try
             {
-                await _cartLogic.AddToCart(jewelry);
+                await _cartLogic.AddToCart(product);
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                return RedirectToAction(nameof(Index));
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult RemoveFromCart(int productId)
+        {
+            try
+            {
+                _cartLogic.RemoveFromCart(productId);
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                return RedirectToAction(nameof(Index));
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<ActionResult> UpdateCart(int productId, int quantity)
+        {
+            try
+            {
+                await _cartLogic.UpdateQuantity(productId, quantity);
                 return RedirectToAction(nameof(Index));
             }
             catch
@@ -38,39 +67,6 @@ namespace ArtisanCollective.WebClient.Controllers
             }
         }
 
-        // POST: CartController/RemoveFromCart
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult RemoveFromCart(int jewelryId)
-        {
-            try
-            {
-                _cartLogic.RemoveFromCart(jewelryId);
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
-        }
-
-        // POST: CartController/UpdateCart
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<ActionResult> UpdateCart(int jewelryId, int quantity)
-        {
-            try
-            {
-                await _cartLogic.UpdateQuantity(jewelryId, quantity);
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
-        }
-
-        // POST: CartController/ClearCart
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult ClearCart()
@@ -79,6 +75,37 @@ namespace ArtisanCollective.WebClient.Controllers
             {
                 _cartLogic.ClearCart();
                 return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                return View();
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<ActionResult> Checkout()
+        {
+            try
+            {
+                Order cart = _cartLogic.GetCart();
+
+                foreach (var line in cart.Lines)
+                {
+                    bool inStock = await _productLogic.CheckStockAsync(line.Product.ProductID ?? 0, line.Quantity);
+                    if (!inStock)
+                    {
+                        return RedirectToAction("SoldOut", "Order");
+                    }
+                }
+
+                foreach (var line in cart.Lines)
+                {
+                    await _productLogic.ReduceStockAsync(line.Product.ProductID ?? 0, line.Quantity);
+                }
+
+                _cartLogic.ClearCart();
+                return RedirectToAction("Confirmation", "Order");
             }
             catch
             {

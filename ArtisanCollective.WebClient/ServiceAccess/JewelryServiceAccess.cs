@@ -78,4 +78,23 @@ public class JewelryServiceAccess : ServiceConnection, IJewelryAccess
             return false;
         }
     }
+    public async Task<bool>? ReduceStockAsync(int jewelryId, int quantity)
+    {
+        UseUrl = BaseUrl + $"jewelry/reducestock?jewelryId={jewelryId}&quantity={quantity}";
+        try
+        {
+            var serviceResponse = await base.CallServicePostAsync(null);
+            if (serviceResponse != null && serviceResponse.IsSuccessStatusCode)
+            {
+                string responseData = await serviceResponse.Content.ReadAsStringAsync();
+                return JsonConvert.DeserializeObject<bool>(responseData);
+            }
+            return false;
+        }
+        catch (Exception exc)
+        {
+            Debug.WriteLine("Error: " + exc.ToString());
+            return false;
+        }
+    }
 }

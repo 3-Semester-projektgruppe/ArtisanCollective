@@ -92,6 +92,27 @@ public class JewelryAccess : IJewelryAccess
     {
         throw new NotImplementedException();
     }
+    public bool ReduceStock(int jewelryId, int quantity)
+    {
+        using SqlConnection connection = new SqlConnection(connectionString);
+        connection.Open();
+
+        string sql = "UPDATE Jewelry SET jewelryQuantity = CAST(jewelryQuantity AS INT) - @quantity WHERE jewelryId = @jewelryId AND CAST(jewelryQuantity AS INT) >= @quantity";
+    
+        SqlCommand cmdReduce = new SqlCommand(sql, connection);
+        cmdReduce.Parameters.AddWithValue("@jewelryId", jewelryId);
+        cmdReduce.Parameters.AddWithValue("@quantity", quantity);
+
+        try
+        {
+            int rowsAffected = cmdReduce.ExecuteNonQuery();
+            return rowsAffected > 0;
+        }
+        catch (Exception exc)
+        {
+            throw new Exception($"Exception while trying to reduce stock for jewelry with id '{jewelryId}'", exc);
+        }
+    }
     private Jewelry GetJeweleryFromReader(SqlDataReader jewelryReader)
     {
         return new Jewelry(

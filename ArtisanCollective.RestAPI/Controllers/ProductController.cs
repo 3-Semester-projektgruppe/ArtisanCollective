@@ -51,6 +51,24 @@ public class ProductController : ControllerBase
         return NotFound();
 
     }
+    [HttpPost]
+    [Route("reducestock")]
+    public ActionResult<bool> ReduceStock(int productId, int quantity)
+    {
+        bool result = _productLogic.ReduceStock(productId, quantity);
+        if (result)
+        {
+            return Ok(result);
+        }
+        return BadRequest("Kunne ikke reducere lagerbeholdning");
+    }
+    [HttpGet]
+    [Route("checkstock")]
+    public ActionResult<bool> CheckStock(int productId, int quantity)
+    {
+        bool inStock = _productLogic.CheckStock(productId, quantity);
+        return Ok(inStock);
+    }
     
     
 }
