@@ -6,8 +6,8 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess;
 
 public class OrderAccess : IOrderAccess
 {
-    private readonly string _getAllSql = "SELECT OrderID, CustomerNO, DateOfOrder  FROM Orders";
-    private readonly string _getOrderByIdSql = "SELECT OrderID, CustomerNO, DateOfOrder FROM Orders WHERE orderID = @orderId";
+    private readonly string _getAllSql = "SELECT OrderID, DateOfOrder, CustomerNO, Email, PhoneNO, CustomerAddress, Zipcode, City FROM Orders INNER JOIN Customers on Orders.CustomerNO = Customers.CustomerID";
+    private readonly string _getOrderByIdSql = "SELECT OrderID, DateOfOrder, CustomerNO, Email, PhoneNO, CustomerAddress, Zipcode, City FROM Orders INNER JOIN Customers on Orders.CustomerNO = Customers.CustomerID AND orderID = @orderId";
     //private readonly string _getOrderlinesFromOrderIDSql = "SELECT orderID, quantity, productID From Orderlines WHERE orderID = @orderID";
     private readonly string _getOrderlinesFromOrderIDSql = "SELECT orderID, Orderlines.quantity, Orderlines.productID, " +
                                                            "Products.productName, Products.price FROM Orderlines " +
@@ -133,8 +133,17 @@ public class OrderAccess : IOrderAccess
         Order orderToReturn = new Order
         {
             OrderId = (int)orderReader["orderID"],
-            CustomerNO = (int)orderReader["customerNo"],
-            DateOfOrder = (DateTime)orderReader["DateOfOrder"]
+            CustomerNO = (int)orderReader["customerNO"],
+            DateOfOrder = (DateTime)orderReader["DateOfOrder"],
+            Customer = new Customer
+            {
+                CustomerID = (int)orderReader["CustomerNO"],
+                Email = (string)orderReader["Email"],
+                PhoneNO = (string)orderReader["PhoneNO"],
+                Address = (string)orderReader["CustomerAddress"],
+                Zipcode = (string)orderReader["Zipcode"],
+                City = (string)orderReader["City"]
+            }
   
         };
         orderToReturn.OrderLines = (List<OrderLine>)GetOrderLinesByOrderID(orderToReturn.OrderId);
