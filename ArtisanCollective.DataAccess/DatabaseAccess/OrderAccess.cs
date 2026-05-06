@@ -147,7 +147,19 @@ public class OrderAccess : IOrderAccess
   
         };
         orderToReturn.OrderLines = (List<OrderLine>)GetOrderLinesByOrderID(orderToReturn.OrderId);
+        orderToReturn.Price = CalculateOrderPrice(orderToReturn.OrderLines);
+        
         return orderToReturn;
+    }
+
+    private decimal CalculateOrderPrice(IEnumerable<OrderLine> orderlines)
+    {
+        decimal priceToReturn = 0;
+        foreach (OrderLine orderline in orderlines)
+        {
+            priceToReturn += (decimal)orderline.Product.Price;
+        }
+        return priceToReturn;
     }
 
     private IEnumerable<OrderLine> GetOrderlinesFromReader(SqlDataReader orderlineReader)
