@@ -34,7 +34,7 @@ public class OrderAccess : IOrderAccess
 
             //cmdInsertOrder.Parameters.AddWithValue("@orderId", orderToInsert.OrderId);
             //cmdInsertOrder.Parameters.AddWithValue("@productNo", orderToInsert.ProductID);
-            cmdInsertOrder.Parameters.AddWithValue("@customerNo", orderToInsert.CustomerNO);
+            cmdInsertOrder.Parameters.AddWithValue("@customerNo", orderToInsert.Customer.CustomerID);
             //cmdInsertOrder.Parameters.AddWithValue("@price", orderToInsert.Price);
             cmdInsertOrder.Parameters.AddWithValue("@DateOfOrder", DateTime.Now);
             try
