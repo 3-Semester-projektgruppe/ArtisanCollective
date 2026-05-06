@@ -18,11 +18,6 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
             return _OrderAccess.getAllOrders();
         }
 
-        //public bool InsertOrderIntoDB(Order orderToSave)
-        //{
-        //    return _OrderAccess.CreateOrder(orderToSave) > 0;
-        //}
-
         public Order? GetOrderByID(int orderID)
         {
             return _OrderAccess.GetOrderByID(orderID);
@@ -30,9 +25,6 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
 
         public bool InsertOrderIntoDB(Order orderToSave)
         {
-           
-
-
             // 1. checker lagerbeholdning for product
             //Product? product = _ProductAccess.GetProductById(orderToSave.ProductNO.Value);
             //if (product == null || product.Quantity <= 0)
@@ -58,13 +50,6 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
                 return false; // Product not found or out of 
             }
             return true;
-        }
-
-        //#TODO
-        //Mock CalculatePrice v0.1
-        private decimal CalculatePrice(Order order) 
-        {
-            return 500;
         }
     }
 }
