@@ -133,7 +133,7 @@ public class OrderAccess : IOrderAccess
         Order orderToReturn = new Order
         {
             OrderId = (int)orderReader["orderID"],
-            CustomerNO = (int)orderReader["customerNO"],
+            //CustomerNO = (int)orderReader["customerNO"],
             DateOfOrder = (DateTime)orderReader["DateOfOrder"],
             Customer = new Customer
             {
@@ -169,7 +169,7 @@ public class OrderAccess : IOrderAccess
         while (orderlineReader.Read())
         {
             OrderLine tempLine = new OrderLine();
-            tempLine.Product = new Product { ProductID = (int)orderlineReader["productID"], ProductName = (string)orderlineReader["productName"],Price = (decimal)orderlineReader["price"] };
+            tempLine.Product = new ProductItem { ProductID = (int)orderlineReader["productID"], ProductName = (string)orderlineReader["productName"],Price = (decimal)orderlineReader["price"] };
             tempLine.Quantity = (int)orderlineReader["quantity"];
             orderLines.Add(tempLine);
             //orderLines.Add(new OrderLine { ProductNO = (int)orderlineReader["productID"], Quantity = (int)orderlineReader["quantity"] });
