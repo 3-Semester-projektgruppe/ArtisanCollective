@@ -1,4 +1,5 @@
 ﻿using ArtisanCollective.DesktopClient.Model;
+using ArtisanCollective.WebClient.ServiceAccess;
 using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;

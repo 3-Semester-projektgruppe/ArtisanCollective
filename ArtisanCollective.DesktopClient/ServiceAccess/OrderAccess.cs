@@ -1,12 +1,10 @@
-﻿
-using ArtisanCollective.DesktopClient.BusinessLogic;
-using ArtisanCollective.DesktopClient.Model;
+﻿using ArtisanCollective.DesktopClient.Model;
+using ArtisanCollective.WebClient.ServiceAccess;
 using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
 using System.Diagnostics;
 using System.Net;
-using System.Text;
-using System.Timers;
+
 
 namespace ArtisanCollective.DesktopClient.ServiceAccess
 {
@@ -20,7 +18,7 @@ namespace ArtisanCollective.DesktopClient.ServiceAccess
         { }
 
         
-     public async Task<IEnumerable<Order>?>? GetOrderAsync(int id =-1)
+     public async Task<IEnumerable<Order>?>? GetOrdersAsync(int id =-1)
         {
             IEnumerable<Order>? ordersFromService = null;
 
@@ -40,7 +38,7 @@ namespace ArtisanCollective.DesktopClient.ServiceAccess
                     if (serviceResponse.StatusCode == HttpStatusCode.OK)
                 {
                         string responseData = await serviceResponse.Content.ReadAsStringAsync();
-                        // if asked for 1 gamer - else asked for all gamers
+                        // if asked for 1 order - else asked for all orders
                         if (oneOrderById)
                         {
                             Order? foundOrder = JsonConvert.DeserializeObject<Order>(responseData);
@@ -55,7 +53,8 @@ namespace ArtisanCollective.DesktopClient.ServiceAccess
                         }
                     }
                     else if (serviceResponse.StatusCode == HttpStatusCode.NoContent)
-                    {    // 204
+                    {    
+                        // 204
                         ordersFromService = new List<Order>();
                     }
                 }
