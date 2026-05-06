@@ -8,7 +8,10 @@ public class OrderAccess : IOrderAccess
 {
     private readonly string _getAllSql = "SELECT OrderID, CustomerNO, DateOfOrder  FROM Orders";
     private readonly string _getOrderByIdSql = "SELECT OrderID, CustomerNO, DateOfOrder FROM Orders WHERE orderID = @orderId";
-    private readonly string _getOrdlinesFromOrderIDSql = "SELECT orderID, quantity, productID From Orderlines WHERE orderID = @orderID";
+    //private readonly string _getOrderlinesFromOrderIDSql = "SELECT orderID, quantity, productID From Orderlines WHERE orderID = @orderID";
+    private readonly string _getOrderlinesFromOrderIDSql = "SELECT orderID, Orderlines.quantity, Orderlines.productID, " +
+                                                           "Products.productName, Products.price FROM Orderlines " +
+                                                           "INNER JOIN Products ON Orderlines.productID = Products.productID AND Orderlines.orderID = @OrderID";
     //private readonly string _insertSql = "INSERT INTO Orders(OrderID, ProductID, CustomerNO, Price) VALUES(@orderID, @productNo, @customerNo, @price); SELECT CAST(SCOPE_IDENTITY() AS INT)";
     private readonly string _insertSql = "INSERT INTO Orders(CustomerNO, DateOfOrder) VALUES(@customerNo, @DateOfOrder); SELECT CAST(SCOPE_IDENTITY() AS INT)";
     private readonly string _insertOrderlineSql = "INSERT INTO Orderlines(OrderID, ProductID, Quantity) VALUES (@OrderID, @ProductID, @Quantity)"; //#TODO Halvtfærdig
@@ -30,9 +33,9 @@ public class OrderAccess : IOrderAccess
             cmdInsertOrder.Transaction = transaction;
 
             //cmdInsertOrder.Parameters.AddWithValue("@orderId", orderToInsert.OrderId);
-            cmdInsertOrder.Parameters.AddWithValue("@productNo", orderToInsert.ProductNO);
+            //cmdInsertOrder.Parameters.AddWithValue("@productNo", orderToInsert.ProductID);
             cmdInsertOrder.Parameters.AddWithValue("@customerNo", orderToInsert.CustomerNO);
-            cmdInsertOrder.Parameters.AddWithValue("@price", orderToInsert.Price);
+            //cmdInsertOrder.Parameters.AddWithValue("@price", orderToInsert.Price);
             cmdInsertOrder.Parameters.AddWithValue("@DateOfOrder", DateTime.Now);
             try
             {
@@ -44,7 +47,7 @@ public class OrderAccess : IOrderAccess
                     cmdInsertOrderlines.Connection = connection;
                     cmdInsertOrderlines.Transaction = transaction;
                     cmdInsertOrderlines.Parameters.AddWithValue("@OrderID", insertedDbGeneratedKey);
-                    cmdInsertOrderlines.Parameters.AddWithValue("@ProductID", ol.ProductNO);
+                    cmdInsertOrderlines.Parameters.AddWithValue("@ProductID", ol.Product.ProductID);
                     cmdInsertOrderlines.Parameters.AddWithValue("@Quantity", ol.Quantity);
                     cmdInsertOrderlines.ExecuteNonQuery();
                 }
@@ -116,7 +119,7 @@ public class OrderAccess : IOrderAccess
 
             connection.Open();
 
-            SqlCommand cmdGetOrderlinesByOrderID = new SqlCommand(_getOrdlinesFromOrderIDSql, connection);
+            SqlCommand cmdGetOrderlinesByOrderID = new SqlCommand(_getOrderlinesFromOrderIDSql, connection);
             cmdGetOrderlinesByOrderID.Parameters.AddWithValue("@orderID", orderID);
             SqlDataReader orderlineReader = cmdGetOrderlinesByOrderID.ExecuteReader();
             orderLines = (List<OrderLine>)GetOrderlinesFromReader(orderlineReader);
@@ -144,7 +147,11 @@ public class OrderAccess : IOrderAccess
         
         while (orderlineReader.Read())
         {
-            orderLines.Add(new OrderLine { ProductNO = (int)orderlineReader["productID"], Quantity = (int)orderlineReader["quantity"] });
+            OrderLine tempLine = new OrderLine();
+            tempLine.Product = new Product { ProductID = (int)orderlineReader["productID"], ProductName = (string)orderlineReader["productName"],Price = (decimal)orderlineReader["price"] };
+            tempLine.Quantity = (int)orderlineReader["quantity"];
+            orderLines.Add(tempLine);
+            //orderLines.Add(new OrderLine { ProductNO = (int)orderlineReader["productID"], Quantity = (int)orderlineReader["quantity"] });
             
         }
         return orderLines;

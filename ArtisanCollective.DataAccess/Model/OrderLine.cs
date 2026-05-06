@@ -12,9 +12,9 @@ public class OrderLine
     //    this.Quantity = quantity;
     //    this.PricePerItem = pricePerItem;
     //}
-    //public Product Product { get; set; }
-    public int ProductNO { get; set; }
+    public Product Product { get; set; }
+    //public int ProductNO { get; set; }
     public int Quantity { get; set; }
-    public decimal PricePerItem { get; set; }
+    //public decimal PricePerItem { get; set; }
     
 }
