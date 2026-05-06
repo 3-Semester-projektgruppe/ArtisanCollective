@@ -1,14 +1,3 @@
-drop table if exists Customers;
-
-CREATE TABLE Customers (
-FKPersonID INT PRIMARY KEY,
-address VARCHAR(50),
-FKZipcodeCityID INT,
-FOREIGN KEY (FKPersonID) REFERENCES Person(personID) ON DELETE CASCADE,
-FOREIGN KEY (FKZipcodeCityID) REFERENCES ZipcodeCitys (zipcodeCityID)
-);
-
-
 DROP TABLE IF EXISTS Customers;
 
 CREATE TABLE Customers (
@@ -20,4 +9,5 @@ Zipcode VARCHAR(50),
 City VARCHAR(50) )
 
 INSERT INTO Customers (Email, PhoneNO, CustomerAddress, Zipcode, City) VALUES ('felle@fellemanden.dk', '12345678', 'Herover 47', '9220', 'Aalborg Ø'); 
-
+INSERT INTO Customers (Email, PhoneNO, CustomerAddress, Zipcode, City) VALUES ('daste@fellemanden.dk', '87654321', 'Derover 42', '9220', 'Aalborg Ø');
+INSERT INTO Customers (Email, PhoneNO, CustomerAddress, Zipcode, City) VALUES ('nanna@fellemanden.dk', '11223344', 'Herover 44', '9220', 'Aalborg Ø');
