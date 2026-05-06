@@ -147,7 +147,7 @@ public class OrderAccess : IOrderAccess
   
         };
         orderToReturn.OrderLines = (List<OrderLine>)GetOrderLinesByOrderID(orderToReturn.OrderId);
-        orderToReturn.Price = CalculateOrderPrice(orderToReturn.OrderLines);
+        //orderToReturn.Price = CalculateOrderPrice(orderToReturn.OrderLines);
         
         return orderToReturn;
     }
@@ -157,7 +157,7 @@ public class OrderAccess : IOrderAccess
         decimal priceToReturn = 0;
         foreach (OrderLine orderline in orderlines)
         {
-            priceToReturn += (decimal)orderline.Product.Price;
+            priceToReturn += (decimal)orderline.Price;
         }
         return priceToReturn;
     }

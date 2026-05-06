@@ -15,6 +15,7 @@ public class OrderLine
     public ProductItem Product { get; set; }
     //public int ProductNO { get; set; }
     public int Quantity { get; set; }
+    public decimal Price { get { return (decimal)Product.Price * Quantity; } }
     //public decimal PricePerItem { get; set; }
     
 }
