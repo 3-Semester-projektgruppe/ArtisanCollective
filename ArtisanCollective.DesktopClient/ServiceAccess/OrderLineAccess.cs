@@ -17,7 +17,7 @@ namespace ArtisanCollective.DesktopClient.ServiceAccess
         { }
 
 
-        public async Task<IEnumerable<OrderLine>?>? GetOrderLinessAsync(int id = -1)
+        public async Task<IEnumerable<OrderLine>?>? GetOrderLinesAsync(int id = -1)
         {
             IEnumerable<OrderLine>? orderLinesFromService = null;
 

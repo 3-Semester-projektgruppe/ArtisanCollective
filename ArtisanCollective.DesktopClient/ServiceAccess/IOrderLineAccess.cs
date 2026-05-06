@@ -7,6 +7,6 @@ namespace ArtisanCollective.DesktopClient.ServiceAccess
 {
     internal interface IOrderLineAccess
     {
-        Task<IEnumerable><OrderLine>?>GetOrderLinesAsync(int id = -1);
+        Task<IEnumerable<OrderLine>?> GetOrderLinesAsync(int id = -1);
     }
 }
