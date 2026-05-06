@@ -28,41 +28,55 @@
         /// </summary>
         private void InitializeComponent()
         {
-            button1 = new Button();
-            listBox1 = new ListBox();
+            getAllOrdersbutton = new Button();
+            getAllOrdersListBox = new ListBox();
+            processLabel = new Label();
             SuspendLayout();
             // 
-            // button1
+            // getAllOrdersbutton
             // 
-            button1.Location = new Point(180, 404);
-            button1.Name = "button1";
-            button1.Size = new Size(145, 34);
-            button1.TabIndex = 1;
-            button1.Text = "Hent alle ordre";
-            button1.UseVisualStyleBackColor = true;
+            getAllOrdersbutton.Location = new Point(27, 404);
+            getAllOrdersbutton.Name = "getAllOrdersbutton";
+            getAllOrdersbutton.Size = new Size(145, 34);
+            getAllOrdersbutton.TabIndex = 1;
+            getAllOrdersbutton.Text = "Hent alle ordre";
+            getAllOrdersbutton.UseVisualStyleBackColor = true;
+            getAllOrdersbutton.Click += getAllOrdersbutton_Click;
             // 
-            // listBox1
+            // getAllOrdersListBox
             // 
-            listBox1.FormattingEnabled = true;
-            listBox1.Location = new Point(27, 22);
-            listBox1.Name = "listBox1";
-            listBox1.Size = new Size(298, 354);
-            listBox1.TabIndex = 2;
+            getAllOrdersListBox.FormattingEnabled = true;
+            getAllOrdersListBox.Location = new Point(27, 22);
+            getAllOrdersListBox.Name = "getAllOrdersListBox";
+            getAllOrdersListBox.Size = new Size(387, 354);
+            getAllOrdersListBox.TabIndex = 2;
+            // 
+            // processLabel
+            // 
+            processLabel.AutoSize = true;
+            processLabel.Location = new Point(192, 408);
+            processLabel.Name = "processLabel";
+            processLabel.Size = new Size(116, 25);
+            processLabel.TabIndex = 3;
+            processLabel.Text = "Proces status";
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
-            Controls.Add(listBox1);
-            Controls.Add(button1);
+            Controls.Add(processLabel);
+            Controls.Add(getAllOrdersListBox);
+            Controls.Add(getAllOrdersbutton);
             Name = "Form1";
-            Text = "Form1";
+            Text = "Amin - Order";
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
-        private Button button1;
-        private ListBox listBox1;
+        private Button getAllOrdersbutton;
+        private ListBox getAllOrdersListBox;
+        private Label processLabel;
     }
 }

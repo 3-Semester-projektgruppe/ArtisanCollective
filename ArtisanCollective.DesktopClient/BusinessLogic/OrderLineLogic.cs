@@ -9,6 +9,11 @@ namespace ArtisanCollective.DesktopClient.BusinessLogic
     public class OrderLineLogic
     {
         private readonly IOrderLineAccess _orderLineAccess;
+
+        public OrderLineLogic()
+        {
+        }
+
         public OrderLineLogic(IConfiguration inConfiguration)
         {
             _orderLineAccess = new OrderLineAccess(inConfiguration);
