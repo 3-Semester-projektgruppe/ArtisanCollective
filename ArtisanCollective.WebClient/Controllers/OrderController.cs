@@ -32,9 +32,10 @@ namespace ArtisanCollective.WebClient.Controllers
         }
 
         // POST: OrderController/Create
+        /*
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<ActionResult> Create(int productId, int customerId)
+        public async Task<ActionResult> Create(Cart cart)
         {
             customerId = 1;
             bool wasOk = await _orderLogic.SaveOrderAsync(productId, customerId);
@@ -47,7 +48,7 @@ namespace ArtisanCollective.WebClient.Controllers
                 return RedirectToAction(nameof(SoldOut));
             }
         }
-
+        */
         // GET: OrderController/Edit/5
         public ActionResult Edit(int id)
         {

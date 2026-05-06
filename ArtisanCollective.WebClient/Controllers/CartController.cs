@@ -9,11 +9,13 @@ namespace ArtisanCollective.WebClient.Controllers
     {
         private readonly CartLogic _cartLogic;
         private readonly ProductLogic _productLogic;
+        private readonly OrderLogic _orderLogic;
 
         public CartController(IHttpContextAccessor httpContextAccessor, IProductAccess productAccess, IConfiguration inConfiguration)
         {
             _cartLogic = new CartLogic(httpContextAccessor, productAccess);
             _productLogic = new ProductLogic(inConfiguration);
+            _orderLogic = new OrderLogic(inConfiguration);
         }
 
         public ActionResult Index()
@@ -81,7 +83,6 @@ namespace ArtisanCollective.WebClient.Controllers
                 return View();
             }
         }
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<ActionResult> Checkout()
@@ -90,7 +91,7 @@ namespace ArtisanCollective.WebClient.Controllers
             {
                 Order cart = _cartLogic.GetCart();
 
-                foreach (var line in cart.Lines)
+                foreach (var line in cart.OrderLines)
                 {
                     bool inStock = await _productLogic.CheckStockAsync(line.Product.ProductID ?? 0, line.Quantity);
                     if (!inStock)
@@ -99,7 +100,13 @@ namespace ArtisanCollective.WebClient.Controllers
                     }
                 }
 
-                foreach (var line in cart.Lines)
+                bool orderSaved = await _orderLogic.SaveOrderAsync(cart);
+                if (!orderSaved)
+                {
+                    return RedirectToAction("SoldOut", "Order");
+                }
+
+                foreach (var line in cart.OrderLines)
                 {
                     await _productLogic.ReduceStockAsync(line.Product.ProductID ?? 0, line.Quantity);
                 }
@@ -109,7 +116,7 @@ namespace ArtisanCollective.WebClient.Controllers
             }
             catch
             {
-                return View();
+                return RedirectToAction(nameof(Index));
             }
         }
     }

@@ -2,8 +2,8 @@
 
 @{
     ViewData["Title"] = "Indkøbskurv";
-    var totalPrice = Model?.Lines?.Sum(l => l.PricePerItem * l.Quantity) ?? 0;
-    var hasItems = Model?.Lines != null && Model.Lines.Any();
+    var totalPrice = Model?.OrderLines?.Sum(l => l.PricePerItem * l.Quantity) ?? 0;
+    var hasItems = Model?.OrderLines != null && Model.OrderLines.Any();
 }
 
 <h1 class="mb-4">Indkøbskurv</h1>
@@ -23,7 +23,7 @@
 else
 {
     <div class="d-flex flex-column gap-3 mb-4">
-        @foreach (var line in Model.Lines)
+        @foreach (var line in Model.OrderLines)
         {
             <div class="d-flex align-items-center gap-3 border p-2">
                 <div class="flex-grow-1 d-flex align-items-center gap-4">

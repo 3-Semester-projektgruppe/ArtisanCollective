@@ -12,18 +12,10 @@ namespace ArtisanCollective.WebClient.BusinessLogic
         }
 
 
-        public async Task<bool> SaveOrderAsync(int productId, int customerId = 1)
+        public async Task<bool> SaveOrderAsync(Order cart, int customerId = 1)
         {
-            bool wasOk = false;
-            Order? orderToSave = new Order();
-            orderToSave.ProductNO = productId;
-            orderToSave.CustomerNO = customerId;
-            if (orderToSave != null)
-            {
-                wasOk = await _orderAccess.CreateOrderAsync(orderToSave);
-            }
-
-            return wasOk;
+            cart.CustomerNO = customerId;
+            return await _orderAccess.CreateOrderAsync(cart);
         }
     }
 }

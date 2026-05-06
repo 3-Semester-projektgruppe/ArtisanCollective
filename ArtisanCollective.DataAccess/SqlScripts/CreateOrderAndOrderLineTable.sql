@@ -1,23 +1,14 @@
-CREATE TABLE [Order] (
-orderID     INT PRIMARY KEY IDENTITY(1,1),
-orderNO     VARCHAR(50) NOT NULL,
-date        DATETIME NOT NULL
-);
-
-CREATE TABLE OrderLine
-(
-    orderLineID INT PRIMARY KEY IDENTITY(1,1),
-    quantity    INT NOT NULL,
-    orderID     INT NOT NULL,
-    FKjewelryId INT NOT NULL,
-    FOREIGN KEY (orderID) REFERENCES [Order](orderID),
-    FOREIGN KEY (FKjewelryId) REFERENCES Jewelry (jewelryId)
+CREATE TABLE Orders (
+ orderID INT PRIMARY KEY IDENTITY(1,1),
+ customerNO INT NOT NULL,
+ dateOfOrder DATETIME NOT NULL
 );
 
 CREATE TABLE Orderlines (
-orderID INT NOT NULL,
-quantity INT NOT NULL,
-productID INT NOT NULL,
-FOREIGN KEY(orderID) REFERENCES [Orders](orderid),
-FOREIGN KEY(productID) REFERENCES [Products](productID)
+ orderLineID INT PRIMARY KEY IDENTITY(1,1),
+ orderID INT NOT NULL,
+ productID INT NOT NULL,
+ quantity INT NOT NULL,
+ FOREIGN KEY (orderID) REFERENCES Orders(orderID),
+ FOREIGN KEY (productID) REFERENCES Products(productID)
 );

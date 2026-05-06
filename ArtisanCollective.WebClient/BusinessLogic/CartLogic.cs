@@ -24,7 +24,7 @@ public class CartLogic
     public async Task AddToCart(Product product)
     {
         Order cart = GetCart();
-        OrderLine? existingLine = cart.Lines.FirstOrDefault(l => l.Product.ProductID == product.ProductID);
+        OrderLine? existingLine = cart.OrderLines.FirstOrDefault(l => l.Product.ProductID == product.ProductID);
 
         if (existingLine != null)
         {
@@ -35,22 +35,23 @@ public class CartLogic
             IEnumerable<Product>? productFromApi = await _productAccess.GetProductsAsync(product.ProductID ?? 0);
             Product? productWithPrice = productFromApi?.FirstOrDefault();
             decimal price = productWithPrice?.Price ?? 0;
-            cart.Lines.Add(new OrderLine(1, price, product));
+            cart.OrderLines.Add(new OrderLine(1, price, product));
         }
 
         SaveCart(cart);
     }
+
     public void RemoveFromCart(int productId)
     {
         Order cart = GetCart();
-        cart.Lines.RemoveAll(l => l.Product.ProductID == productId);
+        cart.OrderLines.RemoveAll(l => l.Product.ProductID == productId);
         SaveCart(cart);
     }
 
     public async Task UpdateQuantity(int productId, int quantity)
     {
         Order cart = GetCart();
-        OrderLine? line = cart.Lines.FirstOrDefault(l => l.Product.ProductID == productId);
+        OrderLine? line = cart.OrderLines.FirstOrDefault(l => l.Product.ProductID == productId);
 
         if (line != null)
         {
@@ -69,7 +70,6 @@ public class CartLogic
 
         SaveCart(cart);
     }
-
     public void ClearCart()
     {
         _httpContextAccessor.HttpContext?.Response.Cookies.Delete(CartCookieKey);
