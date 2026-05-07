@@ -15,6 +15,7 @@ namespace ArtisanCollective.WebClient.BusinessLogic
         public async Task<bool> SaveOrderAsync(Order cart, int customerId = 1)
         {
             cart.CustomerNO = customerId;
+            cart.Customer = new Customer { CustomerID = customerId }; 
             return await _orderAccess.CreateOrderAsync(cart);
         }
     }
