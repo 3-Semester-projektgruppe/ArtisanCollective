@@ -23,7 +23,7 @@ namespace ArtisanCollective.DesktopClient.BusinessLogic
             IEnumerable<Customer>? foundCustomers = null;
             if (_customerAccess != null)
             {
-                foundCustomers = await _customerAccess.GetAllCustomersAsync();
+                foundCustomers = await _customerAccess.GetCustomersAsync();
             }
             return foundCustomers;
         }
