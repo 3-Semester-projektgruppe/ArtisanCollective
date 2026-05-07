@@ -1,4 +1,5 @@
 ﻿using ArtisanCollective.DesktopClient.Model;
+using ArtisanCollective.DesktopClient.ServiceAccess;
 using Microsoft.Extensions.Configuration;
 using System;
 
