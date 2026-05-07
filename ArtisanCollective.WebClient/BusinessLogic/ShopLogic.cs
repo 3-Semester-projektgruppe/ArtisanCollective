@@ -1,26 +1,25 @@
-
 using ArtisanCollective.WebClient.Models;
 using ArtisanCollective.WebClient.ServiceAccess;
 
 namespace ArtisanCollective.WebClient.BusinessLogic
 {
-    public class ShopLogic
+    public class ShopLogic : IShopLogic
     {
-        private readonly IJewelryAccess _jewelryAccess;
+        private readonly IProductAccess _productAccess;
 
-        public ShopLogic(IJewelryAccess jewelryAccess)
+        public ShopLogic(IProductAccess productAccess)
         {
-            _jewelryAccess = jewelryAccess;
+            _productAccess = productAccess;
         }
 
-        public async Task<IEnumerable<Jewelry>?> GetAllJewelriesAsync()
+        public async Task<IEnumerable<Product>?> GetAllProductsAsync()
         {
-            return await _jewelryAccess.GetJewelryAsync() ?? Enumerable.Empty<Jewelry>();
+            return await _productAccess.GetProductsAsync() ?? Enumerable.Empty<Product>();
         }
 
-        public async Task<Jewelry?> GetJewelryByIdAsync(int id)
+        public async Task<Product?> GetProductByIdAsync(int id)
         {
-            IEnumerable<Jewelry>? result = await _jewelryAccess.GetJewelryAsync(id);
+            IEnumerable<Product>? result = await _productAccess.GetProductsAsync(id);
             return result?.FirstOrDefault();
         }
     }
