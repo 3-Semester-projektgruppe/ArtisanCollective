@@ -1,4 +1,6 @@
-﻿--Drops all tables
+﻿--Sidst opdateret: 07-05-2026
+
+--Drops all tables
 DROP TABLE IF EXISTS Orderlines;
 DROP TABLE IF EXISTS Orders;
 DROP TABLE IF EXISTS Customers;
