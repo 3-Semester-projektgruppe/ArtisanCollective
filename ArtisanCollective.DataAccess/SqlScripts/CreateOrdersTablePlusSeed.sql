@@ -9,5 +9,3 @@ DateOfOrder DATETIME
 
 INSERT INTO Orders(CustomerNO) VALUES (1);
 
-Price MONEY NOT NULL
-ProductID INT NOT NULL,
