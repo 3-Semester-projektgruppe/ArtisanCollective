@@ -5,20 +5,20 @@ namespace ArtisanCollective.DesktopClient
 {
     public partial class Form1 : Form
     {
-        private readonly OrderLineLogic _orderLineLogic;
+        private readonly OrderLineLogic _orderLogic;
         public Form1()
         {
             InitializeComponent();
-            _orderLineLogic = new OrderLineLogic();
+            _orderLogic = new OrderLogic();
         }
 
         private async void getAllOrdersbutton_Click(object sender, EventArgs e)
         {
             string processText;
-            IEnumerable<OrderLine>? fetchOrderLines = await _orderLineLogic.GetAllOrderLinesAsync();
-            if (fetchOrderLines != null)
+            IEnumerable<Order>? fetchOrders = await _orderLogic.GetAllOrdersAsync();
+            if (fetchOrders != null)
             {
-                if (fetchOrderLines.Any())
+                if (fetchOrders.Any())
                 {
                     processText = "Ok";
                 }
@@ -32,7 +32,7 @@ namespace ArtisanCollective.DesktopClient
                 processText = "Der skete en fejl";
             }
             processLabel.Text = processText;
-            getAllOrdersListBox.DataSource = fetchOrderLines;
+            getAllOrdersListBox.DataSource = fetchOrders;
         }
     }
 }
