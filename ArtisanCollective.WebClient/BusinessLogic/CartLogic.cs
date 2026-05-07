@@ -4,7 +4,7 @@ using System.Text.Json;
 
 namespace ArtisanCollective.WebClient.BusinessLogic;
 
-public class CartLogic
+public class CartLogic :  ICartLogic
 {
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IProductAccess _productAccess;

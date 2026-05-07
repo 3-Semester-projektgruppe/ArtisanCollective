@@ -7,17 +7,17 @@ namespace ArtisanCollective.WebClient.Controllers
 {
     public class ShopController : Controller
     {
-        private readonly ShopLogic _shopLogic;
+        private readonly IShopLogic _shopLogic;
 
-        public ShopController(IJewelryAccess jewelryAccess)
+        public ShopController(IProductAccess productAccess)
         {
-            _shopLogic = new ShopLogic(jewelryAccess);
+            _shopLogic = new ShopLogic(productAccess);
         }
 
         public async Task<ActionResult> Shop()
         {
-            IEnumerable<Jewelry>? jewelries = await _shopLogic.GetAllJewelriesAsync();
-            return View(jewelries);
+            IEnumerable<Product>? products = await _shopLogic.GetAllProductsAsync();
+            return View(products);
         }
     }
 }
