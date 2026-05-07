@@ -87,11 +87,8 @@ namespace ArtisanCollective.WebClient.Controllers
         [ValidateAntiForgeryToken]
         public async Task<ActionResult> Checkout()
         {
-            string? cookieValue = HttpContext.Request.Cookies["cart"];
-            System.Diagnostics.Debug.WriteLine($"Cookie: {cookieValue}");
             try
             {
-                
                 Order cart = _cartLogic.GetCart();
 
                 foreach (var line in cart.OrderLines)
@@ -101,11 +98,6 @@ namespace ArtisanCollective.WebClient.Controllers
                     {
                         return RedirectToAction("SoldOut", "Order");
                     }
-
-                }
-                foreach (var line in cart.OrderLines)
-                {
-                    System.Diagnostics.Debug.WriteLine($"ProductID: {line.Product?.ProductID}, Quantity: {line.Quantity}");
                 }
 
                 bool orderSaved = await _orderLogic.SaveOrderAsync(cart);

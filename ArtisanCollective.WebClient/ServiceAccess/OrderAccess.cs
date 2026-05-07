@@ -12,7 +12,7 @@ namespace ArtisanCollective.WebClient.ServiceAccess
 
         public OrderAccess(IConfiguration inConfiguration):
         
-            base(inConfiguration["ServiceUrlToUse"])
+            base(inConfiguration["serviceUrlToUse"])
         { }
 
         public async Task<bool> CreateOrderAsync(Order orderToSave)

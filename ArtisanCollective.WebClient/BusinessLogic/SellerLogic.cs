@@ -3,7 +3,7 @@ using ArtisanCollective.WebClient.ServiceAccess;
 
 namespace ArtisanCollective.WebClient.BusinessLogic
 {
-    public class SellerLogic : ISellerLogic
+    public class SellerLogic
     {
         readonly ISellerAccess _sellerAccess;
         public SellerLogic(IConfiguration inConfiguration)

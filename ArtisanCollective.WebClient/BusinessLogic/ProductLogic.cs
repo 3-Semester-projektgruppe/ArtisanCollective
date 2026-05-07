@@ -3,7 +3,7 @@ using ArtisanCollective.WebClient.ServiceAccess;
 
 namespace ArtisanCollective.WebClient.BusinessLogic;
 
-public class ProductLogic : IProductLogic
+public class ProductLogic
 {
     private readonly IProductAccess _productAccess;
     public ProductLogic(IConfiguration inConfiguration)

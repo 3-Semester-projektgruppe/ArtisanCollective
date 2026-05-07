@@ -43,7 +43,6 @@ app.UseSwagger();
 app.UseSwaggerUI(options =>
 {
     options.SwaggerEndpoint("v1/swagger.json", "SellerAPI V1");
-    
 });
 
 app.Run();
