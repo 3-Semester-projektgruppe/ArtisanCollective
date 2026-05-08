@@ -68,6 +68,8 @@ public class ProductAccess : IProductAccess
     public int CreateProduct(Product productToInsert)
     {
         using SqlConnection connection = new SqlConnection(connectionString);
+        if (productToInsert.Quantity <= 0 || productToInsert.Price <= 0) 
+            throw new Exception("Ugyldigt produkt");
         connection.Open();
         SqlCommand cmdInsertProduct = new SqlCommand(_insertSql, connection);
         cmdInsertProduct.Parameters.AddWithValue("productName", productToInsert.ProductName);
@@ -90,6 +92,7 @@ public class ProductAccess : IProductAccess
         using SqlConnection connection = new SqlConnection(connectionString);
         connection.Open();
         SqlCommand cmdUpdateProduct = new SqlCommand(_updateSql, connection);
+        cmdUpdateProduct.Parameters.AddWithValue("@productID", productToUpdate.ProductID);
         cmdUpdateProduct.Parameters.AddWithValue("productName", productToUpdate.ProductName);
         cmdUpdateProduct.Parameters.AddWithValue("price", productToUpdate.Price);
         cmdUpdateProduct.Parameters.AddWithValue("quantity", productToUpdate.Quantity);
@@ -127,7 +130,7 @@ public class ProductAccess : IProductAccess
         using SqlConnection connection = new SqlConnection(connectionString);
         connection.Open();
 
-        string sql = "UPDATE Products SET quantity = quantity - @quantity WHERE productID = @productID AND quantity >= @quantity";  
+        string sql = "UPDATE Products SET quantity = quantity - @quantity WHERE productID = @productID AND quantity >= @quantity AND @quantity > 0";
         SqlCommand cmdReduce = new SqlCommand(sql, connection);
         cmdReduce.Parameters.AddWithValue("@productID", productId);
         cmdReduce.Parameters.AddWithValue("@quantity", quantity);

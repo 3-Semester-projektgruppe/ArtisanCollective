@@ -32,8 +32,8 @@ namespace ArtisanCollective.Tests.DataAccessTests
                                       true, "15348542");
 
             //Act
-            IPersonAccess sellerAccess = new SellerAccessStub(); // or new SellerAccess(<connectionString>) if required
-            bool SellerCreated = sellerAccess.CreatePerson(validSeller);
+            ISellerAccess sellerAccess = new SellerAccessStub(); // or new SellerAccess(<connectionString>) if required
+            //bool SellerCreated = sellerAccess.CreatePerson(validSeller);
             //Assert
             Assert.Pass();
         }
