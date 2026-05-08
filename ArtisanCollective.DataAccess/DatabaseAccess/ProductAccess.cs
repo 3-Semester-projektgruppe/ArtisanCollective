@@ -90,6 +90,8 @@ public class ProductAccess : IProductAccess
     public bool UpdateProduct(Product productToUpdate)
     {
         using SqlConnection connection = new SqlConnection(connectionString);
+        if (productToUpdate.Price <= 0 || productToUpdate.Quantity <= 0) 
+            throw new Exception("Ugyldigt produkt");
         connection.Open();
         SqlCommand cmdUpdateProduct = new SqlCommand(_updateSql, connection);
         cmdUpdateProduct.Parameters.AddWithValue("@productID", productToUpdate.ProductID);

@@ -142,4 +142,19 @@ public class ProductAccessTest
         Assert.That(_productAccessStub.GetProductById(1).Price, Is.EqualTo(399.99m));
         Assert.That(_productAccessStub.GetProductById(1).Quantity, Is.EqualTo(15));
     }
+    [Test]
+    public void UpdateProduct_CannotUpdateInvalidProduct()
+    {
+        // Arrange
+        Product updatedProduct = new Product(1, "Opdateret Sølvring", 0m, 0);
+
+        // Act
+        bool result = _productAccessStub.UpdateProduct(updatedProduct);
+        
+        // Assert
+        Assert.That(result, Is.False);
+        Assert.That(_productAccessStub.GetProductById(1).ProductName, Is.EqualTo("Sølvring"));
+        Assert.That(_productAccessStub.GetProductById(1).Price, Is.EqualTo(299.99m));
+        Assert.That(_productAccessStub.GetProductById(1).Quantity, Is.EqualTo(10));
+    }
 }

@@ -34,6 +34,8 @@ public class ProductAccessStub : IProductAccess
     public bool UpdateProduct(Product productToUpdate)
     { 
         Product? existingProduct = _products.FirstOrDefault(p => p.ProductID == productToUpdate.ProductID);
+        if (productToUpdate.Price <= 0 || productToUpdate.Quantity <= 0)
+            return false;
         if (existingProduct != null)
         {
             existingProduct.ProductName = productToUpdate.ProductName;
