@@ -6,7 +6,7 @@ using ArtisanCollective.DataAccess.Model;
 
 namespace ArtisanCollective.Tests.DataAccessStubs
 {
-    internal class SellerAccessStub : IPersonAccess
+    internal class SellerAccessStub : ISellerAccess
     {
         public bool InsertSellerToDatabase(Seller sellerToAdd)
         {
