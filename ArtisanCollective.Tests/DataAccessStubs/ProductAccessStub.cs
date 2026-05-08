@@ -24,6 +24,8 @@ public class ProductAccessStub : IProductAccess
 
     public int CreateProduct(Product productToAdd)
     {
+        if (productToAdd.ProductID <= 0 || productToAdd.Quantity <= 0)
+            return 0;
         productToAdd.ProductID = _products.Count + 1;
         _products.Add(productToAdd);
         return productToAdd.ProductID ?? 0;
@@ -53,4 +55,28 @@ public class ProductAccessStub : IProductAccess
 
         return false;
     }
+
+    public bool ReduceStock(int productId, int quantity)
+    {
+        if (quantity <= 0) return false;
+    
+        Product? product = _products.FirstOrDefault(p => p.ProductID == productId && p.Quantity >= quantity);
+        if (product != null)
+        {
+            product.Quantity -= quantity;
+            return true;
+        }
+        return false;
+    }
+
+    public bool CheckStock(int productId, int quantity)
+    {
+        Product? productToCheck = _products.FirstOrDefault(p => p.ProductID == productId && p.Quantity >= quantity);
+        if (productToCheck != null)
+        {
+            return true;
+        }
+        return false;
+    }
+   
 }
