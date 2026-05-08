@@ -1,15 +1,16 @@
 using ArtisanCollective.DesktopClient.BusinessLogic;
 using ArtisanCollective.DesktopClient.Model;
+using Microsoft.Extensions.Configuration;
 
 namespace ArtisanCollective.DesktopClient
 {
     public partial class Form1 : Form
     {
-        private readonly OrderLineLogic _orderLogic;
-        public Form1()
+        private readonly OrderLogic _orderLogic;
+        public Form1(IConfiguration inConfiguration)
         {
+            _orderLogic = new OrderLogic(inConfiguration);
             InitializeComponent();
-            _orderLogic = new OrderLogic();
         }
 
         private async void getAllOrdersbutton_Click(object sender, EventArgs e)
