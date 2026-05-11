@@ -20,7 +20,7 @@ namespace ArtisanCollective.DesktopClient
 
             //ApplicationConfiguration.Initialize();
             //Application.Run(new Form1());
-            var services = new ServiceCollection();
+            //var services = new ServiceCollection();
 
 
 
@@ -32,9 +32,8 @@ namespace ArtisanCollective.DesktopClient
         Host.CreateDefaultBuilder()
             .ConfigureServices((context, services) =>
             {   
-                services.AddHelloServices(context.Configuration);
+                //services.AddHelloService(context.Configuration);
                 services.AddTransient<Form1>();
             });
     }
-}
 }
