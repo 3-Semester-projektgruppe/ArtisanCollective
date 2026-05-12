@@ -10,7 +10,7 @@ namespace ArtisanCollective.DesktopClient.ServiceAccess
 {
     public class OrderAccess : ServiceConnection, IOrderAccess
     {
-        public OrderAccess(): base("http://localhost:5273/") { }
+        public OrderAccess(): base("http://localhost:5273/order") { }
 
 
         //public OrderAccess(IConfiguration inConfiguration): base ("")
@@ -25,7 +25,7 @@ namespace ArtisanCollective.DesktopClient.ServiceAccess
             IEnumerable<Order>? ordersFromService = null;
 
             //UseUrl = "http://localhost:5273/" + "order";
-            UseUrl = BaseUrl + "order";
+            UseUrl = BaseUrl; // + "order";
             bool oneOrderById = (id > 0);
             if (oneOrderById) 
             {

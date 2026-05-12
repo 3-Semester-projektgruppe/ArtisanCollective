@@ -14,6 +14,11 @@ namespace ArtisanCollective.DesktopClient.Model
         public decimal? Price { get { decimal totalPrice = 0; foreach (OrderLine ol in OrderLines) { totalPrice += ol.Price; } return totalPrice; } } // TODO Skal nok ændres senere
         public List<OrderLine?>? OrderLines { get; set; }
         public DateTime DateOfOrder { get; set; }
+
+        public override string? ToString()
+        {
+            return "" + OrderId;
+        }
     }
 }
 
