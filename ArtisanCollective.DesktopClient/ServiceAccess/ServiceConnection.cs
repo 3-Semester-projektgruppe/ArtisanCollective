@@ -8,11 +8,12 @@ namespace ArtisanCollective.DesktopClient.ServiceAccess
         public ServiceConnection(string? inBaseUrl)
         {
             _httpEnabler = new HttpClient();
-            BaseUrl = inBaseUrl;
+             BaseUrl = inBaseUrl;
+            //BaseUrl = "http://localhost:5273/";
             UseUrl = inBaseUrl;
         }
 
-        public string? BaseUrl { get; init; }
+        public string? BaseUrl { get; set; }
         public string? UseUrl { get; set; } // Rettet fra init
 
         //Performs HTTP Get request

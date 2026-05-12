@@ -17,7 +17,7 @@ namespace ArtisanCollective.DesktopClient.ServiceAccess
 
             public CustomerAccess(IConfiguration inConfiguration) :
 
-                base(inConfiguration["serviceUrlToUse"])
+                base(inConfiguration["serviceUrlToUse"])// enten appconfig eller public CustomerAccess() = base( "hhps://localhost - vi tager baseurl'en fra vores kørrende service" )
             { }
 
 

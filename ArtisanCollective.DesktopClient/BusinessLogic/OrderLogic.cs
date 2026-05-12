@@ -13,7 +13,7 @@ namespace ArtisanCollective.DesktopClient.BusinessLogic
         private readonly IOrderAccess _orderAccess;
         public OrderLogic(IConfiguration inConfiguration)
         {
-            _orderAccess = new OrderAccess(inConfiguration);
+            _orderAccess = new OrderAccess();
         }
 
         public async Task<IEnumerable<Order>?> GetAllOrdersAsync()

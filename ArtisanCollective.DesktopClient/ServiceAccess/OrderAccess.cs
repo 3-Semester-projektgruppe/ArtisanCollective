@@ -10,19 +10,22 @@ namespace ArtisanCollective.DesktopClient.ServiceAccess
 {
     public class OrderAccess : ServiceConnection, IOrderAccess
     {
-        
+        public OrderAccess(): base("http://localhost:5273/") { }
 
-        public OrderAccess(IConfiguration inConfiguration):
-        
-            base(inConfiguration["serviceUrlToUse"])
-        { }
+
+        //public OrderAccess(IConfiguration inConfiguration): base ("")
+
+
+        //{ BaseUrl = "http://localhost:5273/"; }
 
         
      public async Task<IEnumerable<Order>?>? GetOrdersAsync(int id =-1)
         {
+            
             IEnumerable<Order>? ordersFromService = null;
 
-            UseUrl = BaseUrl;
+            //UseUrl = "http://localhost:5273/" + "order";
+            UseUrl = BaseUrl + "order";
             bool oneOrderById = (id > 0);
             if (oneOrderById) 
             {
