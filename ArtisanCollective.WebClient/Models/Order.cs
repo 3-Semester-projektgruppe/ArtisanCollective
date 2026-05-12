@@ -3,12 +3,12 @@ namespace ArtisanCollective.WebClient.Models
 {
     public class Order
     {
-        public Order() { }
-        
         public int? OrderId { get; set; }
         public int? CustomerNO { get; set; }
+        public Customer? Customer { get; set; }
         public List<OrderLine> OrderLines { get; set; } = new List<OrderLine>();
     }
+
 }
 /*
 namespace ArtisanCollective.WebClient.Models;
