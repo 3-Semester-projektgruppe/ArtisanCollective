@@ -8,11 +8,12 @@ DROP TABLE IF EXISTS Products;
 
 
 --Creates Products table plus 3 seeds
-CREATE TABLE Products (
-productID INT PRIMARY KEY IDENTITY(1,1),
+CREATE TABLE Products ( productID INT PRIMARY KEY IDENTITY(1,1),
 productName VARCHAR(50) NOT NULL,
 price money NOT NULL,
-quantity INT NOT NULL
+quantity INT NOT NULL,
+CONSTRAINT CHK_Products_price CHECK (price >= 0),
+CONSTRAINT CHK_Products_quantity CHECK (quantity >= 0)
 );
 
 INSERT INTO Products (productName, price, quantity) 

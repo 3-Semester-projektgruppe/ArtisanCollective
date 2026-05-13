@@ -89,6 +89,7 @@ namespace ArtisanCollective.WebClient.Controllers
         {
             string? cookieValue = HttpContext.Request.Cookies["cart"];
             System.Diagnostics.Debug.WriteLine($"Cookie: {cookieValue}");
+            await Task.Delay(5000);
             try
             {
                 
