@@ -35,5 +35,10 @@ namespace ArtisanCollective.DesktopClient
             processLabel.Text = processText;
             getAllOrdersListBox.DataSource = fetchOrders;
         }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
