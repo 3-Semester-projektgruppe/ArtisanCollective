@@ -17,7 +17,7 @@ namespace ArtisanCollective.DesktopClient.Model
 
         public override string? ToString()
         {
-            return "" + OrderId;
+            return $"Order id: {OrderId}, Kunde id: {Customer.CustomerID}, ordre dato: {DateOfOrder}";
         }
     }
 }
