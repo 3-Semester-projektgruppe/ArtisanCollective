@@ -52,7 +52,7 @@ public class CartLogic :  ICartLogic
     {
         Order cart = GetCart();
         OrderLine? line = cart.OrderLines.FirstOrDefault(l => l.Product.ProductID == productId);
-
+    
         if (line != null)
         {
             bool inStock = await _productAccess.CheckStockAsync(productId, quantity);
