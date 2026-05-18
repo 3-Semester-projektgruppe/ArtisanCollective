@@ -109,7 +109,8 @@ namespace ArtisanCollective.WebClient.Controllers
                     System.Diagnostics.Debug.WriteLine($"ProductID: {line.Product?.ProductID}, Quantity: {line.Quantity}");
                 }
 
-                bool orderSaved = await _orderLogic.SaveOrderAsync(cart);
+                int customerId = int.TryParse(Request.Cookies["UserId"], out int id) ? id : 1;
+                bool orderSaved = await _orderLogic.SaveOrderAsync(cart, customerId);
                 if (!orderSaved)
                 {
                     return RedirectToAction("SoldOut", "Order");
