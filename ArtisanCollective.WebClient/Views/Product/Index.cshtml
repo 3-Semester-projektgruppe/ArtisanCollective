@@ -1,0 +1,29 @@
+﻿@model IEnumerable<ArtisanCollective.WebClient.Models.Product>
+
+@{
+    ViewData["Title"] = "Liste over produkter";
+}
+<h1>@ViewData["Title"]</h1>
+
+@if (Model == null || !Model.Any())
+{
+    <p>Ingen produkter fundet.</p>
+}
+else
+{
+    <ul>
+        @foreach (var product in Model)
+        {
+            <li>
+                @product.ProductName — @product.Price?.ToString("C", new System.Globalization.CultureInfo("da-DK"))
+                <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                    <input type="hidden" name="ProductID" value="@product.ProductID" />
+                    <input type="hidden" name="ProductName" value="@product.ProductName" />
+                    <input type="hidden" name="Price" value="@product.Price?.ToString(System.Globalization.CultureInfo.InvariantCulture)" />
+                    <input type="hidden" name="Quantity" value="@product.Quantity" />
+                    <button type="submit">Læg i kurv</button>
+                </form>
+            </li>
+        }
+    </ul>
+}

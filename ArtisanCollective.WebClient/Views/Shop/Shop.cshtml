@@ -1,0 +1,47 @@
+@model IEnumerable<ArtisanCollective.WebClient.Models.Product>
+
+@{
+    ViewData["Title"] = "Shop";
+}
+
+<h2 class="mb-4" style="color: #2a6496;">Annonceoversigt</h2>
+
+<!-- Filtrer -->
+<div class="d-flex align-items-center gap-2 mb-4 p-2 border">
+    <span>Filtrer:</span>
+    <input type="text" class="form-control" style="max-width:200px;" placeholder="Søgefelt" />
+    <select class="form-select form-select-sm" style="width:auto;"><option>Kategori</option></select>
+    <select class="form-select form-select-sm" style="width:auto;"><option>Materiale</option></select>
+    <select class="form-select form-select-sm" style="width:auto;"><option>Farve</option></select>
+    <select class="form-select form-select-sm" style="width:auto;"><option>Størrelse</option></select>
+    <select class="form-select form-select-sm" style="width:auto;"><option>Smykkekunstner</option></select>
+    <select class="form-select form-select-sm" style="width:auto;"><option>Pris</option></select>
+</div>
+
+@if (Model == null || !Model.Any())
+{
+    <p>Ingen produkter fundet.</p>
+}
+else
+{
+    <div class="d-flex flex-row gap-3 overflow-auto mb-4 pb-2">
+        @foreach (var product in Model)
+        {
+            <div class="card shadow-sm" style="min-width:160px; max-width:160px;">
+                <div class="card-body p-2">
+                    <p class="card-text fw-bold small mb-1">@product.ProductName</p>
+                    <p class="card-text text-muted small mb-2">
+                        @product.Price?.ToString("C", new System.Globalization.CultureInfo("da-DK"))
+                    </p>
+                        <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                            <input type="hidden" name="ProductID" value="@product.ProductID" />
+                            <input type="hidden" name="ProductName" value="@product.ProductName" />
+                            <input type="hidden" name="Price" value="@product.Price?.ToString(System.Globalization.CultureInfo.InvariantCulture)" />
+                            <input type="hidden" name="Quantity" value="@product.Quantity" />
+                            <button type="submit" class="btn btn-dark btn-sm w-100">Læg i kurv</button>
+                        </form>
+                </div>
+            </div>
+        }
+    </div>
+}

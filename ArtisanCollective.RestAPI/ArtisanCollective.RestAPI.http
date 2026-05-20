@@ -1,0 +1,6 @@
+@ArtisanCollective.RestAPI_HostAddress = http://localhost:5273
+
+GET {{ArtisanCollective.RestAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

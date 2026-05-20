@@ -1,1 +1,9 @@
-<Solution />
+<Solution>
+  <Project Path="ArtisanCollective.DataAccess/ArtisanCollective.DataAccess.csproj" Id="20b76f26-2318-4304-a7e2-1949a5e9ef60" />
+  <Project Path="ArtisanCollective.DesktopClient/ArtisanCollective.DesktopClient.csproj" Id="d2b58048-96ac-48a3-8e05-855453970bb9">
+    <Build Solution="Debug|*" Project="false" />
+  </Project>
+  <Project Path="ArtisanCollective.RestAPI/ArtisanCollective.RestAPI.csproj" Id="9c0fe549-f3cc-4b14-90c6-98a41c538a18" />
+  <Project Path="ArtisanCollective.Tests/ArtisanCollective.Tests.csproj" Id="adf78f3e-06e9-46b0-874f-72f3ce13ce46" />
+  <Project Path="ArtisanCollective.WebClient/ArtisanCollective.WebClient.csproj" Id="f33eea12-cf83-4aa8-9244-c810d777be8f" />
+</Solution>

@@ -1,0 +1,14 @@
+CREATE TABLE Orders (
+ orderID INT PRIMARY KEY IDENTITY(1,1),
+ customerNO INT NOT NULL,
+ dateOfOrder DATETIME NOT NULL
+);
+
+CREATE TABLE Orderlines (
+ orderLineID INT PRIMARY KEY IDENTITY(1,1),
+ orderID INT NOT NULL,
+ productID INT NOT NULL,
+ quantity INT NOT NULL,
+ FOREIGN KEY (orderID) REFERENCES Orders(orderID),
+ FOREIGN KEY (productID) REFERENCES Products(productID)
+);

@@ -361,3 +361,9 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+.idea/.idea.ArtisanCollective/.idea/indexLayout.xml
+.idea/.idea.ArtisanCollective/.idea/projectSettingsUpdater.xml
+.idea/.idea.ArtisanCollective/.idea/vcs.xml
+.idea/.idea.ArtisanCollective/.idea/workspace.xml
+ArtisanCollective.RestAPI/appsettings.json
+ArtisanCollective.RestAPI/appsettings.json

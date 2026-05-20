@@ -1,0 +1,1 @@
+SELECT orderID, Orderlines.quantity, Orderlines.productID, Products.productName, Products.price FROM Orderlines INNER JOIN Products ON Orderlines.productID = Products.productID AND Orderlines.orderID = 2;
