@@ -97,6 +97,7 @@ namespace ArtisanCollective.WebClient.ServiceAccess
         public async Task<bool>? CheckStockAsync(int productId, int quantity)
         {
             UseUrl = BaseUrl + $"product/checkstock?productId={productId}&quantity={quantity}";
+            UseUrl = BaseUrl + $"product/{productId}/stock?quantity={quantity}";
             try
             {
                 var serviceResponse = await base.CallServiceGetAsync();

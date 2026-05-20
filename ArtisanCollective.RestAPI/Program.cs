@@ -8,15 +8,15 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddControllers();
-//builder.Services.AddScoped<ISellerLogic, SellerLogic>();
-//builder.Services.AddScoped<ISellerAccess, SellerAccess>();
 builder.Services.AddScoped<IProductLogic, ProductLogic>();
 builder.Services.AddScoped<IProductAccess, ProductAccess>();
-builder.Services.AddScoped <IOrderLogic, OrderLogic>();
+builder.Services.AddScoped<IOrderLogic, OrderLogic>();
 builder.Services.AddScoped<IOrderAccess, OrderAccess>();
 builder.Services.AddScoped<IJewelryLogic, JewelryLogic>();
 builder.Services.AddScoped<IJewelryAccess, JewelryAccess>();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+//builder.Services.AddScoped<ISellerLogic, SellerLogic>();
+//builder.Services.AddScoped<ISellerAccess, SellerAccess>();
 builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new OpenApiInfo { Title = "My API", Version = "v1" });

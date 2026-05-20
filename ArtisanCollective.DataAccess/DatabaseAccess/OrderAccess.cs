@@ -28,7 +28,7 @@ public class OrderAccess : IOrderAccess
         {
             connection.Open();
             SqlCommand cmdInsertOrder = new SqlCommand(_insertSql, connection);
-            SqlTransaction transaction = connection.BeginTransaction(System.Data.IsolationLevel.RepeatableRead);//IsolationLevel
+            SqlTransaction transaction = connection.BeginTransaction(System.Data.IsolationLevel.RepeatableRead);       //IsolationLevel
             cmdInsertOrder.Connection = connection;
             cmdInsertOrder.Transaction = transaction;
             cmdInsertOrder.Parameters.AddWithValue("@customerNo", orderToInsert.Customer.CustomerID);
