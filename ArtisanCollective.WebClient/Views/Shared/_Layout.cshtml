@@ -46,22 +46,80 @@
                                 <li><a class="dropdown-item" asp-controller="Cart" asp-action="Index">Gå til betalling</a></li>
                             </ul>
                         </li>
+                        @{
+                            var userName = Context.Request.Cookies["UserName"];
+                            var userType = Context.Request.Cookies["UserType"];
+                            bool isLoggedIn = !string.IsNullOrEmpty(userName);
+                        }
+
+                        <!-- Person dropdown -->
+
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-                                <i class="bi bi-person fs-3"></i>
+                                <i class="bi bi-person fs-3
+                                @(isLoggedIn ? "text-dark" : "text-secondary")"></i>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end">
-                                <li>
-                                    <a class="dropdown-item" asp-controller="Seller" asp-action="Create">
-                                        Opret profil
-                                    </a>
-                                </li>
-                                <li><hr class="dropdown-divider"></li>
-                                <li>
-                                    <a class="dropdown-item" asp-controller="Profile" asp-action="Profile">
-                                        Log ind
-                                    </a>
-                                </li>
+
+                                @if (!isLoggedIn)
+                                {
+                                    <!-- Ikke logget ind -->
+                                    <li><span class="dropdown-item text-muted">Ikke logget ind</span></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Home" asp-action="Index">
+                                            Log ind
+                                        </a>
+                                    </li>
+                                }
+                                else if (userType == "Seller")
+                                {
+                                    <!-- Sælger menu -->
+                                    <li><span class="dropdown-item fw-medium">@userName</span></li>
+                                    <li><span class="dropdown-item text-muted small py-0">Sælger</span></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Profile" asp-action="SellerProfile">
+                                            <i class="bi bi-shop me-2"></i>Se profil
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Profile" asp-action="SellerOrders">
+                                            <i class="bi bi-receipt me-2"></i>Ordrehistorik
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <form asp-controller="Home" asp-action="Logout" method="post" class="mb-0">
+                                            @Html.AntiForgeryToken()
+                                            <button class="dropdown-item text-danger">
+                                                <i class="bi bi-box-arrow-right me-2"></i>Log ud
+                                            </button>
+                                        </form>
+                                    </li>
+                                }
+                                else
+                                {
+                                    <!-- Kunde menu -->
+                                    <li><span class="dropdown-item fw-medium">@userName</span></li>
+                                    <li><span class="dropdown-item text-muted small py-0">Kunde</span></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Profile" asp-action="CustomerOrders">
+                                            <i class="bi bi-clock-history me-2"></i>Ordrehistorik
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <form asp-controller="Home" asp-action="Logout" method="post" class="mb-0">
+                                            @Html.AntiForgeryToken()
+                                            <button class="dropdown-item text-danger">
+                                                <i class="bi bi-box-arrow-right me-2"></i>Log ud
+                                            </button>
+                                        </form>
+                                    </li>
+                                }
+
                             </ul>
                         </li>
                     </ul>
