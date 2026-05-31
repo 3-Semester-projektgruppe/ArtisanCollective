@@ -8,4 +8,7 @@ public interface IOrderAccess
     Order? GetOrderByID(int orderID);
     int CreateOrder(Order orderAccessToAdd);
     bool DeleteOrderById(int OrderId);
+    IEnumerable<Order>? GetOrdersByCustomerId(int customerId);  // ← ny
+    IEnumerable<Order>? GetOrdersBySellerId(int sellerId);      // ← ny
+
 }

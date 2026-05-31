@@ -6,9 +6,35 @@ namespace ArtisanCollective.DataAccess.DatabaseAccess;
 
 public class OrderAccess : IOrderAccess
 {
-    private readonly string _getAllSql = "SELECT OrderID, DateOfOrder, CustomerNO, Email, PhoneNO, CustomerAddress, Zipcode, City FROM Orders INNER JOIN Customers on Orders.CustomerNO = Customers.CustomerID";
-    private readonly string _getOrderByIdSql = "SELECT OrderID, DateOfOrder, CustomerNO, Email, PhoneNO, CustomerAddress, Zipcode, City FROM Orders INNER JOIN Customers on Orders.CustomerNO = Customers.CustomerID AND orderID = @orderId";
-    
+    private readonly string _getAllSql =
+    "SELECT OrderID, DateOfOrder, CustomerNO, Email, PhoneNO, CustomerAddress, Zipcode, City " +
+    "FROM Orders INNER JOIN Customers ON Orders.CustomerNO = Customers.CustomerID";
+
+    private readonly string _getOrderByIdSql =
+        "SELECT OrderID, DateOfOrder, CustomerNO, Email, PhoneNO, CustomerAddress, Zipcode, City " +
+        "FROM Orders INNER JOIN Customers ON Orders.CustomerNO = Customers.CustomerID " +
+        "AND OrderID = @orderId";
+
+    // Hent alle ordrer for en specifik kunde - ny mbc
+    private readonly string _getOrdersByCustomerIdSql =
+        "SELECT OrderID, DateOfOrder, CustomerNO, Email, PhoneNO, CustomerAddress, Zipcode, City " +
+        "FROM Orders INNER JOIN Customers ON Orders.CustomerNO = Customers.CustomerID " +
+        "WHERE Orders.CustomerNO = @customerId";
+
+    // Hent alle ordrer der indeholder produkter fra en specifik sælger - ny mbc
+    private readonly string _getOrdersBySellerIdSql =
+        "SELECT DISTINCT o.OrderID, o.DateOfOrder, o.CustomerNO, " +
+        "c.Email, c.PhoneNO, c.CustomerAddress, c.Zipcode, c.City " +
+        "FROM Orders o " +
+        "INNER JOIN Customers c ON o.CustomerNO = c.CustomerID " +
+        "INNER JOIN Orderlines ol ON o.OrderID = ol.OrderID " +
+        "INNER JOIN Products p ON ol.ProductID = p.ProductID " +
+        "WHERE p.SellerID = @sellerId";
+
+    // har udkommenteret de to nedenstående SQL statements, da de er blevet erstattet af de to ovenstående mbc statements, som er mere specifikke ift. at hente ordrer baseret på kundeID og sælgerID - sql comment made by copilot :O
+    // private readonly string _getAllSql = "SELECT OrderID, DateOfOrder, CustomerNO, Email, PhoneNO, CustomerAddress, Zipcode, City FROM Orders INNER JOIN Customers on Orders.CustomerNO = Customers.CustomerID";
+    //private readonly string _getOrderByIdSql = "SELECT OrderID, DateOfOrder, CustomerNO, Email, PhoneNO, CustomerAddress, Zipcode, City FROM Orders INNER JOIN Customers on Orders.CustomerNO = Customers.CustomerID AND orderID = @orderId";
+
     private readonly string _getOrderlinesFromOrderIDSql = "SELECT orderID, Orderlines.quantity, Orderlines.productID, " +
                                                            "Products.productName, Products.price FROM Orderlines " +
                                                            "INNER JOIN Products ON Orderlines.productID = Products.productID AND Orderlines.orderID = @OrderID";

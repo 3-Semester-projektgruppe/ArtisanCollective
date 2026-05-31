@@ -2,6 +2,8 @@
 
 using ArtisanCollective.WebClient.Models;
 using Newtonsoft.Json;
+using System.Diagnostics;
+using System.Net;
 using System.Text;
 
 namespace ArtisanCollective.WebClient.ServiceAccess
@@ -35,6 +37,42 @@ namespace ArtisanCollective.WebClient.ServiceAccess
                 savedOk = false;
             }
             return savedOk;
+        }
+
+        public async Task<IEnumerable<Order>?> GetOrdersByCustomerIdAsync(int customerId)
+        {
+            UseUrl = BaseUrl + $"Order/customer/{customerId}";
+            try
+            {
+                var serviceResponse = await CallServiceGetAsync();
+                if (serviceResponse != null && serviceResponse.StatusCode == HttpStatusCode.OK)
+                {
+                    string data = await serviceResponse.Content.ReadAsStringAsync();
+                    return JsonConvert.DeserializeObject<List<Order>>(data);
+                }
+                if (serviceResponse?.StatusCode == HttpStatusCode.NoContent)
+                    return new List<Order>();
+            }
+            catch (Exception ex) { Debug.WriteLine("GetOrdersByCustomerId fejl: " + ex.Message); }
+            return null;
+        }
+
+        public async Task<IEnumerable<Order>?> GetOrdersBySellerIdAsync(int sellerId)
+        {
+            UseUrl = BaseUrl + $"Order/seller/{sellerId}";
+            try
+            {
+                var serviceResponse = await CallServiceGetAsync();
+                if (serviceResponse != null && serviceResponse.StatusCode == HttpStatusCode.OK)
+                {
+                    string data = await serviceResponse.Content.ReadAsStringAsync();
+                    return JsonConvert.DeserializeObject<List<Order>>(data);
+                }
+                if (serviceResponse?.StatusCode == HttpStatusCode.NoContent)
+                    return new List<Order>();
+            }
+            catch (Exception ex) { Debug.WriteLine("GetOrdersBySellerId fejl: " + ex.Message); }
+            return null;
         }
     }
 }
