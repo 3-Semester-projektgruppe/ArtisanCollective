@@ -17,13 +17,44 @@ html {
   min-height: 100%;
 }
 
+
+
+.card {
+    background-color: #96abba;
+}
+
+.custom-header {
+    background-color: #546b65;
+    color: white;
+}
+
+.navbar .nav-link {
+    color: white !important;
+}
+
+navbar-brand {
+    color: white !important;
+}
+
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
+}
+
+.custom-body {
+    background-color: #f2ebe3;
+}
+
+p {
+    color: #2a1b1d;
+}
+
+.custom-main {
+    color: #2a1b1d;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+    color: var(--bs-secondary-color);
+    text-align: end;
 }
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
