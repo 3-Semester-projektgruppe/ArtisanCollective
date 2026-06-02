@@ -43,10 +43,7 @@ namespace ArtisanCollective.RestAPI.Controllers
 
         [HttpGet]
         [Route("customer/{customerId}")]
-        public IActionResult GetOrdersByCustomerId(int customerId)  // ← ny
-        {
-            return Ok(_OrderLogic.GetOrdersByCustomerId(customerId));
-        }
+        public IActionResult GetOrdersByCustomerId(int customerId) => Ok(_OrderLogic.GetOrdersByCustomerId(customerId));  // ← ny
 
         [HttpGet]
         [Route("seller/{sellerId}")]

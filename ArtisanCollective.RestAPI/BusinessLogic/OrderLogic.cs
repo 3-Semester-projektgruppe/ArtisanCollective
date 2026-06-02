@@ -3,6 +3,7 @@ using ArtisanCollective.DataAccess.DatabaseAccess;
 
 namespace ArtisanCollective.RestAPI.BusinessLogic
 {
+
     public class OrderLogic : IOrderLogic
     {
         private readonly IOrderAccess _OrderAccess;
@@ -12,7 +13,15 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
             _OrderAccess = orderAccess;
             _ProductAccess = productAccess;
         }
+        public IEnumerable<Order>? GetOrdersByCustomerId(int customerId)
+        {
+          throw new NotImplementedException();
+        }
 
+                public IEnumerable<Order>? GetOrdersBySellerId(int sellerId)
+              {
+                throw new NotImplementedException();
+          }
         public async Task<IEnumerable<Order>?> GetOrdersByCustomerIdAsync(int customerId)
         {
             return await _OrderAccess.GetOrdersByCustomerIdAsync(customerId);
@@ -52,6 +61,7 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
         }
 
 
+
         private bool IsProductAvailable(Product productToCheck)
         {
             // 1. checker lagerbeholdning for product
@@ -62,16 +72,6 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
             }
             return true;
         }
-
-        public IEnumerable<Order>? GetOrdersByCustomerId(int customerId)
-        {
-            throw new NotImplementedException();
-        }
-
-        public IEnumerable<Order>? GetOrdersBySellerId(int sellerId)
-        {
-            throw new NotImplementedException();
-        }
     }
-
 }
+

@@ -1,5 +1,5 @@
 ﻿using ArtisanCollective.DataAccess.Model;
-using ArtisanCollective.DataAccess.Model;
+//using ArtisanCollective.DataAccess.Model;
 
 namespace ArtisanCollective.RestAPI.BusinessLogic
 {
@@ -9,7 +9,12 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
         IEnumerable<Order> GetAllOrders();
         Order? GetOrderByID(int orderID);
 
-        IEnumerable<Order>? GetOrdersByCustomerId(int customerId);  // ← ny
-        IEnumerable<Order>? GetOrdersBySellerId(int sellerId);      // ← ny
+          Task<IEnumerable<Order>?> GetOrdersByCustomerIdAsync(int customerId);
+          Task<IEnumerable<Order>?> GetOrdersBySellerIdAsync(int sellerId);
+
+       // Task<IEnumerable<Order>?> GetOrdersByCustomerIdAsync(int customerId);
+        //Task<IEnumerable<Order>?> GetOrdersBySellerIdAsync(int sellerId);
+        object? GetOrdersBySellerId(int sellerId);
+        object? GetOrdersByCustomerId(int customerId);
     }
 }
