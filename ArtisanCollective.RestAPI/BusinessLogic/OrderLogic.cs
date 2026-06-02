@@ -13,6 +13,16 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
             _ProductAccess = productAccess;
         }
 
+        public async Task<IEnumerable<Order>?> GetOrdersByCustomerIdAsync(int customerId)
+        {
+            return await _OrderAccess.GetOrdersByCustomerIdAsync(customerId);
+        }
+
+        public async Task<IEnumerable<Order>?> GetOrdersBySellerIdAsync(int sellerId)
+        {
+            return await _OrderAccess.GetOrdersBySellerIdAsync(sellerId);
+        }
+
         public IEnumerable<Order> GetAllOrders()
         {
             return _OrderAccess.getAllOrders();
@@ -41,6 +51,7 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
             return true; //_ProductAccess.UpdateProduct(product);
         }
 
+
         private bool IsProductAvailable(Product productToCheck)
         {
             // 1. checker lagerbeholdning for product
@@ -51,5 +62,16 @@ namespace ArtisanCollective.RestAPI.BusinessLogic
             }
             return true;
         }
+
+        public IEnumerable<Order>? GetOrdersByCustomerId(int customerId)
+        {
+            throw new NotImplementedException();
+        }
+
+        public IEnumerable<Order>? GetOrdersBySellerId(int sellerId)
+        {
+            throw new NotImplementedException();
+        }
     }
+
 }

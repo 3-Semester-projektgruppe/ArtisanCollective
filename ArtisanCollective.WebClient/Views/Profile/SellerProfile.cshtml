@@ -1,5 +1,37 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model IEnumerable<ArtisanCollective.WebClient.Models.Product>
+
 @{
+    ViewData["Title"] = "Min profil";
+}
+
+<h2 class="mb-4">Dine produkter til salg</h2>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Du har ingen produkter til salg endnu.</p>
+    <a asp-controller="Product" asp-action="Create" class="btn btn-dark">
+        Tilføj produkt
+    </a>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Navn</th>
+                <th>Pris</th>
+                <th>Antal på lager</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model)
+            {
+                <tr>
+                    <td>@product.ProductName</td>
+                    <td>@product.Price?.ToString("C")</td>
+                    <td>@product.Quantity</td>
+                </tr>
+            }
+        </tbody>
+    </table>
 }

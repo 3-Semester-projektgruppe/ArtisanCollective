@@ -1,0 +1,39 @@
+﻿@model IEnumerable<ArtisanCollective.WebClient.Models.Order>
+
+@{
+    ViewData["Title"] = "Ordrehistorik";
+}
+
+<h2 class="mb-4">Din ordrehistorik</h2>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Du har ingen tidligere ordrer.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Ordre #</th>
+                <th>Produkter</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td>@order.OrderId</td>
+                    <td>
+                        @foreach (var line in order.OrderLines)
+                        {
+                            <div>@line.Product?.ProductName × @line.Quantity</div>
+                        }
+                    </td>
+                    <td>@order.OrderLines.Sum(l => l.PricePerItem * l.Quantity).ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -194,4 +194,24 @@ public class OrderAccess : IOrderAccess
         }
         return orderLines;
     }
+
+    public IEnumerable<Order>? GetOrdersByCustomerId(int customerId)
+    {
+        throw new NotImplementedException();
+    }
+
+    public IEnumerable<Order>? GetOrdersBySellerId(int sellerId)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<IEnumerable<Order>?> GetOrdersByCustomerIdAsync(int customerId)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<IEnumerable<Order>?> GetOrdersBySellerIdAsync(int sellerId)
+    {
+        throw new NotImplementedException();
+    }
 }

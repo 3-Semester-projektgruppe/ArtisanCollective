@@ -18,5 +18,15 @@ namespace ArtisanCollective.WebClient.BusinessLogic
             cart.Customer = new Customer { CustomerID = customerId }; 
             return await _orderAccess.CreateOrderAsync(cart);
         }
+
+        public async Task<IEnumerable<Order>?> GetOrdersByCustomerIdAsync(int customerId)  // ← ny
+        {
+            return await _orderAccess.GetOrdersByCustomerIdAsync(customerId);
+        }
+
+        public async Task<IEnumerable<Order>?> GetOrdersBySellerIdAsync(int sellerId)      // ← ny
+        {
+            return await _orderAccess.GetOrdersBySellerIdAsync(sellerId);
+        }
     }
 }
